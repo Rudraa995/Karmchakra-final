@@ -5,10 +5,12 @@ import uuid
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
+from ..auth_models import Registration
 from ..database import get_db
 from ..models import TreeSubmission
 from ..schemas import TreeResponse
 from ..services.verification import verify_tree_submission
+from .auth import get_current_user
 
 
 router = APIRouter(
@@ -39,6 +41,7 @@ async def submit_tree(
     latitude: float = Form(...),
     longitude: float = Form(...),
     description: str = Form(...),
+    current_user: Registration = Depends(get_current_user),  # login required
     db: Session = Depends(get_db)
 ):
     # 1. Validate tree name
@@ -149,6 +152,7 @@ async def submit_tree(
 
         # 10. Create database record
         tree = TreeSubmission(
+            user_id=current_user.id,  # who submitted this tree
             tree_name=tree_name,
             location=location,
             latitude=latitude,

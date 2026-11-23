@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+backend/app/uploads/
+backend/app/private_uploads/
+backend/t*.db

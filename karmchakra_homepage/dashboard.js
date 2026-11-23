@@ -54,6 +54,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // ---- Login helpers (the tree API now requires a logged-in user) ----
+    function getAuthToken() {
+        return localStorage.getItem("token") || sessionStorage.getItem("token");
+    }
+
+    function goToLogin(message) {
+        notify(message);
+        setTimeout(() => { window.location.href = "login.html"; }, 1500);
+    }
+
+    function clearSessionAndGoToLogin() {
+        ["token", "user"].forEach(key => {
+            localStorage.removeItem(key);
+            sessionStorage.removeItem(key);
+        });
+        goToLogin("Your session has expired. Please log in again.");
+    }
+
     function extractErrorMessage(data, fallback) {
         if (!data) return fallback;
 
@@ -470,6 +488,13 @@ document.addEventListener("DOMContentLoaded", () => {
     $("treeForm")?.addEventListener("submit", async event => {
         event.preventDefault();
 
+        const authToken = getAuthToken();
+
+        if (!authToken) {
+            goToLogin("Please log in to submit a tree.");
+            return;
+        }
+
         const form = event.currentTarget;
         const button = $("submitBtn");
         const photo = $("treePhoto")?.files?.[0];
@@ -513,8 +538,22 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const response = await fetchWithTimeout(TREE_API_URL, { method: "POST", body: formData }, 60000);
+            const response = await fetchWithTimeout(
+                TREE_API_URL,
+                {
+                    method: "POST",
+                    // Do NOT set Content-Type here: the browser sets it for FormData.
+                    headers: { Authorization: `Bearer ${authToken}` },
+                    body: formData
+                },
+                60000
+            );
             const data = await response.json().catch(() => ({}));
+
+            if (response.status === 401) {
+                clearSessionAndGoToLogin();
+                return;
+            }
 
             if (!response.ok) {
                 throw new Error(extractErrorMessage(data, "Tree submission failed."));

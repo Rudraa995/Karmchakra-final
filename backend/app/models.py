@@ -8,16 +8,24 @@ from sqlalchemy import (
     Text,
     Float,
     DateTime,
+    ForeignKey,
     CheckConstraint
 )
 
 from .database import Base
+from . import auth_models  # noqa: F401  (makes sure the "registrations" table exists for the foreign key)
 
 
 class TreeSubmission(Base):
     __tablename__ = "tree_submissions"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
     tree_name = Column(String(100), nullable=False)
     location = Column(String(255), nullable=False)
     latitude = Column(Float, nullable=False)
@@ -47,6 +55,12 @@ class EmergencyReport(Base):
     __tablename__ = "emergency_reports"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
     incident_type = Column(String(100), nullable=False)
     photo_path = Column(String(500), nullable=False)
     location = Column(String(255), nullable=False)
@@ -76,6 +90,12 @@ class FeedAnimalSubmission(Base):
     __tablename__ = "feed_animal_submissions"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
     evidence_paths = Column(Text, nullable=False)
     location = Column(String(255), nullable=False)
     latitude = Column(Float, nullable=True)
@@ -106,6 +126,12 @@ class RescueReport(Base):
     __tablename__ = "rescue_reports"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
     photo_path = Column(String(500), nullable=False)
     location = Column(String(255), nullable=False)
     latitude = Column(Float, nullable=True)
@@ -140,6 +166,12 @@ class AdoptionHelpSubmission(Base):
     __tablename__ = "adoption_help_submissions"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
     photo_path = Column(String(500), nullable=False)
     animal_name = Column(String(100), nullable=False)
     animal_type = Column(String(100), nullable=False)
