@@ -1,7 +1,4 @@
 
-import os
-import uuid
-
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
@@ -9,6 +6,8 @@ from ..auth_models import Registration
 from ..database import get_db
 from ..models import TreeSubmission
 from ..schemas import TreeResponse
+from ..services.image_intake import MAX_FILE_SIZE, ImageRejected, remove_saved_image, save_uploaded_image
+from ..services.rate_limit import tree_submit_limiter
 from ..services.verification import verify_tree_submission
 from .auth import get_current_user
 
@@ -17,20 +16,6 @@ router = APIRouter(
     prefix="/api/trees",
     tags=["Trees"]
 )
-
-# app/routes/tree.py -> app/uploads/trees
-UPLOAD_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "uploads",
-    "trees"
-)
-
-ALLOWED_TYPES = {
-    "image/jpeg",
-    "image/png"
-}
-
-MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
 
 @router.post("/", response_model=TreeResponse)
@@ -44,6 +29,9 @@ async def submit_tree(
     current_user: Registration = Depends(get_current_user),  # login required
     db: Session = Depends(get_db)
 ):
+    # 0. Slow down spam: limit submissions per user
+    tree_submit_limiter.check(f"user:{current_user.id}")
+
     # 1. Validate tree name
     tree_name = tree_name.strip()
 
@@ -96,46 +84,17 @@ async def submit_tree(
             detail="Location is required."
         )
 
-    # 5. Validate image type
-    if tree_photo.content_type not in ALLOWED_TYPES:
-        raise HTTPException(
-            status_code=400,
-            detail="Only JPG, JPEG and PNG images are allowed."
-        )
-
-    # 6. Read and validate image size
-    file_data = await tree_photo.read()
-
-    if not file_data:
-        raise HTTPException(
-            status_code=400,
-            detail="The uploaded image is empty."
-        )
-
-    if len(file_data) > MAX_FILE_SIZE:
-        raise HTTPException(
-            status_code=400,
-            detail="Image size cannot exceed 10 MB."
-        )
-
-    # 7. Generate a safe filename
-    original_filename = tree_photo.filename or ""
-    extension = os.path.splitext(original_filename)[1].lower()
-
-    if extension not in {".jpg", ".jpeg", ".png"}:
-        extension = ".jpg" if tree_photo.content_type == "image/jpeg" else ".png"
-
-    filename = f"{uuid.uuid4().hex}{extension}"
-
-    # 8. Create upload directory and save image
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
-
-    file_path = os.path.join(UPLOAD_DIR, filename)
+    # 5. Read the photo and check its REAL content (not only the file name or header).
+    #    On success the private original and the clean display copy are saved.
+    # Read at most 10 MB + 1 byte, so a huge upload cannot fill the server memory.
+    file_data = await tree_photo.read(MAX_FILE_SIZE + 1)
 
     try:
-        with open(file_path, "wb") as file:
-            file.write(file_data)
+        saved = save_uploaded_image(file_data, subfolder="trees")
+    except ImageRejected as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
+    try:
         # 9. Basic verification
         is_valid = verify_tree_submission(
             tree_name=tree_name,
@@ -158,7 +117,7 @@ async def submit_tree(
             latitude=latitude,
             longitude=longitude,
             description=description,
-            photo_path=f"/uploads/trees/{filename}",
+            photo_path=saved.display_url_path,
             status="pending"
         )
 
@@ -171,16 +130,12 @@ async def submit_tree(
         return tree
 
     except HTTPException:
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        remove_saved_image(saved)
         raise
 
     except Exception:
         db.rollback()
-
-        if os.path.exists(file_path):
-            os.remove(file_path)
-
+        remove_saved_image(saved)
         raise
 
 

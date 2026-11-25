@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -18,13 +19,30 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# ---- CORS: which websites may call this API from a browser ----
+# Local development is always allowed (http://localhost:<any port> and http://127.0.0.1:<any port>),
+# so Live Server / VS Code preview keep working. For a real website, list its address in .env:
+#   ALLOWED_ORIGINS=https://my-site.example,https://www.my-site.example
+# If you open the HTML pages directly as files (file://), add the word  null  to that list.
+EXTRA_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=EXTRA_ORIGINS,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_credentials=False,  # we use the Authorization header (token), not cookies
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    # Stops browsers from "guessing" a file type (for example treating an upload as a script).
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    return response
+
 
 UPLOAD_DIR = Path("app/uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)

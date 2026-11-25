@@ -9,6 +9,7 @@ from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
 from ..database import get_db
+from ..services.rate_limit import login_limiter, register_limiter
 from ..auth_models import Registration, Login
 from ..schemas import (
     RegistrationRequest,
@@ -95,7 +96,8 @@ def get_current_user(
 @router.post(
     "/register",
     response_model=RegistrationResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(register_limiter)]
 )
 def register_user(
     data: RegistrationRequest,
@@ -145,7 +147,7 @@ def register_user(
     return user
 
 
-@router.post("/login", response_model=LoginResponse)
+@router.post("/login", response_model=LoginResponse, dependencies=[Depends(login_limiter)])
 def login_user(
     data: LoginRequest,
     db: Session = Depends(get_db)
