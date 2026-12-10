@@ -11,6 +11,8 @@ from .routes.tree import router as tree_router
 from .routes.emergency import router as emergency_router
 from .routes.animal import router as animal_router
 from .routes.auth import router as auth_router
+from .routes.karma import router as karma_router
+from .routes.dashboard import router as dashboard_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -57,6 +59,8 @@ app.include_router(tree_router)
 app.include_router(emergency_router)
 app.include_router(animal_router)
 app.include_router(auth_router)
+app.include_router(karma_router)
+app.include_router(dashboard_router)
 
 
 @app.get("/")

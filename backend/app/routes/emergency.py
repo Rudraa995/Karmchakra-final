@@ -14,6 +14,8 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models import EmergencyReport
+from ..auth_models import Registration
+from .auth import get_current_user
 
 
 router = APIRouter(
@@ -46,6 +48,7 @@ async def create_emergency(
     latitude: float = Form(None),
     longitude: float = Form(None),
     description: str = Form(...),
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
 
@@ -154,6 +157,7 @@ async def create_emergency(
 
         # 10. Create database record
         emergency = EmergencyReport(
+            user_id=current_user.id,
             incident_type=incident_type,
             photo_path=f"/uploads/emergency/{filename}",
             location=location,
@@ -183,11 +187,13 @@ async def create_emergency(
 
 @router.get("/")
 def get_emergency_reports(
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
 
     emergencies = (
         db.query(EmergencyReport)
+        .filter(EmergencyReport.user_id == current_user.id)
         .order_by(EmergencyReport.id.desc())
         .all()
     )

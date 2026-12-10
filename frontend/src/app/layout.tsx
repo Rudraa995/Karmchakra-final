@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "@/styles/style.css";
+import "@/styles/reactbits.css";
+import "@/styles/app.css";
+
+export const metadata: Metadata = {
+  title: "KarmChakra — Every Good Action Creates Positive Change",
+  description:
+    "KarmChakra is an AI-powered platform that recognizes, verifies and rewards real-world good karma across six sacred domains.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

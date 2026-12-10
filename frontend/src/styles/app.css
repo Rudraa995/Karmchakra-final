@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Next.js integration layer
+   ========================================================================== */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep page content clear of the fixed navbar on simple pages */
+.page-top-offset {
+  padding-top: 110px;
+}
+
+/* ---------- Navbar (React replacement for bootstrap's collapse JS) ---------- */
+.kc-navbar .navbar-collapse {
+  transition: none;
+}
+
+@media (max-width: 991.98px) {
+  .kc-navbar .navbar-collapse {
+    padding: 18px 4px 8px;
+    background: rgba(16, 7, 2, 0.97);
+    border-top: 1px solid var(--border);
+  }
+
+  .kc-navbar .navbar-nav {
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .kc-navbar .kc-join-btn {
+    display: inline-flex;
+    justify-content: center;
+  }
+}
+
+/* ---------- Shiny eyebrow ---------- */
+.eyebrow .shiny-text {
+  color: #dca92e;
+  background: linear-gradient(
+    120deg,
+    rgba(220, 169, 46, 0.45) 35%,
+    #ffe6a1 50%,
+    rgba(220, 169, 46, 0.45) 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Cinema CTA built with ReactBits StarBorder ---------- */
+.star-border-hero {
+  border-radius: 30px;
+}
+
+.star-border-hero .inner-content {
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 30px;
+  color: #241103;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff8f05, #f5c42c);
+  box-shadow: 0 13px 32px rgba(255, 142, 7, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.star-border-hero:hover .inner-content {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 40px rgba(255, 142, 7, 0.3);
+}
+
+.star-border-hero .inner-content .btn-arrow {
+  display: inline-flex;
+  transition: transform 0.25s ease;
+}
+
+.star-border-hero:hover .inner-content .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Karma cards with SpotlightCard ---------- */
+a.karma-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.karma-card.spotlight-card {
+  display: block;
+  text-align: left;
+}
+
+.karma-card.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Impact heading gradient ---------- */
+.impact-panel h2 .gradient-text {
+  font: inherit;
+}
+
+/* ---------- Small utility bits ---------- */
+.full-width {
+  width: 100%;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 44px;
+  color: var(--gold);
+}
+
+/* Avatar photos stored in localStorage */
+.pf-avatar.has-photo span {
+  display: none;
+}
+
+.pf-avatar.has-photo {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dialog element used by the profile editor */
+.pf-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+/* Floating dashboard menu toggles sit on the right on small screens so they
+   never overlap the page "back" link. */
+@media (max-width: 991.98px) {
+  .mobile-menu-button {
+    left: auto;
+    right: 18px;
+    top: 96px;
+    z-index: 950;
+  }
+}
+
+/* Karma activity pages render without the public navbar (they are opened from
+   the dashboard). */
+
+/* The legacy success popups never defined a ".show" state. */
+.success-overlay.show,
+.prakriti-page .success-overlay.show,
+.emergency-success-overlay.show,
+.prakriti-page .emergency-success-overlay.show {
+  display: flex;
+}
+
+/* Spinner used by async buttons */
+@keyframes kc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kc-spin {
+  display: inline-block;
+  animation: kc-spin 0.9s linear infinite;
+}

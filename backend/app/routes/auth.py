@@ -1,4 +1,5 @@
 import os
+import re
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
@@ -93,6 +94,20 @@ def get_current_user(
     return user
 
 
+def generate_unique_username(db: Session, email: str) -> str:
+    """Build a username from the email address when the client does not send one."""
+    base = re.sub(r"[^a-z0-9_]", "", email.split("@")[0].lower())[:20]
+    if len(base) < 3:
+        base = f"user{base}" if base else "user"
+
+    username = base
+    suffix = 1
+    while db.query(Registration).filter(Registration.username == username).first():
+        suffix += 1
+        username = f"{base[:20]}_{suffix}"
+    return username
+
+
 @router.post(
     "/register",
     response_model=RegistrationResponse,
@@ -104,7 +119,6 @@ def register_user(
     db: Session = Depends(get_db)
 ):
     email = str(data.email).lower().strip()
-    username = data.username.strip()
 
     existing_email = db.query(Registration).filter(
         Registration.email == email
@@ -116,15 +130,20 @@ def register_user(
             detail="Email is already registered"
         )
 
-    existing_username = db.query(Registration).filter(
-        Registration.username == username
-    ).first()
+    if data.username is not None:
+        username = data.username.strip()
 
-    if existing_username:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Username is already taken"
-        )
+        existing_username = db.query(Registration).filter(
+            Registration.username == username
+        ).first()
+
+        if existing_username:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Username is already taken"
+            )
+    else:
+        username = generate_unique_username(db, email)
 
     user = Registration(
         full_name=data.full_name.strip(),

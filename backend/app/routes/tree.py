@@ -169,9 +169,13 @@ async def submit_tree(
 
 
 @router.get("/", response_model=list[TreeResponse])
-def get_tree_submissions(db: Session = Depends(get_db)):
+def get_tree_submissions(
+    current_user: Registration = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     trees = (
         db.query(TreeSubmission)
+        .filter(TreeSubmission.user_id == current_user.id)
         .order_by(TreeSubmission.id.desc())
         .all()
     )

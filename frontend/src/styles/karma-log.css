@@ -1,0 +1,659 @@
+/* ==========================================================================
+   Unified, compact karma submission layout
+   Used by every "Submit new karma" page (Prakriti, Jeeva, Arogya, Samaj,
+   Suraksha, Vidya and Seva). Same theme tokens, fonts and spacing everywhere.
+   ========================================================================== */
+
+.kl-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar — w-64, full height, compact nav, score pinned to the bottom
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-sidebar {
+  top: 0;
+  width: 16rem;
+  padding: 20px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kl-page .kl-sidebar .sidebar-header {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+
+.kl-page .kl-sidebar .sidebar-title {
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.kl-page .kl-sidebar .sidebar-subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.kl-page .kl-sidebar .sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 152, 18, 0.3) transparent;
+}
+
+.kl-page .kl-sidebar .sidebar-navigation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.kl-page .kl-sidebar .sidebar-navigation::-webkit-scrollbar-thumb {
+  background: rgba(217, 152, 18, 0.3);
+  border-radius: 999px;
+}
+
+.kl-page .kl-sidebar .sidebar-item {
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  flex: 0 0 auto;
+}
+
+.kl-page .kl-sidebar .sidebar-icon {
+  width: 20px;
+  flex: 0 0 20px;
+  font-size: 16px;
+}
+
+.kl-page .kl-sidebar .sidebar-bottom {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 2px;
+}
+
+.kl-page .kl-sidebar .karma-score {
+  padding: 13px 14px;
+  border-radius: 14px;
+}
+
+.kl-page .kl-sidebar .karma-score-title {
+  font-size: 9.5px;
+  letter-spacing: 1.4px;
+}
+
+.kl-page .kl-sidebar .karma-score-number {
+  margin-top: 6px;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.kl-page .kl-sidebar .karma-progress {
+  margin: 9px 0 7px;
+}
+
+.kl-page .kl-sidebar .karma-level {
+  font-size: 10.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Main container — max-w-7xl, px-6 / lg:px-8, py-6
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-main {
+  margin-left: 16rem;
+  max-width: 80rem;
+  padding: 24px 24px 28px;
+}
+
+.kl-page .kl-menu-btn {
+  top: 18px;
+  right: 18px;
+  left: auto;
+}
+
+/* Header — compact */
+
+.kl-page .page-heading {
+  margin-bottom: 18px;
+}
+
+.kl-page .back-link {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.kl-page .heading-kicker {
+  font-size: 10.5px;
+  letter-spacing: 2.4px;
+}
+
+.kl-page .heading-content h1 {
+  margin: 6px 0 4px;
+  font-size: clamp(25px, 2.4vw, 30px);
+  line-height: 1.1;
+}
+
+.kl-page .heading-content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.kl-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Cards — p-5, rounded-2xl, subtle gold border
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .seva-form-card,
+.kl-page .kl-content .plant-tree-card,
+.kl-page .kl-content .seva-action-card,
+.kl-page .kl-content .rescue-action-card,
+.kl-page .kl-content .adopt-action-card,
+.kl-page .kl-content .emergency-report-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(36, 21, 11, 0.94), rgba(24, 13, 7, 0.94));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+}
+
+.kl-page .kl-content .history-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(36, 21, 11, 0.94), rgba(24, 13, 7, 0.94));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.kl-page .kl-content .animal-history-section {
+  width: 100%;
+  margin-top: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Two-column form: photo card left, fields right, submit full width
+   -------------------------------------------------------------------------- */
+
+.kl-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.kl-form-media {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 16px;
+  border: 1px solid rgba(217, 152, 18, 0.18);
+  border-radius: 14px;
+  background: rgba(16, 7, 2, 0.42);
+}
+
+.kl-form-media.form-section,
+.kl-form-media .seva-step {
+  margin-bottom: 0;
+}
+
+.kl-form-media .upload-box,
+.kl-form-media .seva-upload-box,
+.kl-form-media .emergency-upload-box {
+  min-height: 126px;
+  padding: 18px 14px;
+  margin-bottom: 0;
+}
+
+.kl-form-media .seva-preview,
+.kl-form-media .seva-photo-grid,
+.kl-form-media .photo-preview-container {
+  margin-top: 0;
+}
+
+.kl-form-media .seva-preview-item,
+.kl-form-media .seva-photo-preview {
+  width: 64px;
+  height: 56px;
+  flex: 0 0 64px;
+}
+
+.kl-form-media .photo-preview-container img {
+  max-width: 132px;
+  max-height: 104px;
+}
+
+.kl-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.kl-form-fields .form-section,
+.kl-form-fields .seva-form-group,
+.kl-form-fields .emergency-form-section {
+  margin-bottom: 0;
+}
+
+.kl-form-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(217, 152, 18, 0.14);
+  background: linear-gradient(180deg, rgba(24, 13, 7, 0), rgba(24, 13, 7, 0.98) 38%);
+}
+
+.kl-page .kl-form-footer .submit-btn,
+.kl-page .kl-form-footer .seva-submit-btn,
+.kl-page .kl-form-footer .emergency-submit-btn {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Typography — text-sm labels, text-xs helpers, space-y-4
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .form-label,
+.kl-page .kl-content .seva-form-group > label,
+.kl-page .kl-content .emergency-form-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.kl-page .kl-content .form-label span,
+.kl-page .kl-content .emergency-form-label span {
+  color: var(--gold);
+}
+
+.kl-page .kl-content .form-help,
+.kl-page .kl-content .emergency-form-help {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.kl-page .kl-content .seva-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 0;
+}
+
+.kl-page .kl-content .seva-step h3 {
+  margin: 0 0 3px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.kl-page .kl-content .seva-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.kl-page .kl-content .seva-step-number {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold);
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Tighter rhythm */
+
+.kl-page .kl-content .form-section,
+.kl-page .kl-content .seva-form-group,
+.kl-page .kl-content .emergency-form-section {
+  margin-bottom: 16px;
+}
+
+.kl-page .kl-content form > *:last-child,
+.kl-page .kl-content .form-section:last-child,
+.kl-page .kl-content .seva-form-group:last-child,
+.kl-page .kl-content .emergency-form-section:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs — h-11
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .tree-input,
+.kl-page .kl-content .seva-input,
+.kl-page .kl-content .emergency-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(217, 152, 18, 0.24);
+  border-radius: 10px;
+  background: #180d07;
+  color: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kl-page .kl-content .seva-textarea,
+.kl-page .kl-content .tree-textarea,
+.kl-page .kl-content .emergency-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid rgba(217, 152, 18, 0.24);
+  border-radius: 10px;
+  background: #180d07;
+  color: var(--cream);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kl-page .kl-content .tree-input::placeholder,
+.kl-page .kl-content .seva-input::placeholder,
+.kl-page .kl-content .seva-textarea::placeholder,
+.kl-page .kl-content .emergency-input::placeholder,
+.kl-page .kl-content .emergency-textarea::placeholder {
+  color: #796a56;
+}
+
+.kl-page .kl-content .tree-input:focus,
+.kl-page .kl-content .seva-input:focus,
+.kl-page .kl-content .seva-textarea:focus,
+.kl-page .kl-content .emergency-input:focus,
+.kl-page .kl-content .emergency-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 200, 75, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Upload boxes
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .upload-box,
+.kl-page .kl-content .seva-upload-box,
+.kl-page .kl-content .emergency-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  border: 1.5px dashed rgba(217, 152, 18, 0.4);
+  border-radius: 14px;
+  background: rgba(24, 13, 7, 0.55);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.kl-page .kl-content .upload-box:hover,
+.kl-page .kl-content .seva-upload-box:hover,
+.kl-page .kl-content .emergency-upload-box:hover {
+  border-color: var(--gold);
+  background: rgba(217, 152, 18, 0.06);
+}
+
+.kl-page .kl-content .upload-icon,
+.kl-page .kl-content .seva-upload-icon,
+.kl-page .kl-content .emergency-upload-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.kl-page .kl-content .upload-title,
+.kl-page .kl-content .seva-upload-title,
+.kl-page .kl-content .emergency-upload-title {
+  margin-top: 6px;
+  color: var(--gold-light);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.kl-page .kl-content .upload-subtitle,
+.kl-page .kl-content .seva-upload-text,
+.kl-page .kl-content .emergency-upload-subtitle {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+/* Keep previews compact inside the photo card */
+
+.kl-page .kl-content .seva-photo-grid,
+.kl-page .kl-content .seva-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.kl-page .kl-content .seva-photo-preview,
+.kl-page .kl-content .seva-preview-item,
+.kl-page .kl-content .photo-preview-container,
+.kl-page .kl-content .incident-preview-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .submit-btn,
+.kl-page .kl-content .seva-submit-btn,
+.kl-page .kl-content .emergency-submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ff970b, #f6bf2e);
+  color: #241103;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kl-page .kl-content .submit-btn:hover,
+.kl-page .kl-content .seva-submit-btn:hover,
+.kl-page .kl-content .emergency-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(255, 148, 16, 0.24);
+}
+
+.kl-page .kl-content .submit-btn:disabled,
+.kl-page .kl-content .seva-submit-btn:disabled,
+.kl-page .kl-content .emergency-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.kl-page .kl-content .location-btn,
+.kl-page .kl-content .seva-location-btn,
+.kl-page .kl-content .emergency-location-btn {
+  padding: 10px 14px;
+  border: 1px solid rgba(217, 152, 18, 0.32);
+  border-radius: 10px;
+  background: rgba(217, 152, 18, 0.08);
+  color: var(--gold-light);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kl-page .kl-content .location-btn:hover,
+.kl-page .kl-content .seva-location-btn:hover,
+.kl-page .kl-content .emergency-location-btn:hover {
+  border-color: var(--border-strong);
+  background: rgba(217, 152, 18, 0.12);
+}
+
+.kl-page .kl-content .location-row,
+.kl-page .kl-content .seva-location-row,
+.kl-page .kl-content .emergency-location-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.kl-page .kl-content .location-row .tree-input,
+.kl-page .kl-content .seva-location-row .seva-input,
+.kl-page .kl-content .emergency-location-row .emergency-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Info, status and reward boxes
+   -------------------------------------------------------------------------- */
+
+.kl-page .kl-content .verification-info,
+.kl-page .kl-content .ai-verification-box,
+.kl-page .kl-content .seva-karma-reward,
+.kl-page .kl-content .rescue-karma-reward,
+.kl-page .kl-content .report-status-box,
+.kl-page .kl-content .adoption-status-box {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 208, 128, 0.035);
+}
+
+.kl-page .kl-content .verification-info h3 {
+  margin: 0 0 3px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.kl-page .kl-content .verification-info p,
+.kl-page .kl-content .ai-verification-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.kl-page .kl-content .secure-note,
+.kl-page .kl-content .emergency-secure-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.kl-page .kl-content .character-count {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1280px) {
+  .kl-page .kl-main {
+    padding: 24px 32px 28px;
+  }
+}
+
+@media (max-width: 991px) {
+  .kl-page .kl-main {
+    margin-left: 0;
+    padding: 76px 16px 28px;
+  }
+
+  .kl-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kl-form-footer {
+    position: static;
+    background: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .kl-page .kl-content .seva-form-card,
+  .kl-page .kl-content .plant-tree-card,
+  .kl-page .kl-content .seva-action-card,
+  .kl-page .kl-content .rescue-action-card,
+  .kl-page .kl-content .adopt-action-card,
+  .kl-page .kl-content .emergency-report-card {
+    padding: 16px;
+  }
+
+  .kl-page .heading-content h1 {
+    font-size: 26px;
+  }
+
+  .kl-page .kl-content .location-row,
+  .kl-page .kl-content .seva-location-row,
+  .kl-page .kl-content .emergency-location-row {
+    flex-direction: column;
+  }
+
+  .kl-page .kl-content .location-row .tree-input,
+  .kl-page .kl-content .seva-location-row .seva-input,
+  .kl-page .kl-content .emergency-location-row .emergency-input {
+    flex: 0 0 auto;
+    height: 44px;
+  }
+
+  .kl-form-media {
+    min-height: 0;
+  }
+}

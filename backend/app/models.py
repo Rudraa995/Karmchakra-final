@@ -226,3 +226,42 @@ class ImageAsset(Base):
     extra_json = Column(Text, nullable=True)
 
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class KarmaSubmission(Base):
+    """A generic karma action for the activity dashboards (Arogya, Samaj,
+    Suraksha, Vidya, Seva). Points are decided on the server from the
+    domain/activity pair, never from the client."""
+
+    __tablename__ = "karma_submissions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("registrations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True
+    )
+    domain = Column(String(30), nullable=False, index=True)
+    activity_id = Column(String(80), nullable=False)
+    title = Column(String(150), nullable=False)
+    location = Column(String(255), nullable=False)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    description = Column(Text, nullable=False)
+    details_json = Column(Text, nullable=True)
+    evidence_paths = Column(Text, nullable=True)
+    status = Column(String(20), nullable=False, default="pending")
+    karma_points = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    __table_args__ = (
+        CheckConstraint(
+            "karma_points >= 0",
+            name="karma_submission_valid_karma"
+        ),
+        CheckConstraint(
+            "char_length(description) <= 1000",
+            name="karma_submission_description_length"
+        ),
+    )

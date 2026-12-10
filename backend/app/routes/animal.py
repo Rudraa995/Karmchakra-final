@@ -19,6 +19,7 @@ from ..models import (
     RescueReport,
     AdoptionHelpSubmission
 )
+from ..auth_models import Registration
 from ..schemas import (
     FeedAnimalResponse,
     RescueResponse,
@@ -26,6 +27,7 @@ from ..schemas import (
     AnimalHistoryItem,
     AnimalHistoryResponse
 )
+from .auth import get_current_user
 
 router = APIRouter(
     prefix="/api/animals",
@@ -136,6 +138,7 @@ async def submit_feed_activity(
     description: str = Form(...),
     latitude: Optional[float] = Form(None),
     longitude: Optional[float] = Form(None),
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Save a Feed an Animal activity."""
@@ -170,6 +173,7 @@ async def submit_feed_activity(
             saved_paths.append(path)
 
         record = FeedAnimalSubmission(
+            user_id=current_user.id,
             evidence_paths=json.dumps(saved_paths),
             location=location,
             latitude=latitude,
@@ -214,6 +218,7 @@ async def submit_rescue_report(
     priority: str = Form("normal"),
     latitude: Optional[float] = Form(None),
     longitude: Optional[float] = Form(None),
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Save a Rescue & Report activity."""
@@ -246,6 +251,7 @@ async def submit_rescue_report(
         )
 
         record = RescueReport(
+            user_id=current_user.id,
             photo_path=saved_path,
             location=location,
             latitude=latitude,
@@ -290,6 +296,7 @@ async def submit_adoption_help(
     contact: str = Form(...),
     age: Optional[str] = Form(None),
     gender: Optional[str] = Form(None),
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Save an animal adoption/help listing."""
@@ -322,6 +329,7 @@ async def submit_adoption_help(
         )
 
         record = AdoptionHelpSubmission(
+            user_id=current_user.id,
             photo_path=saved_path,
             animal_name=animal_name,
             animal_type=animal_type,
@@ -359,6 +367,7 @@ async def submit_adoption_help(
     response_model=list[AdoptionResponse]
 )
 def get_adoption_listings(
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Return animal listings for the Find Animals section."""
@@ -375,24 +384,28 @@ def get_adoption_listings(
     response_model=AnimalHistoryResponse
 )
 def get_animal_history(
+    current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Combine all three activity tables into one Animal History."""
 
     feed_records = (
         db.query(FeedAnimalSubmission)
+        .filter(FeedAnimalSubmission.user_id == current_user.id)
         .order_by(FeedAnimalSubmission.created_at.desc())
         .all()
     )
 
     rescue_records = (
         db.query(RescueReport)
+        .filter(RescueReport.user_id == current_user.id)
         .order_by(RescueReport.created_at.desc())
         .all()
     )
 
     adoption_records = (
         db.query(AdoptionHelpSubmission)
+        .filter(AdoptionHelpSubmission.user_id == current_user.id)
         .order_by(AdoptionHelpSubmission.created_at.desc())
         .all()
     )
