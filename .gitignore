@@ -220,3 +220,4 @@ __marimo__/
 backend/app/uploads/
 backend/app/private_uploads/
 backend/t*.db
+task*_files.zip

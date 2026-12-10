@@ -8,6 +8,7 @@ from sqlalchemy import (
     Text,
     Float,
     DateTime,
+    Boolean,
     ForeignKey,
     CheckConstraint
 )
@@ -190,3 +191,38 @@ class AdoptionHelpSubmission(Base):
             name="adoption_valid_karma"
         ),
     )
+
+
+class ImageAsset(Base):
+    """Facts and fingerprints of one uploaded photo (Phase 3). One row per tree submission."""
+    __tablename__ = "image_assets"
+
+    id = Column(Integer, primary_key=True, index=True)
+    tree_submission_id = Column(
+        Integer,
+        ForeignKey("tree_submissions.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True
+    )
+    user_id = Column(Integer, ForeignKey("registrations.id", ondelete="SET NULL"), nullable=True, index=True)
+
+    sha256 = Column(String(64), nullable=False, index=True)
+    dhash = Column(String(16), nullable=True, index=True)
+    real_format = Column(String(10), nullable=False)
+    width = Column(Integer, nullable=False)
+    height = Column(Integer, nullable=False)
+    file_size = Column(Integer, nullable=False)
+    original_path = Column(String(500), nullable=False)   # relative to private_uploads
+    display_path = Column(String(500), nullable=False)    # public URL path
+
+    exif_present = Column(Boolean, nullable=False, default=False)
+    exif_make = Column(String(100), nullable=True)
+    exif_model = Column(String(100), nullable=True)
+    exif_software = Column(String(100), nullable=True)
+    exif_datetime = Column(String(100), nullable=True)
+    exif_gps_lat = Column(Float, nullable=True)
+    exif_gps_lon = Column(Float, nullable=True)
+    c2pa_marker = Column(Boolean, nullable=False, default=False)
+    extra_json = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)

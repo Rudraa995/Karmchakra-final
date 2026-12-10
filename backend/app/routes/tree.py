@@ -1,12 +1,16 @@
+import os
+
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
 from ..auth_models import Registration
 from ..database import get_db
-from ..models import TreeSubmission
+from ..models import ImageAsset, TreeSubmission
 from ..schemas import TreeResponse
 from ..services.image_intake import MAX_FILE_SIZE, ImageRejected, remove_saved_image, save_uploaded_image
+from ..services import image_intake
+from ..services.image_metadata import extract_image_facts
 from ..services.rate_limit import tree_submit_limiter
 from ..services.verification import verify_tree_submission
 from .auth import get_current_user
@@ -123,6 +127,31 @@ async def submit_tree(
 
         # 11. Save record to database
         db.add(tree)
+        db.flush()                       # gives the tree its id, nothing saved yet
+
+        # 11b. Save facts + fingerprints of the photo (Phase 3). Never blocks the upload.
+        facts = extract_image_facts(file_data)
+        db.add(ImageAsset(
+            tree_submission_id=tree.id,
+            user_id=current_user.id,
+            sha256=facts.sha256,
+            dhash=facts.dhash,
+            real_format=saved.real_format,
+            width=saved.width,
+            height=saved.height,
+            file_size=len(file_data),
+            original_path=os.path.relpath(saved.original_file, image_intake.PRIVATE_UPLOAD_ROOT).replace("\\", "/"),
+            display_path=saved.display_url_path,
+            exif_present=facts.exif_present,
+            exif_make=facts.exif_make,
+            exif_model=facts.exif_model,
+            exif_software=facts.exif_software,
+            exif_datetime=facts.exif_datetime,
+            exif_gps_lat=facts.exif_gps_lat,
+            exif_gps_lon=facts.exif_gps_lon,
+            c2pa_marker=facts.c2pa_marker,
+            extra_json=facts.extra_json(),
+        ))
         db.commit()
         db.refresh(tree)
 
