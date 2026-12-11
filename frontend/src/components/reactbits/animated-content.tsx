@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type AnimatedContentProps = {
   children: ReactNode;
@@ -30,6 +30,22 @@ export default function AnimatedContent({
   scale = 0.98,
   blur = 4,
 }: AnimatedContentProps) {
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // Users who prefer reduced motion get the content immediately — never
+  // start from opacity 0 for them (also guards content if JS animates late).
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   const sign = reverse ? -1 : 1;
   const initial = {
     x: direction === "horizontal" ? distance * sign : 0,

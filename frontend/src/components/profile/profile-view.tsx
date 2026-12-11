@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CountUp from "@/components/reactbits/count-up";
-import { API_BASE_URL, apiRequest, clearSession, getSavedUser, getToken, updateSavedUser, type SavedUser } from "@/lib/api";
+import { ApiError, API_BASE_URL, apiRequest, clearSession, getSavedUser, getToken, updateSavedUser, type SavedUser } from "@/lib/api";
 import { KARMA_DOMAINS } from "@/lib/karma";
 
 type DomainProgress = { name: string; icon: string; pts: number; goal: number };
@@ -59,6 +60,7 @@ export default function ProfileView() {
   const [toast, setToast] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
   const [avatarPhoto, setAvatarPhoto] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false);
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [editValues, setEditValues] = useState({ name: "", email: "", phone: "", bio: "" });
@@ -77,6 +79,7 @@ export default function ProfileView() {
 
   useEffect(() => {
     const saved = getSavedUser();
+    setLoggedIn(Boolean(getToken()));
     setProfile((current) => applyUser(current, saved));
     const photo = loadPhoto(saved);
     if (photo) setAvatarPhoto(photo);
@@ -128,6 +131,7 @@ export default function ProfileView() {
   const init = async () => {
     const token = getToken();
     if (!token) {
+      setLoggedIn(false);
       showToast("You are not logged in. Please log in to view your profile.");
       return;
     }
@@ -137,8 +141,14 @@ export default function ProfileView() {
         method: "GET",
         headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });
+      setLoggedIn(true);
       setProfile((current) => applyUser(current, result));
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        // Session is dead (apiRequest already cleared it) — show guest UI.
+        setLoggedIn(false);
+        return;
+      }
       console.error("Could not load profile from API:", error);
       showToast(`Profile loaded from saved details. API: ${(error as Error).message}`);
     }
@@ -148,6 +158,10 @@ export default function ProfileView() {
   const circumference = 339.3;
 
   const openEdit = () => {
+    if (!loggedIn) {
+      router.push("/login");
+      return;
+    }
     setEditValues({
       name: profile.name === "KarmaChakra Member" ? "" : profile.name,
       email: profile.email,
@@ -218,7 +232,7 @@ export default function ProfileView() {
   };
 
   const handlePhoto = (file?: File) => {
-    if (!file) return;
+    if (!file || !loggedIn) return;
     if (!file.type.startsWith("image/")) {
       showToast("Please select a valid image.");
       return;
@@ -271,26 +285,28 @@ export default function ProfileView() {
             >
               <span>{(profile.name.trim()[0] || "K").toUpperCase()}</span>
             </div>
-            <label className="pf-cam" title="Change photo">
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={(event) => handlePhoto(event.target.files?.[0])}
-              />
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-            </label>
+            {loggedIn ? (
+              <label className="pf-cam" title="Change photo">
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={(event) => handlePhoto(event.target.files?.[0])}
+                />
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </label>
+            ) : null}
           </div>
 
           <div className="pf-id">
@@ -300,12 +316,20 @@ export default function ProfileView() {
             </p>
             <p className="pf-bio">{profile.bio}</p>
             <div className="pf-actions">
-              <button type="button" className="pf-btn" onClick={openEdit}>
-                Edit profile
-              </button>
-              <button type="button" className="pf-btn ghost" onClick={logout}>
-                Logout
-              </button>
+              {loggedIn ? (
+                <>
+                  <button type="button" className="pf-btn" onClick={openEdit}>
+                    Edit profile
+                  </button>
+                  <button type="button" className="pf-btn ghost" onClick={logout}>
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link href="/login" className="pf-btn">
+                  Log in to view your profile
+                </Link>
+              )}
             </div>
           </div>
 

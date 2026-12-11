@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { KARMA_DOMAINS } from "@/lib/karma";
 
 export default async function LegacyKarmaPage({
   searchParams,
@@ -6,5 +7,6 @@ export default async function LegacyKarmaPage({
   searchParams: Promise<{ domain?: string }>;
 }) {
   const { domain } = await searchParams;
-  redirect(`/dashboard/karma/${domain || "prakriti"}`);
+  const valid = KARMA_DOMAINS.some((item) => item.id === domain);
+  redirect(`/dashboard/karma/${valid ? domain : "prakriti"}`);
 }
