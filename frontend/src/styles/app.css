@@ -177,6 +177,90 @@ button:focus-visible {
   animation: kc-spin 0.9s linear infinite;
 }
 
+/* ---------- Web Interface Guidelines hardening ---------- */
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  touch-action: manipulation;
+}
+
+a,
+button,
+[role="button"],
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 3px;
+}
+
+/* Skip link: hidden until keyboard focus. */
+.kc-skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffd60a;
+  color: #001023;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.18s ease;
+}
+
+.kc-skip-link:focus-visible {
+  top: 12px;
+}
+
+/* Anchored sections must not hide under the fixed navbar. */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Drawers, menus and scrolling panels: stop scroll chaining to the page. */
+.dash-sidebar,
+.kl-page .kl-sidebar,
+.dash-chat-body,
+.pf-dialog,
+.dash-user-menu {
+  overscroll-behavior: contain;
+}
+
+/* Notched phones: keep floating controls clear of the screen edges. */
+@media (max-width: 991.98px) {
+  .mobile-menu-button {
+    right: calc(18px + env(safe-area-inset-right));
+  }
+}
+
+/* Numbers that update or compare read better with tabular figures. */
+.dash-shell .dash-stat-value,
+.dash-shell .dash-ring-value,
+.dash-shell .dash-table td,
+.dash-shell .dash-karma-mini-pct,
+.kl-page .karma-score-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Balanced heading wraps (no single orphan word). */
+.dash-page-head h1,
+.dash-welcome h1,
+.pf-id h1,
+.hero-section h1,
+.kl-page .heading-content h1 {
+  text-wrap: balance;
+}
+
 /* ---------- Responsive hardening (all pages) ---------- */
 
 /* Hero stats: keep all three on one row instead of wrapping 2 + 1. */

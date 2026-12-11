@@ -9,7 +9,7 @@ import { KARMA_DOMAINS } from "@/lib/karma";
 
 export default function Hero() {
   return (
-    <main id="home" className="hero-section">
+    <main id="main-content" className="hero-section">
       <div className="hero-glow" />
 
       <div className="container kc-container hero-content">
@@ -80,7 +80,7 @@ export default function Hero() {
               <div className="art-ring ring-two" />
 
               <div className="chakra-core-clip">
-                <img src="/assets/chakra-core.png" alt="KarmChakra" className="chakra-core-img" />
+                <img src="/assets/chakra-core.png" alt="KarmChakra" className="chakra-core-img" width={800} height={800} fetchPriority="high" />
               </div>
 
               <div className="chakra-center">

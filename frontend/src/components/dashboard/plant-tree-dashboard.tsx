@@ -188,7 +188,7 @@ export default function PlantTreeDashboard() {
       setStatus("Geolocation is not supported by your browser.");
       return;
     }
-    setStatus("Getting your location...");
+    setStatus("Getting your location…");
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
@@ -410,6 +410,7 @@ export default function PlantTreeDashboard() {
                       <button
                         type="button"
                         className="remove-photo"
+                        aria-label="Remove tree photo"
                         onClick={() => {
                           if (treePhoto) URL.revokeObjectURL(treePhoto.url);
                           setTreePhoto(null);
@@ -478,7 +479,7 @@ export default function PlantTreeDashboard() {
                     className="tree-input tree-textarea"
                     maxLength={500}
                     rows={5}
-                    placeholder="Describe your tree planting activity..."
+                    placeholder="Describe your tree planting activity…"
                     required
                     value={treeDescription}
                     onChange={(event) => setTreeDescription(event.target.value)}
@@ -500,7 +501,7 @@ export default function PlantTreeDashboard() {
 
                 <div className="kl-form-footer">
                 <button type="submit" className="submit-btn" disabled={treeSubmitting}>
-                  {treeSubmitting ? "Submitting..." : "Submit for Verification"}
+                  {treeSubmitting ? "Submitting…" : "Submit for Verification"}
                 </button>
                 <p className="secure-note">🔒 Your submission is securely processed for Karma verification.</p>
                 </div>
@@ -592,7 +593,7 @@ export default function PlantTreeDashboard() {
               </div>
               {!trees.length ? (
                 <div className="history-empty">
-                  🌱 {treesLoading ? "Loading tree history..." : treesError || "No trees planted yet."}
+                  🌱 {treesLoading ? "Loading tree history…" : treesError || "No trees planted yet."}
                   <br />
                   {!treesLoading && !treesError ? "Plant a tree to create your first history record." : null}
                 </div>
@@ -715,7 +716,7 @@ export default function PlantTreeDashboard() {
                     className="emergency-input emergency-textarea"
                     maxLength={1000}
                     rows={6}
-                    placeholder="Describe the environmental incident..."
+                    placeholder="Describe the environmental incident…"
                     required
                     value={incidentDescription}
                     onChange={(event) => setIncidentDescription(event.target.value)}
@@ -726,7 +727,7 @@ export default function PlantTreeDashboard() {
                 </div>
 
                 <button type="submit" className="emergency-submit-btn" disabled={incidentSubmitting}>
-                  {incidentSubmitting ? "Submitting..." : "Submit Report"}
+                  {incidentSubmitting ? "Submitting…" : "Submit Report"}
                 </button>
                 <p className="emergency-secure-note">🔒 Your report is securely processed.</p>
               </form>

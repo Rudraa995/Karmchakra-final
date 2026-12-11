@@ -207,19 +207,19 @@ export default function DashboardSettingsPage() {
             </div>
 
             {message ? (
-              <p className="dash-note" style={{ marginTop: 14, color: "var(--status-verified)" }}>
+              <p className="dash-note" role="status" style={{ marginTop: 14, color: "var(--status-verified)" }}>
                 {message}
               </p>
             ) : null}
             {error ? (
-              <p className="dash-note" style={{ marginTop: 14, color: "var(--status-rejected)" }}>
+              <p className="dash-note" role="alert" style={{ marginTop: 14, color: "var(--status-rejected)" }}>
                 {error}
               </p>
             ) : null}
 
             <div className="dash-form-actions">
               <button type="submit" className="dash-btn dash-btn--primary" disabled={saving}>
-                {saving ? "Saving..." : "Save changes"}
+                {saving ? "Saving…" : "Save changes"}
               </button>
             </div>
           </form>

@@ -145,7 +145,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
 
       <div className="dash-sidebar-bottom">
         <div className="dash-quote-card">
-          <img src="/assets/login_karm.png" alt="" aria-hidden="true" />
+          <img src="/assets/login_karm.png" alt="" aria-hidden="true" width={132} height={132} loading="lazy" />
           <p>“Live with Karma, Grow with Wisdom.”</p>
           <span>Your daily reminder</span>
         </div>

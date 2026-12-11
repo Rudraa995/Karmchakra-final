@@ -84,6 +84,28 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
     return !message;
   };
 
+  // Move keyboard focus to the first invalid field after a failed submit.
+  // Validation state lands asynchronously, so retry for a few frames until
+  // the invalid class is actually in the DOM.
+  const focusFirstError = () => {
+    let attempts = 0;
+    const tryFocus = () => {
+      const target = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        ".field.invalid input, .field.invalid textarea",
+      );
+      if (target) {
+        target.focus();
+        return;
+      }
+      if (attempts++ < 10) requestAnimationFrame(tryFocus);
+    };
+    requestAnimationFrame(tryFocus);
+  };
+
+  // NOTE: no onBlur validation on purpose. Validating on blur fires a state
+  // update between mousedown and mouseup on the submit button, which can
+  // swallow the click entirely (first click does nothing). Validate on
+  // submit instead and clear each field's error as the user types.
   const validateLogin = () => {
     const emailOk = setError(
       "loginEmail",
@@ -150,7 +172,10 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateLogin()) return;
+    if (!validateLogin()) {
+      focusFirstError();
+      return;
+    }
 
     setLoading(true);
     setAlert(null);
@@ -200,7 +225,10 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
 
   const handleSignup = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateSignup()) return;
+    if (!validateSignup()) {
+      focusFirstError();
+      return;
+    }
 
     setLoading(true);
     setAlert(null);
@@ -277,11 +305,12 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
 
   const updatePhone = (event: ChangeEvent<HTMLInputElement>) => {
     setPhone(event.target.value.replace(/\D/g, "").slice(0, 10));
+    setErrors((current) => ({ ...current, phone: "" }));
   };
 
   return (
     <div className="login-page">
-      <main className="auth">
+      <main className="auth" id="main-content">
         <section className="brand">
           <Link href="/" className="logo">
             KarmaChakra
@@ -330,11 +359,15 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                   <input
                     type="email"
                     id="loginEmail"
+                    name="email"
+                    spellCheck={false}
                     autoComplete="email"
                     placeholder="you@example.com"
                     value={loginEmail}
-                    onChange={(event) => setLoginEmail(event.target.value)}
-                    onBlur={validateLogin}
+                    onChange={(event) => {
+                      setLoginEmail(event.target.value);
+                      setErrors((current) => ({ ...current, loginEmail: "" }));
+                    }}
                   />
                   <small className="error">{errors.loginEmail}</small>
                 </div>
@@ -345,6 +378,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                     <input
                       type={visible.loginPassword ? "text" : "password"}
                       id="loginPassword"
+                      name="password"
                       autoComplete="current-password"
                       placeholder="Enter your password"
                       value={loginPassword}
@@ -383,7 +417,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                 </div>
 
                 <button type="submit" className="btn" disabled={loading}>
-                  {loading ? "Please wait..." : "Login"}
+                  {loading ? "Please wait…" : "Login"}
                 </button>
                 <p className="switch">
                   New to KarmaChakra?{" "}
@@ -408,11 +442,14 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                   <input
                     type="text"
                     id="name"
+                    name="full_name"
                     autoComplete="name"
                     placeholder="Your full name"
                     value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    onBlur={validateSignup}
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      setErrors((current) => ({ ...current, name: "" }));
+                    }}
                   />
                   <small className="error">{errors.name}</small>
                 </div>
@@ -422,11 +459,15 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                   <input
                     type="email"
                     id="signupEmail"
+                    name="email"
+                    spellCheck={false}
                     autoComplete="email"
                     placeholder="you@example.com"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    onBlur={validateSignup}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setErrors((current) => ({ ...current, email: "" }));
+                    }}
                   />
                   <small className="error">{errors.email}</small>
                 </div>
@@ -436,13 +477,13 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                   <input
                     type="tel"
                     id="phone"
+                    name="phone"
                     autoComplete="tel"
                     inputMode="numeric"
                     maxLength={10}
                     placeholder="10-digit mobile number"
                     value={phone}
                     onChange={updatePhone}
-                    onBlur={validateSignup}
                   />
                   <small className="error">{errors.phone}</small>
                 </div>
@@ -453,6 +494,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                     <input
                       type={visible.signupPassword ? "text" : "password"}
                       id="signupPassword"
+                      name="password"
                       autoComplete="new-password"
                       placeholder="Create a strong password"
                       value={password}
@@ -487,6 +529,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                     <input
                       type={visible.confirm ? "text" : "password"}
                       id="confirm"
+                      name="confirm_password"
                       autoComplete="new-password"
                       placeholder="Re-enter your password"
                       value={confirm}
@@ -517,7 +560,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
                 </div>
 
                 <button type="submit" className="btn" disabled={loading}>
-                  {loading ? "Please wait..." : "Create account"}
+                  {loading ? "Please wait…" : "Create account"}
                 </button>
                 <p className="switch">
                   Already have an account?{" "}

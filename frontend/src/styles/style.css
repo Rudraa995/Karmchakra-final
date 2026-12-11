@@ -7512,7 +7512,7 @@ select.tree-input option {
     margin: 20px 0;
     padding: 30px;
     background: rgba(255, 255, 255, 0.025);
-    transition: all 0.25s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
 .seva-upload-box:hover {
@@ -7927,7 +7927,7 @@ select.tree-input option {
     cursor: pointer;
     border: 1px solid rgba(255, 207, 6, 0.2);
     background: rgba(255, 255, 255, 0.025);
-    transition: all 0.25s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
 .priority-option:hover {

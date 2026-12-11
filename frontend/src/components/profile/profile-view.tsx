@@ -263,7 +263,7 @@ export default function ProfileView() {
 
   return (
     <div className="profile-page">
-      <main className="pf">
+      <main className="pf" id="main-content">
         <section className="pf-hero">
           <div className="pf-avatar-wrap">
             <svg className="pf-ring" viewBox="0 0 120 120" aria-hidden="true">
@@ -459,6 +459,8 @@ export default function ProfileView() {
             <input
               type="email"
               id="fEmail"
+              name="email"
+              spellCheck={false}
               autoComplete="email"
               value={editValues.email}
               onChange={(event) => setEditValues((values) => ({ ...values, email: event.target.value }))}
@@ -503,7 +505,7 @@ export default function ProfileView() {
               Cancel
             </button>
             <button type="submit" className="pf-btn" disabled={saving}>
-              {saving ? "Saving..." : "Save changes"}
+              {saving ? "Saving…" : "Save changes"}
             </button>
           </div>
         </form>

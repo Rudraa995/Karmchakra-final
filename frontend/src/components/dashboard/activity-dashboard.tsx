@@ -88,7 +88,7 @@ export default function ActivityDashboard({ config }: Props) {
     }
 
     setLocating(true);
-    setLocationStatus("Getting your location...");
+    setLocationStatus("Getting your location…");
     setLocationError(false);
 
     navigator.geolocation.getCurrentPosition(
@@ -287,7 +287,7 @@ export default function ActivityDashboard({ config }: Props) {
                     value={location}
                   />
                   <button type="button" className="location-btn" onClick={useMyLocation} disabled={locating}>
-                    📍 {locating ? "Getting Location..." : "Get Location"}
+                    📍 {locating ? "Getting Location…" : "Get Location"}
                   </button>
                 </div>
                 <div className={`location-status${locationError ? " error" : ""}`}>{locationStatus}</div>
@@ -302,7 +302,7 @@ export default function ActivityDashboard({ config }: Props) {
                   className="tree-input tree-textarea"
                   maxLength={500}
                   rows={5}
-                  placeholder="Describe what you did, who it helped and how it made a difference..."
+                  placeholder="Describe what you did, who it helped and how it made a difference…"
                   required
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
@@ -327,7 +327,7 @@ export default function ActivityDashboard({ config }: Props) {
 
               <div className="kl-form-footer">
               <button type="submit" className="submit-btn" disabled={submitting}>
-                <span>{submitting ? "Submitting..." : "Submit for Verification"}</span>
+                <span>{submitting ? "Submitting…" : "Submit for Verification"}</span>
                 {submitting ? <span className="kc-spin">⟳</span> : null}
               </button>
 

@@ -133,7 +133,7 @@ export default function KarmaLogLayout({
         style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}
       >
         <p style={{ color: "var(--muted)", fontSize: 13 }}>
-          {authorized === false ? "Redirecting to login..." : "Checking your session..."}
+          {authorized === false ? "Redirecting to login…" : "Checking your session…"}
         </p>
       </div>
     );
@@ -201,7 +201,7 @@ export default function KarmaLogLayout({
         aria-hidden="true"
       />
 
-      <main className="main-content kl-main">
+      <main id="main-content" className="main-content kl-main">
         <div className="page-heading">
           <Link href={backHref} className="back-link">
             ← {backLabel}

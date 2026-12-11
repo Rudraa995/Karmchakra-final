@@ -131,6 +131,9 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
   return (
     <DashboardUserContext.Provider value={{ user, setUser }}>
+      <a className="kc-skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div className="dash-shell">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div
@@ -140,7 +143,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         />
         <div className="dash-main">
           <Topbar onMenu={() => setSidebarOpen((value) => !value)} />
-          <main className="dash-content">{children}</main>
+          <main id="main-content" className="dash-content">{children}</main>
         </div>
       </div>
     </DashboardUserContext.Provider>

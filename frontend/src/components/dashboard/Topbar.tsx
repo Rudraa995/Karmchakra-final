@@ -46,7 +46,7 @@ export default function Topbar({ onMenu }: TopbarProps) {
 
         <div className="dash-welcome">
           <h1>Welcome back, {user.name}!</h1>
-          <p>Your Karma Journey is making a difference...</p>
+          <p>Your Karma Journey is making a difference…</p>
         </div>
       </div>
 

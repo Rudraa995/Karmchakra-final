@@ -191,7 +191,7 @@ export default function JeevaDashboard() {
       return;
     }
 
-    setStatus("Getting your location...");
+    setStatus("Getting your location…");
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
@@ -548,7 +548,7 @@ export default function JeevaDashboard() {
                     id="descriptionInput"
                     className="seva-textarea"
                     rows={4}
-                    placeholder="Tell us about the animal you fed, what you provided, and how you helped..."
+                    placeholder="Tell us about the animal you fed, what you provided, and how you helped…"
                     required
                     value={feedDescription}
                     onChange={(event) => setFeedDescription(event.target.value)}
@@ -580,7 +580,7 @@ export default function JeevaDashboard() {
 
                 <div className="kl-form-footer">
                 <button type="submit" className="seva-submit-btn" disabled={feedSubmitting}>
-                  {feedSubmitting ? "Submitting..." : "Submit Seva for Verification"}
+                  {feedSubmitting ? "Submitting…" : "Submit Seva for Verification"}
                 </button>
 
                 {feedSuccess ? (
@@ -715,7 +715,7 @@ export default function JeevaDashboard() {
               </div>
 
               <button type="button" className="seva-submit-btn" onClick={submitRescue} disabled={rescueSubmitting}>
-                {rescueSubmitting ? "Submitting Report..." : "Submit Rescue Report"}
+                {rescueSubmitting ? "Submitting Report…" : "Submit Rescue Report"}
               </button>
 
               {rescueSuccess ? (
@@ -874,7 +874,7 @@ export default function JeevaDashboard() {
                       id="adoptAnimalDetails"
                       className="seva-textarea"
                       rows={4}
-                      placeholder="Describe the animal, personality, health condition and care requirements..."
+                      placeholder="Describe the animal, personality, health condition and care requirements…"
                       value={adoptValues.details}
                       onChange={(event) =>
                         setAdoptValues((values) => ({ ...values, details: event.target.value }))
@@ -909,7 +909,7 @@ export default function JeevaDashboard() {
                     onClick={submitAdoption}
                     disabled={adoptSubmitting}
                   >
-                    {adoptSubmitting ? "Submitting..." : "List Animal for Adoption"}
+                    {adoptSubmitting ? "Submitting…" : "List Animal for Adoption"}
                   </button>
 
                   {adoptSuccess ? (
@@ -936,7 +936,7 @@ export default function JeevaDashboard() {
                   </div>
 
                   <div className="adoption-cards">
-                    {animalsLoading ? <p>Loading available animals...</p> : null}
+                    {animalsLoading ? <p>Loading available animals…</p> : null}
                     {animalsError ? <p>{animalsError}</p> : null}
                     {!animalsLoading && !animalsError && animals.length === 0 ? (
                       <p>No animals are currently listed for adoption.</p>
@@ -1077,7 +1077,7 @@ export default function JeevaDashboard() {
                 {!history.length ? (
                   <div className="history-empty">
                     <div>🐾</div>
-                    <h3>{historyLoading ? "Loading your history..." : "No Animal History Yet"}</h3>
+                    <h3>{historyLoading ? "Loading your history…" : "No Animal History Yet"}</h3>
                     <p>
                       {historyError ||
                         "Complete a Jeeva Karma activity and your record will appear here."}
