@@ -64,7 +64,7 @@ body {
   padding: 15px 25px;
   border-radius: 30px;
   color: #001023;
-  font-size: 15px;
+  font-size: 13.2px;
   font-weight: 700;
   background: linear-gradient(135deg, #ffc300, #ffc300);
   box-shadow: 0 13px 32px rgba(255, 201, 3, 0.2);
@@ -123,7 +123,7 @@ button:focus-visible {
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 44px;
+  font-size: 38.72px;
   color: var(--gold);
 }
 
@@ -212,7 +212,7 @@ button:focus-visible,
   border-radius: 10px;
   background: #ffd60a;
   color: #001023;
-  font-size: 13px;
+  font-size: 11.44px;
   font-weight: 700;
   text-decoration: none;
   transition: top 0.18s ease;
@@ -286,7 +286,7 @@ button:focus-visible,
   border-radius: 999px;
   background: #ffc300;
   color: #001023;
-  font-size: 15px;
+  font-size: 13.2px;
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -417,7 +417,7 @@ button:focus-visible,
   }
 
   .hero-stats .stat-number {
-    font-size: 22px;
+    font-size: 19.36px;
   }
 
   .hero-stats .stat-label {
@@ -426,7 +426,8 @@ button:focus-visible,
   }
 }
 
-/* Form fields at 16px+ stop iOS Safari from auto-zooming on focus. */
+/* Form fields at 16px+ stop iOS Safari from auto-zooming on focus.
+   Intentionally NOT reduced with the global font shrink above. */
 @media (max-width: 767.98px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   textarea,

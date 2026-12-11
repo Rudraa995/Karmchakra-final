@@ -117,7 +117,7 @@ export function buildFallbackReply(
     }
 
     if (/^(namaste|namaskar|hello|hi|hey)\b/i.test(lower)) {
-      return "Namaste 🙏 Hu Karma Guru chu. KarmChakra na 6 karmas, verification, levels ke rewards vishe puchho.";
+      return "Namaste. Hu Karma Guru chu. KarmChakra na 6 karmas, verification, levels ke rewards vishe puchho.";
     }
 
     if (/week plan|7 day|7-day|weekly plan|saptah|saptaah/.test(lower)) {
@@ -163,7 +163,7 @@ export function buildFallbackReply(
   const name = context.user.name.split(" ")[0] || context.user.name;
 
   if (/^(namaste|namaskar|hello|hi|hey)\b/i.test(lower)) {
-    return `Namaste 🙏 ${name}. Tamara pase ${context.totalMudra} Mudrā ane ${context.totalActions} actions che. Kaho, hu su madad karu?`;
+    return `Namaste ${name}. Tamara pase ${context.totalMudra} Mudrā ane ${context.totalActions} actions che. Kaho, hu su madad karu?`;
   }
 
   if (/week plan|7 day|7-day|weekly plan|saptah|saptaah/.test(lower)) {
@@ -208,7 +208,7 @@ export function buildFallbackReply(
   }
 
   if (/suggest|next|which karma|what should|kya karu|su karu/.test(lower)) {
-    return `Namaste 🙏 ${name}, ${nextKarma(context)} Aek nanu verifiable action aaj puro karo.`;
+    return `Namaste ${name}, ${nextKarma(context)} Aek nanu verifiable action aaj puro karo.`;
   }
 
   if (/motivat|tired|give up|continue|lazy|sad|stress/.test(lower)) {

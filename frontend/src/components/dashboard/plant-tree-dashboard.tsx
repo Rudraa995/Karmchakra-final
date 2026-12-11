@@ -7,6 +7,7 @@ import KarmaIcon from "@/components/karma-icon";
 import { useCompetitions, useRewardTiers } from "@/lib/catalog-data";
 import {
   Camera,
+  Check,
   Gift,
   Lock,
   MapPin,
@@ -216,7 +217,7 @@ export default function PlantTreeDashboard() {
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
         setText(`${lat.toFixed(6)}, ${lon.toFixed(6)}`);
-        setStatus("✓ Location detected successfully.");
+        setStatus("Location detected successfully.");
         onSuccess(lat, lon);
       },
       () => setStatus("Unable to get location. Please allow location access."),
@@ -867,7 +868,9 @@ export default function PlantTreeDashboard() {
 
       <div className={`success-overlay${showTreeSuccess ? " show" : ""}`}>
         <div className="success-card">
-          <div className="success-icon">✓</div>
+          <div className="success-icon">
+            <Check size={30} strokeWidth={2.5} />
+          </div>
           <span className="section-kicker">SUBMISSION RECEIVED</span>
           <h2>Tree Added!</h2>
           <p>Your tree has been added to Tree History.</p>
@@ -891,7 +894,9 @@ export default function PlantTreeDashboard() {
 
       <div className={`emergency-success-overlay${showIncidentSuccess ? " show" : ""}`}>
         <div className="emergency-success-card">
-          <div className="emergency-success-icon">✓</div>
+          <div className="emergency-success-icon">
+            <Check size={28} strokeWidth={2.5} />
+          </div>
           <span>REPORT SUBMITTED</span>
           <h2>Report Submitted Successfully!</h2>
           <p>Your environmental incident report has been submitted.</p>

@@ -97,7 +97,7 @@ a {
     gap: 12px;
     color: #d9e4f8 !important;
     font-family: "Fraunces", serif;
-    font-size: 27px;
+    font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px
 }
@@ -111,7 +111,7 @@ a {
 
 .nav-link {
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     padding: 11px 16px !important;
     transition: color .25s ease, background .25s ease
@@ -196,20 +196,20 @@ a {
     border-radius: 25px;
     color: #ffc300;
     background: rgba(0, 19, 41, .36);
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 3px
 }
 
 .eyebrow span:first-child {
-    font-size: 16px;
+    font-size: 14.08px;
     letter-spacing: 0
 }
 
 .hero-copy h1 {
     margin: 0;
     color: #dde7f9;
-    font-size: clamp(72px, 6.2vw, 108px);
+    font-size: clamp(63.36px, 5.46vw, 95.04px);
     line-height: .86;
     font-weight: 500;
     letter-spacing: -2px
@@ -226,7 +226,7 @@ a {
     max-width: 690px;
     margin: 30px 0 22px;
     color: #eaf1ff;
-    font-size: clamp(28px, 2.3vw, 42px);
+    font-size: clamp(24.64px, 2.02vw, 36.96px);
     line-height: 1.12;
     font-weight: 600
 }
@@ -235,7 +235,7 @@ a {
     max-width: 680px;
     margin: 0;
     color: #a0aab9;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.72
 }
 
@@ -251,7 +251,7 @@ a {
     min-width: 176px;
     padding: 15px 25px;
     border-radius: 30px;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease
 }
@@ -294,14 +294,14 @@ a {
 .stat-number {
     color: #dbe6f9;
     font-family: "Fraunces", serif;
-    font-size: 30px;
+    font-size: 26.4px;
     line-height: 1
 }
 
 .stat-label {
     margin-top: 8px;
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px
 }
@@ -317,7 +317,7 @@ a {
 .chakra-hint {
     margin: 0 0 18px;
     color: #ffc300;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -382,21 +382,21 @@ a {
 
 .chakra-center-symbol {
     color: rgba(227, 236, 251, .55);
-    font-size: clamp(14px, 1.6vw, 20px);
+    font-size: clamp(12.32px, 1.41vw, 17.6px);
     margin-bottom: 4px
 }
 
 .chakra-center-number {
     font-family: "Fraunces", serif;
     color: #dce7f9;
-    font-size: clamp(20px, 2.6vw, 34px);
+    font-size: clamp(17.6px, 2.29vw, 29.92px);
     line-height: 1
 }
 
 .chakra-center-label {
     margin-top: 6px;
     color: #ffd60a;
-    font-size: clamp(8px, .9vw, 11px);
+    font-size: clamp(8px, .7.92vw, 9.68px);
     font-weight: 600;
     letter-spacing: 2px
 }
@@ -404,7 +404,7 @@ a {
 .chakra-center-level {
     margin-top: 4px;
     color: #ffc300;
-    font-size: clamp(9px, 1vw, 12px);
+    font-size: clamp(9px, 0.88vw, 10.56px);
     font-weight: 600
 }
 
@@ -490,7 +490,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 19.36px;
     background: rgba(var(--tone-rgb, var(--tone-gold)), .28);
     box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .5), 0 10px 24px rgba(0, 8, 20, .35);
     transition: box-shadow .3s ease
@@ -503,7 +503,7 @@ a {
 
 .orbit-badge-label {
     color: #e2ebfb;
-    font-size: 11.5px;
+    font-size: 10.12px;
     font-weight: 600;
     text-align: center;
     text-shadow: 0 2px 8px rgba(0, 8, 20, .7)
@@ -545,14 +545,14 @@ a {
 
 .section-kicker {
     color: #ffc300;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px
 }
 
 .section-heading h2 {
     margin: 14px 0 12px;
-    font-size: clamp(34px, 4vw, 50px);
+    font-size: clamp(29.92px, 3.52vw, 44px);
     color: #d9e5f8;
     font-weight: 600
 }
@@ -560,7 +560,7 @@ a {
 .section-heading p {
     margin: 0;
     color: #8fa3c2;
-    font-size: 16px
+    font-size: 14.08px
 }
 
 .heading-divider {
@@ -610,7 +610,7 @@ a {
     height: 56px;
     margin-bottom: 20px;
     border-radius: 50%;
-    font-size: 24px;
+    font-size: 21.12px;
     background: rgba(var(--tone-rgb, var(--tone-gold)), .28);
     box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .45)
 }
@@ -618,14 +618,14 @@ a {
 .karma-card-title {
     margin: 0 0 6px;
     color: #e5edfc;
-    font-size: 22px;
+    font-size: 19.36px;
     font-weight: 600
 }
 
 .karma-card-subtitle {
     margin: 0 0 16px;
     color: #8fa3c2;
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .karma-card-action {
@@ -633,7 +633,7 @@ a {
     padding-top: 14px;
     border-top: 1px solid var(--border);
     color: #ffc300;
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 600
 }
 
@@ -654,7 +654,7 @@ a {
 
 .impact-panel h2 {
     margin: 0 0 40px;
-    font-size: clamp(30px, 3.6vw, 42px);
+    font-size: clamp(26.4px, 3.17vw, 36.96px);
     color: #d9e5f8;
     font-weight: 600
 }
@@ -667,21 +667,21 @@ a {
 
 .impact-stat-icon {
     display: block;
-    font-size: 26px;
+    font-size: 22.88px;
     margin-bottom: 10px
 }
 
 .impact-stat-value {
     font-family: "Fraunces", serif;
     color: #dce7f9;
-    font-size: clamp(22px, 2.2vw, 30px);
+    font-size: clamp(19.36px, 1.94vw, 26.4px);
     line-height: 1
 }
 
 .impact-stat-label {
     margin-top: 8px;
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase
@@ -702,13 +702,13 @@ a {
 
 .dummy-section h2 {
     margin: 14px 0;
-    font-size: clamp(45px, 5vw, 75px);
+    font-size: clamp(39.6px, 4.4vw, 66px);
     color: #d9e5f8
 }
 
 .dummy-section p {
     color: #8fa3c2;
-    font-size: 17px
+    font-size: 14.96px
 }
 
 .join-section {
@@ -726,21 +726,21 @@ a {
     display: inline-block;
     margin-bottom: 18px;
     color: #ffc300;
-    font-size: 26px
+    font-size: 22.88px
 }
 
 .footer-tagline {
     margin: 0 0 8px;
     font-family: "Fraunces", serif;
     color: #e5edfc;
-    font-size: clamp(20px, 2.4vw, 28px);
+    font-size: clamp(17.6px, 2.11vw, 24.64px);
     font-weight: 600
 }
 
 .footer-caption {
     margin: 0;
     color: #616c7c;
-    font-size: 13px;
+    font-size: 11.44px;
     letter-spacing: .3px
 }
 
@@ -780,14 +780,14 @@ a {
     height: 76px;
     margin: 0 auto 22px;
     border-radius: 50%;
-    font-size: 32px;
+    font-size: 28.16px;
     background: rgba(var(--tone-rgb, var(--tone-gold)), .28);
     box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .5)
 }
 
 .karma-detail-card h1 {
     margin: 14px 0 18px;
-    font-size: clamp(34px, 4.2vw, 48px);
+    font-size: clamp(29.92px, 3.7vw, 42.24px);
     color: #dde7f9;
     font-weight: 600
 }
@@ -796,7 +796,7 @@ a {
     max-width: 560px;
     margin: 0 auto 32px;
     color: #a0aab9;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.72
 }
 
@@ -814,7 +814,7 @@ a {
 
 .karma-detail-action-label {
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase
@@ -822,13 +822,13 @@ a {
 
 .karma-detail-action-value {
     color: #e5edfc;
-    font-size: 17px;
+    font-size: 14.96px;
     font-weight: 600
 }
 
 .karma-detail-action-points {
     color: #ffc300;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
@@ -850,12 +850,12 @@ a {
 }
 
 .karma-card--compact .karma-card-title {
-    font-size: 15px
+    font-size: 13.2px
 }
 
 @media (max-width:1199px) {
     .hero-copy h1 {
-        font-size: 82px
+        font-size: 72.16px
     }
     .hero-stats {
         gap: 32px
@@ -926,7 +926,7 @@ a {
 
 @media (max-width:575px) {
     .kc-brand {
-        font-size: 23px
+        font-size: 20.24px
     }
     .brand-symbol {
         width: 27px;
@@ -940,14 +940,14 @@ a {
         letter-spacing: 2px
     }
     .hero-copy h1 {
-        font-size: 64px;
+        font-size: 56.32px;
         letter-spacing: -1px
     }
     .hero-copy h2 {
-        font-size: 31px
+        font-size: 27.28px
     }
     .hero-description {
-        font-size: 14px;
+        font-size: 12.32px;
         line-height: 1.7
     }
     .hero-actions {
@@ -963,7 +963,7 @@ a {
         flex-wrap: wrap
     }
     .stat-number {
-        font-size: 26px
+        font-size: 22.88px
     }
     .stat-label {
         font-size: 9px;
@@ -978,7 +978,7 @@ a {
     .orbit-badge-circle {
         width: 42px;
         height: 42px;
-        font-size: 17px
+        font-size: 14.96px
     }
     .orbit-badge-label {
         font-size: 9px
@@ -1019,7 +1019,7 @@ a {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 16px;
+    font-size: 14.08px;
     font-weight: 600;
     margin-bottom: 6px;
     color: #e5edfc
@@ -1031,7 +1031,7 @@ a {
 }
 
 .form-help {
-    font-size: 13px;
+    font-size: 11.44px;
     color: var(--muted);
     margin-bottom: 12px
 }
@@ -1056,19 +1056,19 @@ a {
 }
 
 .upload-icon {
-    font-size: 32px;
+    font-size: 28.16px;
     margin-bottom: 8px
 }
 
 .upload-title {
     font-weight: 600;
-    font-size: 15px;
+    font-size: 13.2px;
     margin-bottom: 4px;
     color: var(--gold-light)
 }
 
 .upload-subtitle {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted)
 }
 
@@ -1099,7 +1099,7 @@ a {
     border: none;
     background: rgba(0, 8, 20, 0.7);
     color: #fff;
-    font-size: 18px;
+    font-size: 15.84px;
     line-height: 1;
     cursor: pointer
 }
@@ -1109,7 +1109,7 @@ a {
     padding: 12px 14px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 12.32px;
     font-family: inherit;
     outline: none;
     background: rgba(0, 8, 20, 0.2);
@@ -1132,7 +1132,7 @@ a {
 
 .character-count {
     text-align: right;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin-top: 4px
 }
@@ -1153,7 +1153,7 @@ a {
     border-radius: 10px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #000f21;
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease
@@ -1165,7 +1165,7 @@ a {
 }
 
 .location-status {
-    font-size: 12px;
+    font-size: 10.56px;
     margin-top: 6px;
     color: #7bc47f
 }
@@ -1185,17 +1185,17 @@ a {
 }
 
 .verification-icon {
-    font-size: 22px
+    font-size: 19.36px
 }
 
 .verification-info h3 {
-    font-size: 14px;
+    font-size: 12.32px;
     margin: 0 0 4px;
     color: #e5edfc
 }
 
 .verification-info p {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin: 0
 }
@@ -1207,7 +1207,7 @@ a {
     border-radius: 30px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #001023;
-    font-size: 16px;
+    font-size: 14.08px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -1253,7 +1253,7 @@ a {
 
 .secure-note {
     text-align: center;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin-top: 14px
 }
@@ -1293,21 +1293,21 @@ a {
     justify-content: center;
     border-radius: 24px;
     background: rgba(255, 208, 7, 0.10);
-    font-size: 48px;
+    font-size: 42.24px;
     flex-shrink: 0
 }
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
     font-family: "Fraunces", serif;
-    font-size: clamp(42px, 6vw, 68px);
+    font-size: clamp(36.96px, 5.28vw, 59.84px);
     font-weight: 700
 }
 
 .seva-activity-header p {
     max-width: 650px;
     margin: 0;
-    font-size: 17px;
+    font-size: 14.96px;
     line-height: 1.7;
     opacity: 0.75
 }
@@ -1330,7 +1330,7 @@ a {
 .seva-goal-main h2 {
     margin: 8px 0;
     font-family: "Fraunces", serif;
-    font-size: 38px
+    font-size: 33.44px
 }
 
 .seva-goal-main p {
@@ -1348,11 +1348,11 @@ a {
 
 .seva-goal-points strong {
     display: block;
-    font-size: 38px
+    font-size: 33.44px
 }
 
 .seva-goal-points span {
-    font-size: 13px;
+    font-size: 11.44px;
     opacity: 0.7
 }
 
@@ -1383,24 +1383,24 @@ a {
     justify-content: center;
     border-radius: 15px;
     background: rgba(255, 208, 7, 0.08);
-    font-size: 28px;
+    font-size: 24.64px;
     flex-shrink: 0
 }
 
 .seva-history-content h3 {
     margin: 0 0 5px;
-    font-size: 17px;
+    font-size: 14.96px;
     font-weight: 700
 }
 
 .seva-history-content p {
     margin: 0 0 4px;
-    font-size: 13px;
+    font-size: 11.44px;
     opacity: 0.6
 }
 
 .seva-history-content span {
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 600
 }
 
@@ -1431,7 +1431,7 @@ a {
 .seva-activity-info h2 {
     margin: 10px 0 15px;
     font-family: "Fraunces", serif;
-    font-size: 42px
+    font-size: 36.96px
 }
 
 .seva-activity-info>p {
@@ -1449,7 +1449,7 @@ a {
 }
 
 .seva-verification-box>span {
-    font-size: 25px
+    font-size: 22px
 }
 
 .seva-verification-box strong {
@@ -1459,7 +1459,7 @@ a {
 
 .seva-verification-box p {
     margin: 0;
-    font-size: 13px;
+    font-size: 11.44px;
     line-height: 1.6;
     opacity: 0.7
 }
@@ -1506,7 +1506,7 @@ a {
     border-radius: 50%;
     background: rgba(0, 8, 20, 0.7);
     color: white;
-    font-size: 20px;
+    font-size: 17.6px;
     line-height: 1
 }
 
@@ -1521,7 +1521,7 @@ a {
     .seva-activity-icon {
         width: 70px;
         height: 70px;
-        font-size: 35px
+        font-size: 30.8px
     }
     .seva-goal-panel {
         flex-direction: column;
@@ -1590,7 +1590,7 @@ footer,
     display: inline-block;
     margin-bottom: 38px;
     color: #ffc300 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     transition: 0.25s ease
 }
@@ -1616,7 +1616,7 @@ footer,
     align-items: center;
     justify-content: center;
     border-radius: 28px;
-    font-size: 46px;
+    font-size: 40.48px;
     background: rgba(255, 207, 6, 0.16);
     border: 1px solid rgba(255, 207, 6, 0.40);
     box-shadow: 0 0 35px rgba(255, 207, 6, 0.10), inset 0 0 20px rgba(255, 207, 6, 0.05)
@@ -1626,7 +1626,7 @@ footer,
     margin: 8px 0 12px !important;
     color: #dde7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: clamp(44px, 6vw, 76px);
+    font-size: clamp(38.72px, 5.28vw, 66.88px);
     line-height: 1;
     font-weight: 600
 }
@@ -1635,7 +1635,7 @@ footer,
     max-width: 700px;
     margin: 0 !important;
     color: #a0aab9 !important;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.7
 }
 
@@ -1662,14 +1662,14 @@ footer,
     margin: 10px 0 !important;
     color: #e5edfc !important;
     font-family: "Fraunces", serif;
-    font-size: clamp(30px, 4vw, 44px);
+    font-size: clamp(26.4px, 3.52vw, 38.72px);
     font-weight: 600
 }
 
 .seva-goal-main p {
     margin: 0 !important;
     color: #8fa3c2 !important;
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .seva-goal-points {
@@ -1685,7 +1685,7 @@ footer,
     display: block;
     color: #dce7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: 46px;
+    font-size: 40.48px;
     line-height: 1
 }
 
@@ -1693,7 +1693,7 @@ footer,
     display: block;
     margin-top: 8px;
     color: #7e93b0 !important;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase
@@ -1738,7 +1738,7 @@ footer,
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    font-size: 28px;
+    font-size: 24.64px;
     background: rgba(255, 207, 6, 0.12);
     border: 1px solid rgba(255, 207, 6, 0.20)
 }
@@ -1747,19 +1747,19 @@ footer,
     margin: 0 0 5px !important;
     color: #e5edfc !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
 .seva-history-content p {
     margin: 0 0 4px !important;
     color: #7e93b0 !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .seva-history-content span {
     color: #ffc300 !important;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600
 }
 
@@ -1796,7 +1796,7 @@ footer,
     margin: 12px 0 14px !important;
     color: #dde7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: 42px;
+    font-size: 36.96px;
     font-weight: 600
 }
 
@@ -1804,7 +1804,7 @@ footer,
     max-width: 430px;
     margin: 0 0 25px !important;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     line-height: 1.7
 }
 
@@ -1819,18 +1819,18 @@ footer,
 }
 
 .seva-verification-box>span {
-    font-size: 24px
+    font-size: 21.12px
 }
 
 .seva-verification-box strong {
     color: #e5edfc !important;
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .seva-verification-box p {
     margin: 5px 0 0 !important;
     color: #8fa3c2 !important;
-    font-size: 12px;
+    font-size: 10.56px;
     line-height: 1.6
 }
 
@@ -1850,7 +1850,7 @@ footer,
 
 .seva-activity-form-section .form-label {
     color: #e5edfc !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
@@ -1923,7 +1923,7 @@ footer,
     border-radius: 50%;
     color: #fff;
     background: rgba(0, 8, 20, 0.75);
-    font-size: 18px;
+    font-size: 15.84px;
     cursor: pointer
 }
 
@@ -1952,7 +1952,7 @@ footer,
     margin-top: 5px;
     text-align: right;
     color: #616c7c !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .submit-btn {
@@ -1962,7 +1962,7 @@ footer,
     border-radius: 30px;
     color: #001023 !important;
     background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.25s ease
@@ -1982,7 +1982,7 @@ footer,
     margin-top: 13px;
     text-align: center;
     color: #616c7c !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .seva-back-section {
@@ -2024,10 +2024,10 @@ footer,
     .seva-activity-icon {
         width: 76px;
         height: 76px;
-        font-size: 36px
+        font-size: 31.68px
     }
     .seva-activity-header h1 {
-        font-size: 46px
+        font-size: 40.48px
     }
     .seva-goal-panel {
         padding: 28px 22px;
@@ -2081,7 +2081,7 @@ footer,
 .seva-journey-heading h2 {
     margin: 0;
     font-family: "Fraunces", serif;
-    font-size: clamp(42px, 4vw, 58px);
+    font-size: clamp(36.96px, 3.52vw, 51.04px);
     font-weight: 600;
     line-height: 1.1;
     color: #d9e4f8
@@ -2111,19 +2111,19 @@ footer,
     align-items: center;
     justify-content: center;
     margin-bottom: 10px;
-    font-size: 32px;
+    font-size: 28.16px;
     line-height: 1;
     color: #d9e4f8
 }
 
 .seva-icon-star {
-    font-size: 39px;
+    font-size: 34.32px;
     color: #d9e4f8
 }
 
 .seva-stat-value {
     font-family: "Fraunces", serif;
-    font-size: 34px;
+    font-size: 29.92px;
     font-weight: 500;
     line-height: 1.2;
     color: #d9e4f8;
@@ -2131,13 +2131,13 @@ footer,
 }
 
 .seva-stat-value.seva-tier {
-    font-size: 30px;
+    font-size: 26.4px;
     white-space: nowrap
 }
 
 .seva-stat-label {
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -2166,13 +2166,13 @@ footer,
         min-height: 115px
     }
     .seva-stat-value {
-        font-size: 30px
+        font-size: 26.4px
     }
     .seva-stat-value.seva-tier {
-        font-size: 25px
+        font-size: 22px
     }
     .seva-stat-label {
-        font-size: 11px;
+        font-size: 9.68px;
         letter-spacing: 1.5px
     }
 }
@@ -2194,7 +2194,7 @@ footer,
         margin-bottom: 40px
     }
     .seva-journey-heading h2 {
-        font-size: 40px
+        font-size: 35.2px
     }
     .seva-journey-stats {
         grid-template-columns: 1fr;
@@ -2207,14 +2207,14 @@ footer,
         margin-bottom: 10px
     }
     .seva-stat-value {
-        font-size: 32px
+        font-size: 28.16px
     }
     .seva-stat-value.seva-tier {
-        font-size: 26px;
+        font-size: 22.88px;
         white-space: normal
     }
     .seva-stat-label {
-        font-size: 11px
+        font-size: 9.68px
     }
 }
 
@@ -2223,13 +2223,13 @@ footer,
         padding: 40px 15px
     }
     .seva-journey-heading h2 {
-        font-size: 36px
+        font-size: 31.68px
     }
     .seva-stat-value {
-        font-size: 29px
+        font-size: 25.52px
     }
     .seva-stat-value.seva-tier {
-        font-size: 24px
+        font-size: 21.12px
     }
 }
 
@@ -2250,7 +2250,7 @@ footer,
     border-radius: 12px;
     background: #001d3d !important;
     color: #ffc300 !important;
-    font-size: 20px;
+    font-size: 17.6px;
     cursor: pointer;
 }
 
@@ -2278,14 +2278,14 @@ footer,
 
 .seva-sidebar-title {
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 22.88px;
     font-weight: 600;
     color: #dde7f9 !important;
 }
 
 .seva-sidebar-subtitle {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 10.56px;
     color: #8fa3c2 !important;
 }
 
@@ -2306,7 +2306,7 @@ footer,
     border-radius: 12px;
     background: transparent;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
@@ -2325,7 +2325,7 @@ footer,
 }
 
 .seva-sidebar-icon {
-    font-size: 18px;
+    font-size: 15.84px;
 }
 
 .seva-sidebar-bottom {
@@ -2342,7 +2342,7 @@ footer,
 }
 
 .seva-karma-score-title {
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -2352,12 +2352,12 @@ footer,
 
 .seva-karma-score-number {
     font-family: "Fraunces", serif;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #dce7f9 !important;
 }
 
 .seva-karma-score-number span {
-    font-size: 12px;
+    font-size: 10.56px;
     color: #8fa3c2 !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
@@ -2378,7 +2378,7 @@ footer,
 }
 
 .seva-karma-level {
-    font-size: 11px;
+    font-size: 9.68px;
     color: #ffc300 !important;
     font-weight: 600;
 }
@@ -2439,7 +2439,7 @@ a.seva-sidebar-item {
     border-radius: 12px;
     background: var(--bg-soft);
     color: var(--gold-light);
-    font-size: 20px;
+    font-size: 17.6px;
     cursor: pointer;
 }
 
@@ -2466,14 +2466,14 @@ a.seva-sidebar-item {
 
 .sidebar-title {
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 22.88px;
     font-weight: 600;
     color: #dde7f9;
 }
 
 .sidebar-subtitle {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
 }
 
@@ -2494,7 +2494,7 @@ a.seva-sidebar-item {
     border-radius: 12px;
     background: transparent;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
@@ -2513,7 +2513,7 @@ a.seva-sidebar-item {
 }
 
 .sidebar-icon {
-    font-size: 18px;
+    font-size: 15.84px;
 }
 
 .sidebar-bottom {
@@ -2530,7 +2530,7 @@ a.seva-sidebar-item {
 }
 
 .karma-score-title {
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -2540,12 +2540,12 @@ a.seva-sidebar-item {
 
 .karma-score-number {
     font-family: "Fraunces", serif;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #dce7f9;
 }
 
 .karma-score-number span {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
@@ -2566,7 +2566,7 @@ a.seva-sidebar-item {
 }
 
 .karma-level {
-    font-size: 11px;
+    font-size: 9.68px;
     color: var(--gold);
     font-weight: 600;
 }
@@ -2601,7 +2601,7 @@ a.seva-sidebar-item {
     display: inline-block;
     margin-bottom: 22px;
     color: var(--gold) !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     text-decoration: none !important;
     transition: 0.2s ease;
@@ -2614,21 +2614,21 @@ a.seva-sidebar-item {
 
 .heading-kicker {
     color: #ffc300;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px;
 }
 
 .heading-content h1 {
     margin: 12px 0 10px;
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(29.92px, 3.52vw, 42.24px);
     color: #dde7f9;
     font-weight: 600;
 }
 
 .heading-content p {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 13.2px;
 }
 
 
@@ -2673,7 +2673,7 @@ a.seva-sidebar-item {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #000f21;
     background: linear-gradient(135deg, #ffc300, #ffc300);
 }
@@ -2681,12 +2681,12 @@ a.seva-sidebar-item {
 .success-card h2 {
     margin: 14px 0 10px;
     color: #dde7f9;
-    font-size: 26px;
+    font-size: 22.88px;
 }
 
 .success-card p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     margin-bottom: 24px;
 }
 
@@ -2703,18 +2703,18 @@ a.seva-sidebar-item {
 }
 
 .verification-points span {
-    font-size: 24px;
+    font-size: 21.12px;
 }
 
 .verification-points strong {
     font-family: "Fraunces", serif;
     color: #dce7f9;
-    font-size: 24px;
+    font-size: 21.12px;
 }
 
 .verification-points small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 9.68px;
 }
 
 .dashboard-btn {
@@ -2814,7 +2814,7 @@ select.tree-input option {
     gap: 12px;
     color: #d9e4f8 !important;
     font-family: "Fraunces", serif;
-    font-size: 27px;
+    font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px;
 }
@@ -2838,7 +2838,7 @@ select.tree-input option {
 .kc-navbar .nav-link {
     position: relative;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     padding: 10px 15px !important;
     border-radius: 25px;
@@ -2866,7 +2866,7 @@ select.tree-input option {
     border-radius: 28px;
     padding: 11px 23px;
     color: #000f21;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 700;
     background: linear-gradient( 135deg, #ffc300, #ffc300);
     box-shadow: 0 8px 25px rgba(255, 201, 3, .18);
@@ -2959,14 +2959,14 @@ select.tree-input option {
     border-radius: 25px;
     color: #ffc300;
     background: rgba(0, 19, 41, .35);
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 3px;
     white-space: nowrap;
 }
 
 .eyebrow span:first-child {
-    font-size: 16px;
+    font-size: 14.08px;
     letter-spacing: 0;
 }
 
@@ -2979,7 +2979,7 @@ select.tree-input option {
     margin: 0;
     color: #dde7f9;
     font-family: "Fraunces", serif;
-    font-size: clamp(72px, 6.2vw, 106px);
+    font-size: clamp(63.36px, 5.46vw, 93.28px);
     line-height: .88;
     font-weight: 500;
     letter-spacing: -2px;
@@ -3002,7 +3002,7 @@ select.tree-input option {
     margin: 30px 0 22px;
     color: #eaf1ff;
     font-family: "Fraunces", serif;
-    font-size: clamp(29px, 2.25vw, 40px);
+    font-size: clamp(25.52px, 1.98vw, 35.2px);
     line-height: 1.12;
     font-weight: 600;
 }
@@ -3020,7 +3020,7 @@ select.tree-input option {
     max-width: 650px;
     margin: 0;
     color: #a0aab9;
-    font-size: 15.5px;
+    font-size: 13.64px;
     line-height: 1.72;
 }
 
@@ -3041,7 +3041,7 @@ select.tree-input option {
     min-width: 202px;
     padding: 15px 25px;
     border-radius: 30px;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
 }
@@ -3077,7 +3077,7 @@ select.tree-input option {
 
 .btn-arrow {
     margin-left: 5px;
-    font-size: 17px;
+    font-size: 14.96px;
 }
 
 
@@ -3104,14 +3104,14 @@ select.tree-input option {
 .stat-number {
     color: #dbe6f9;
     font-family: "Fraunces", serif;
-    font-size: 30px;
+    font-size: 26.4px;
     line-height: 1;
 }
 
 .stat-label {
     margin-top: 8px;
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
     white-space: nowrap;
@@ -3239,21 +3239,21 @@ select.tree-input option {
 
 .chakra-center-symbol {
     color: rgba(227, 236, 251, .55);
-    font-size: clamp(15px, 1.6vw, 21px);
+    font-size: clamp(13.2px, 1.41vw, 18.48px);
     margin-bottom: 4px;
 }
 
 .chakra-center-number {
     font-family: "Fraunces", serif;
     color: #dce7f9;
-    font-size: clamp(24px, 2.7vw, 37px);
+    font-size: clamp(21.12px, 2.38vw, 32.56px);
     line-height: 1;
 }
 
 .chakra-center-label {
     margin-top: 6px;
     color: #ffd60a;
-    font-size: clamp(8px, .9vw, 11px);
+    font-size: clamp(8px, .7.92vw, 9.68px);
     font-weight: 600;
     letter-spacing: 2px;
 }
@@ -3261,7 +3261,7 @@ select.tree-input option {
 .chakra-center-level {
     margin-top: 4px;
     color: #ffc300;
-    font-size: clamp(9px, 1vw, 12px);
+    font-size: clamp(9px, 0.88vw, 10.56px);
     font-weight: 600;
 }
 
@@ -3344,7 +3344,7 @@ select.tree-input option {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 19.36px;
     background: rgba( var(--tone-rgb, 255, 195, 0), .28);
     box-shadow: 0 0 0 1px rgba( var(--tone-rgb, 255, 195, 0), .50), 0 10px 24px rgba(0, 8, 20, .35);
     transition: box-shadow .3s ease;
@@ -3356,7 +3356,7 @@ select.tree-input option {
 
 .orbit-badge-label {
     color: #e2ebfb;
-    font-size: 11.5px;
+    font-size: 10.12px;
     font-weight: 600;
     text-align: center;
     text-shadow: 0 2px 8px rgba(0, 8, 20, .7);
@@ -3433,10 +3433,10 @@ select.tree-input option {
         max-width: 1120px;
     }
     .hero-copy h1 {
-        font-size: 82px;
+        font-size: 72.16px;
     }
     .hero-copy h2 {
-        font-size: 34px;
+        font-size: 29.92px;
     }
     .hero-stats {
         gap: 30px;
@@ -3515,7 +3515,7 @@ select.tree-input option {
 
 @media (max-width: 575px) {
     .kc-brand {
-        font-size: 23px;
+        font-size: 20.24px;
     }
     .brand-symbol {
         width: 27px;
@@ -3530,14 +3530,14 @@ select.tree-input option {
         padding: 7px 12px;
     }
     .hero-copy h1 {
-        font-size: 64px;
+        font-size: 56.32px;
         letter-spacing: -1px;
     }
     .hero-copy h2 {
-        font-size: 30px;
+        font-size: 26.4px;
     }
     .hero-description {
-        font-size: 14px;
+        font-size: 12.32px;
         line-height: 1.7;
     }
     .hero-actions {
@@ -3553,7 +3553,7 @@ select.tree-input option {
         flex-wrap: wrap;
     }
     .stat-number {
-        font-size: 26px;
+        font-size: 22.88px;
     }
     .stat-label {
         font-size: 9px;
@@ -3568,7 +3568,7 @@ select.tree-input option {
     .orbit-badge-circle {
         width: 42px;
         height: 42px;
-        font-size: 17px;
+        font-size: 14.96px;
     }
     .orbit-badge-label {
         font-size: 9px;
@@ -3738,7 +3738,7 @@ select.tree-input option {
 .about-intro h2 {
     margin: 13px 0 15px;
     color: #dee8fa;
-    font-size: clamp(42px, 5vw, 68px);
+    font-size: clamp(36.96px, 4.4vw, 59.84px);
     line-height: 1;
     font-weight: 600;
     letter-spacing: -.7px;
@@ -3755,7 +3755,7 @@ select.tree-input option {
     max-width: 620px;
     margin: 0 auto;
     color: #808c9c;
-    font-size: 15px;
+    font-size: 13.2px;
     line-height: 1.75;
 }
 
@@ -3781,7 +3781,7 @@ select.tree-input option {
     gap: 12px;
     margin-bottom: 24px;
     color: #ffc300;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 2.8px;
 }
@@ -3796,7 +3796,7 @@ select.tree-input option {
     max-width: 650px;
     margin: 0 0 27px;
     color: #e5edfc;
-    font-size: clamp(38px, 4.1vw, 57px);
+    font-size: clamp(33.44px, 3.61vw, 50.16px);
     line-height: 1.03;
     font-weight: 600;
     letter-spacing: -.5px;
@@ -3811,7 +3811,7 @@ select.tree-input option {
     max-width: 650px;
     margin: 0 0 19px;
     color: #929cab;
-    font-size: 15.5px;
+    font-size: 13.64px;
     line-height: 1.85;
 }
 
@@ -3876,7 +3876,7 @@ select.tree-input option {
     border-radius: 50%;
     color: #ffc300;
     background: rgba(255, 207, 6, .08);
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .about-feature div {
@@ -3888,7 +3888,7 @@ select.tree-input option {
 .about-feature strong {
     display: block;
     color: #dfe9fa;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 700;
     letter-spacing: .5px;
 }
@@ -4000,7 +4000,7 @@ select.tree-input option {
     border: 1px solid rgba(255, 207, 6, .35);
     border-radius: 50%;
     color: #ffc300;
-    font-size: 16px;
+    font-size: 14.08px;
     background: rgba(255, 207, 6, .07);
 }
 
@@ -4037,7 +4037,7 @@ select.tree-input option {
     left: 0;
     color: rgba(255, 207, 6, .28);
     font-family: Georgia, serif;
-    font-size: 72px;
+    font-size: 63.36px;
     line-height: .7;
 }
 
@@ -4046,7 +4046,7 @@ select.tree-input option {
     margin: 0;
     color: #e5edfc;
     font-family: "Fraunces", serif;
-    font-size: clamp(28px, 3vw, 38px);
+    font-size: clamp(24.64px, 2.64vw, 33.44px);
     line-height: 1.17;
     font-weight: 500;
     letter-spacing: -.2px;
@@ -4065,7 +4065,7 @@ select.tree-input option {
     gap: 9px;
     color: #ffc300;
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
 }
 
@@ -4087,7 +4087,7 @@ select.tree-input option {
     align-items: center;
     justify-content: center;
     color: rgba(255, 207, 6, .36);
-    font-size: 30px;
+    font-size: 26.4px;
     pointer-events: none;
 }
 
@@ -4206,7 +4206,7 @@ select.tree-input option {
 .impact-chip-check {
     margin-left: auto;
     color: #83b982;
-    font-size: 16px;
+    font-size: 14.08px;
 }
 
 
@@ -4257,13 +4257,13 @@ select.tree-input option {
     color: #ffc300;
     background: #000c1c;
     font-family: "Fraunces", serif;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 .journey-item strong {
     display: block;
     color: #d7e2f7;
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 1.7px;
 }
 
@@ -4279,7 +4279,7 @@ select.tree-input option {
     position: relative;
     z-index: 3;
     color: #ffc300;
-    font-size: 16px;
+    font-size: 14.08px;
 }
 
 .journey-item-final .journey-number {
@@ -4317,7 +4317,7 @@ select.tree-input option {
         grid-template-columns: minmax(0, 1fr) minmax(380px, .9fr);
     }
     .about-copy h3 {
-        font-size: 48px;
+        font-size: 42.24px;
     }
     .about-feature small {
         font-size: 9px;
@@ -4386,16 +4386,16 @@ select.tree-input option {
         margin-bottom: 42px;
     }
     .about-intro h2 {
-        font-size: 42px;
+        font-size: 36.96px;
     }
     .about-intro p {
-        font-size: 13px;
+        font-size: 11.44px;
     }
     .about-copy h3 {
-        font-size: 39px;
+        font-size: 34.32px;
     }
     .about-copy>p {
-        font-size: 14px;
+        font-size: 12.32px;
         line-height: 1.75;
     }
     .about-features {
@@ -4419,7 +4419,7 @@ select.tree-input option {
         padding: 43px 6px 30px;
     }
     .quote-text {
-        font-size: 29px;
+        font-size: 25.52px;
     }
     .quote-bottom {
         left: 21px;
@@ -4526,7 +4526,7 @@ select.tree-input option {
     margin: 14px 0 24px;
     color: #dee8fa;
     font-family: "Fraunces", serif;
-    font-size: clamp(42px, 5vw, 68px);
+    font-size: clamp(36.96px, 4.4vw, 59.84px);
     line-height: 1;
     font-weight: 600;
 }
@@ -4542,7 +4542,7 @@ select.tree-input option {
     max-width: 760px;
     margin: 0 0 20px;
     color: #99a4b3;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.82;
 }
 
@@ -4602,7 +4602,7 @@ select.tree-input option {
     left: 32px;
     color: rgba(255, 207, 6, .28);
     font-family: Georgia, serif;
-    font-size: 82px;
+    font-size: 72.16px;
     line-height: 1;
 }
 
@@ -4612,7 +4612,7 @@ select.tree-input option {
     margin: 28px 0 24px;
     color: #e3ecfb;
     font-family: "Fraunces", serif;
-    font-size: clamp(25px, 2.2vw, 34px);
+    font-size: clamp(22px, 1.94vw, 29.92px);
     line-height: 1.25;
     font-weight: 600;
 }
@@ -4626,7 +4626,7 @@ select.tree-input option {
 
 .quote-attribution-simple {
     color: #ffc300;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 600;
     letter-spacing: 1.4px;
 }
@@ -4678,7 +4678,7 @@ select.tree-input option {
         padding: 42px 26px 35px;
     }
     .quote-text-simple {
-        font-size: 25px;
+        font-size: 22px;
     }
     .quote-mark-simple {
         left: 20px;
@@ -4719,7 +4719,7 @@ select.tree-input option {
     gap: 12px;
     color: #d9e4f8 !important;
     font-family: "Fraunces", serif;
-    font-size: 27px;
+    font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px;
 }
@@ -4749,7 +4749,7 @@ select.tree-input option {
     align-items: center;
     justify-content: center;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     padding: 12px 18px !important;
     margin: 0 2px;
@@ -4848,14 +4848,14 @@ select.tree-input option {
     height: 76px;
     margin: 0 auto 22px;
     border-radius: 50%;
-    font-size: 32px;
+    font-size: 28.16px;
     background: rgba(var(--tone-rgb, var(--tone-gold)), .28);
     box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .5)
 }
 
 .karma-detail-card h1 {
     margin: 14px 0 18px;
-    font-size: clamp(34px, 4.2vw, 48px);
+    font-size: clamp(29.92px, 3.7vw, 42.24px);
     color: #dde7f9;
     font-weight: 600
 }
@@ -4864,7 +4864,7 @@ select.tree-input option {
     max-width: 560px;
     margin: 0 auto 32px;
     color: #a0aab9;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.72
 }
 
@@ -4882,7 +4882,7 @@ select.tree-input option {
 
 .karma-detail-action-label {
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase
@@ -4890,13 +4890,13 @@ select.tree-input option {
 
 .karma-detail-action-value {
     color: #e5edfc;
-    font-size: 17px;
+    font-size: 14.96px;
     font-weight: 600
 }
 
 .karma-detail-action-points {
     color: #ffc300;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
@@ -4918,12 +4918,12 @@ select.tree-input option {
 }
 
 .karma-card--compact .karma-card-title {
-    font-size: 15px
+    font-size: 13.2px
 }
 
 @media (max-width:1199px) {
     .hero-copy h1 {
-        font-size: 82px
+        font-size: 72.16px
     }
     .hero-stats {
         gap: 32px
@@ -4994,7 +4994,7 @@ select.tree-input option {
 
 @media (max-width:575px) {
     .kc-brand {
-        font-size: 23px
+        font-size: 20.24px
     }
     .brand-symbol {
         width: 27px;
@@ -5008,14 +5008,14 @@ select.tree-input option {
         letter-spacing: 2px
     }
     .hero-copy h1 {
-        font-size: 64px;
+        font-size: 56.32px;
         letter-spacing: -1px
     }
     .hero-copy h2 {
-        font-size: 31px
+        font-size: 27.28px
     }
     .hero-description {
-        font-size: 14px;
+        font-size: 12.32px;
         line-height: 1.7
     }
     .hero-actions {
@@ -5031,7 +5031,7 @@ select.tree-input option {
         flex-wrap: wrap
     }
     .stat-number {
-        font-size: 26px
+        font-size: 22.88px
     }
     .stat-label {
         font-size: 9px;
@@ -5046,7 +5046,7 @@ select.tree-input option {
     .orbit-badge-circle {
         width: 42px;
         height: 42px;
-        font-size: 17px
+        font-size: 14.96px
     }
     .orbit-badge-label {
         font-size: 9px
@@ -5087,7 +5087,7 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 16px;
+    font-size: 14.08px;
     font-weight: 600;
     margin-bottom: 6px;
     color: #e5edfc
@@ -5099,7 +5099,7 @@ select.tree-input option {
 }
 
 .form-help {
-    font-size: 13px;
+    font-size: 11.44px;
     color: var(--muted);
     margin-bottom: 12px
 }
@@ -5124,19 +5124,19 @@ select.tree-input option {
 }
 
 .upload-icon {
-    font-size: 32px;
+    font-size: 28.16px;
     margin-bottom: 8px
 }
 
 .upload-title {
     font-weight: 600;
-    font-size: 15px;
+    font-size: 13.2px;
     margin-bottom: 4px;
     color: var(--gold-light)
 }
 
 .upload-subtitle {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted)
 }
 
@@ -5167,7 +5167,7 @@ select.tree-input option {
     border: none;
     background: rgba(0, 8, 20, 0.7);
     color: #fff;
-    font-size: 18px;
+    font-size: 15.84px;
     line-height: 1;
     cursor: pointer
 }
@@ -5177,7 +5177,7 @@ select.tree-input option {
     padding: 12px 14px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 12.32px;
     font-family: inherit;
     outline: none;
     background: rgba(0, 8, 20, 0.2);
@@ -5200,7 +5200,7 @@ select.tree-input option {
 
 .character-count {
     text-align: right;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin-top: 4px
 }
@@ -5221,7 +5221,7 @@ select.tree-input option {
     border-radius: 10px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #000f21;
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease
@@ -5233,7 +5233,7 @@ select.tree-input option {
 }
 
 .location-status {
-    font-size: 12px;
+    font-size: 10.56px;
     margin-top: 6px;
     color: #7bc47f
 }
@@ -5253,17 +5253,17 @@ select.tree-input option {
 }
 
 .verification-icon {
-    font-size: 22px
+    font-size: 19.36px
 }
 
 .verification-info h3 {
-    font-size: 14px;
+    font-size: 12.32px;
     margin: 0 0 4px;
     color: #e5edfc
 }
 
 .verification-info p {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin: 0
 }
@@ -5275,7 +5275,7 @@ select.tree-input option {
     border-radius: 30px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #001023;
-    font-size: 16px;
+    font-size: 14.08px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -5321,7 +5321,7 @@ select.tree-input option {
 
 .secure-note {
     text-align: center;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     margin-top: 14px
 }
@@ -5361,21 +5361,21 @@ select.tree-input option {
     justify-content: center;
     border-radius: 24px;
     background: rgba(255, 208, 7, 0.10);
-    font-size: 48px;
+    font-size: 42.24px;
     flex-shrink: 0
 }
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
     font-family: "Fraunces", serif;
-    font-size: clamp(42px, 6vw, 68px);
+    font-size: clamp(36.96px, 5.28vw, 59.84px);
     font-weight: 700
 }
 
 .seva-activity-header p {
     max-width: 650px;
     margin: 0;
-    font-size: 17px;
+    font-size: 14.96px;
     line-height: 1.7;
     opacity: 0.75
 }
@@ -5398,7 +5398,7 @@ select.tree-input option {
 .seva-goal-main h2 {
     margin: 8px 0;
     font-family: "Fraunces", serif;
-    font-size: 38px
+    font-size: 33.44px
 }
 
 .seva-goal-main p {
@@ -5416,11 +5416,11 @@ select.tree-input option {
 
 .seva-goal-points strong {
     display: block;
-    font-size: 38px
+    font-size: 33.44px
 }
 
 .seva-goal-points span {
-    font-size: 13px;
+    font-size: 11.44px;
     opacity: 0.7
 }
 
@@ -5451,24 +5451,24 @@ select.tree-input option {
     justify-content: center;
     border-radius: 15px;
     background: rgba(255, 208, 7, 0.08);
-    font-size: 28px;
+    font-size: 24.64px;
     flex-shrink: 0
 }
 
 .seva-history-content h3 {
     margin: 0 0 5px;
-    font-size: 17px;
+    font-size: 14.96px;
     font-weight: 700
 }
 
 .seva-history-content p {
     margin: 0 0 4px;
-    font-size: 13px;
+    font-size: 11.44px;
     opacity: 0.6
 }
 
 .seva-history-content span {
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 600
 }
 
@@ -5499,7 +5499,7 @@ select.tree-input option {
 .seva-activity-info h2 {
     margin: 10px 0 15px;
     font-family: "Fraunces", serif;
-    font-size: 42px
+    font-size: 36.96px
 }
 
 .seva-activity-info>p {
@@ -5517,7 +5517,7 @@ select.tree-input option {
 }
 
 .seva-verification-box>span {
-    font-size: 25px
+    font-size: 22px
 }
 
 .seva-verification-box strong {
@@ -5527,7 +5527,7 @@ select.tree-input option {
 
 .seva-verification-box p {
     margin: 0;
-    font-size: 13px;
+    font-size: 11.44px;
     line-height: 1.6;
     opacity: 0.7
 }
@@ -5574,7 +5574,7 @@ select.tree-input option {
     border-radius: 50%;
     background: rgba(0, 8, 20, 0.7);
     color: white;
-    font-size: 20px;
+    font-size: 17.6px;
     line-height: 1
 }
 
@@ -5589,7 +5589,7 @@ select.tree-input option {
     .seva-activity-icon {
         width: 70px;
         height: 70px;
-        font-size: 35px
+        font-size: 30.8px
     }
     .seva-goal-panel {
         flex-direction: column;
@@ -5658,7 +5658,7 @@ footer,
     display: inline-block;
     margin-bottom: 38px;
     color: #ffc300 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     transition: 0.25s ease
 }
@@ -5684,7 +5684,7 @@ footer,
     align-items: center;
     justify-content: center;
     border-radius: 28px;
-    font-size: 46px;
+    font-size: 40.48px;
     background: rgba(255, 207, 6, 0.16);
     border: 1px solid rgba(255, 207, 6, 0.40);
     box-shadow: 0 0 35px rgba(255, 207, 6, 0.10), inset 0 0 20px rgba(255, 207, 6, 0.05)
@@ -5694,7 +5694,7 @@ footer,
     margin: 8px 0 12px !important;
     color: #dde7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: clamp(44px, 6vw, 76px);
+    font-size: clamp(38.72px, 5.28vw, 66.88px);
     line-height: 1;
     font-weight: 600
 }
@@ -5703,7 +5703,7 @@ footer,
     max-width: 700px;
     margin: 0 !important;
     color: #a0aab9 !important;
-    font-size: 16px;
+    font-size: 14.08px;
     line-height: 1.7
 }
 
@@ -5730,14 +5730,14 @@ footer,
     margin: 10px 0 !important;
     color: #e5edfc !important;
     font-family: "Fraunces", serif;
-    font-size: clamp(30px, 4vw, 44px);
+    font-size: clamp(26.4px, 3.52vw, 38.72px);
     font-weight: 600
 }
 
 .seva-goal-main p {
     margin: 0 !important;
     color: #8fa3c2 !important;
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .seva-goal-points {
@@ -5753,7 +5753,7 @@ footer,
     display: block;
     color: #dce7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: 46px;
+    font-size: 40.48px;
     line-height: 1
 }
 
@@ -5761,7 +5761,7 @@ footer,
     display: block;
     margin-top: 8px;
     color: #7e93b0 !important;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase
@@ -5806,7 +5806,7 @@ footer,
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    font-size: 28px;
+    font-size: 24.64px;
     background: rgba(255, 207, 6, 0.12);
     border: 1px solid rgba(255, 207, 6, 0.20)
 }
@@ -5815,19 +5815,19 @@ footer,
     margin: 0 0 5px !important;
     color: #e5edfc !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
 .seva-history-content p {
     margin: 0 0 4px !important;
     color: #7e93b0 !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .seva-history-content span {
     color: #ffc300 !important;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600
 }
 
@@ -5864,7 +5864,7 @@ footer,
     margin: 12px 0 14px !important;
     color: #dde7f9 !important;
     font-family: "Fraunces", serif;
-    font-size: 42px;
+    font-size: 36.96px;
     font-weight: 600
 }
 
@@ -5872,7 +5872,7 @@ footer,
     max-width: 430px;
     margin: 0 0 25px !important;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     line-height: 1.7
 }
 
@@ -5887,18 +5887,18 @@ footer,
 }
 
 .seva-verification-box>span {
-    font-size: 24px
+    font-size: 21.12px
 }
 
 .seva-verification-box strong {
     color: #e5edfc !important;
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .seva-verification-box p {
     margin: 5px 0 0 !important;
     color: #8fa3c2 !important;
-    font-size: 12px;
+    font-size: 10.56px;
     line-height: 1.6
 }
 
@@ -5918,7 +5918,7 @@ footer,
 
 .seva-activity-form-section .form-label {
     color: #e5edfc !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600
 }
 
@@ -5991,7 +5991,7 @@ footer,
     border-radius: 50%;
     color: #fff;
     background: rgba(0, 8, 20, 0.75);
-    font-size: 18px;
+    font-size: 15.84px;
     cursor: pointer
 }
 
@@ -6020,7 +6020,7 @@ footer,
     margin-top: 5px;
     text-align: right;
     color: #616c7c !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .submit-btn {
@@ -6030,7 +6030,7 @@ footer,
     border-radius: 30px;
     color: #001023 !important;
     background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.25s ease
@@ -6050,7 +6050,7 @@ footer,
     margin-top: 13px;
     text-align: center;
     color: #616c7c !important;
-    font-size: 11px
+    font-size: 9.68px
 }
 
 .seva-back-section {
@@ -6092,10 +6092,10 @@ footer,
     .seva-activity-icon {
         width: 76px;
         height: 76px;
-        font-size: 36px
+        font-size: 31.68px
     }
     .seva-activity-header h1 {
-        font-size: 46px
+        font-size: 40.48px
     }
     .seva-goal-panel {
         padding: 28px 22px;
@@ -6149,7 +6149,7 @@ footer,
 .seva-journey-heading h2 {
     margin: 0;
     font-family: "Fraunces", serif;
-    font-size: clamp(42px, 4vw, 58px);
+    font-size: clamp(36.96px, 3.52vw, 51.04px);
     font-weight: 600;
     line-height: 1.1;
     color: #d9e4f8
@@ -6179,19 +6179,19 @@ footer,
     align-items: center;
     justify-content: center;
     margin-bottom: 10px;
-    font-size: 32px;
+    font-size: 28.16px;
     line-height: 1;
     color: #d9e4f8
 }
 
 .seva-icon-star {
-    font-size: 39px;
+    font-size: 34.32px;
     color: #d9e4f8
 }
 
 .seva-stat-value {
     font-family: "Fraunces", serif;
-    font-size: 34px;
+    font-size: 29.92px;
     font-weight: 500;
     line-height: 1.2;
     color: #d9e4f8;
@@ -6199,13 +6199,13 @@ footer,
 }
 
 .seva-stat-value.seva-tier {
-    font-size: 30px;
+    font-size: 26.4px;
     white-space: nowrap
 }
 
 .seva-stat-label {
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 13px;
+    font-size: 11.44px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -6234,13 +6234,13 @@ footer,
         min-height: 115px
     }
     .seva-stat-value {
-        font-size: 30px
+        font-size: 26.4px
     }
     .seva-stat-value.seva-tier {
-        font-size: 25px
+        font-size: 22px
     }
     .seva-stat-label {
-        font-size: 11px;
+        font-size: 9.68px;
         letter-spacing: 1.5px
     }
 }
@@ -6262,7 +6262,7 @@ footer,
         margin-bottom: 40px
     }
     .seva-journey-heading h2 {
-        font-size: 40px
+        font-size: 35.2px
     }
     .seva-journey-stats {
         grid-template-columns: 1fr;
@@ -6275,14 +6275,14 @@ footer,
         margin-bottom: 10px
     }
     .seva-stat-value {
-        font-size: 32px
+        font-size: 28.16px
     }
     .seva-stat-value.seva-tier {
-        font-size: 26px;
+        font-size: 22.88px;
         white-space: normal
     }
     .seva-stat-label {
-        font-size: 11px
+        font-size: 9.68px
     }
 }
 
@@ -6291,13 +6291,13 @@ footer,
         padding: 40px 15px
     }
     .seva-journey-heading h2 {
-        font-size: 36px
+        font-size: 31.68px
     }
     .seva-stat-value {
-        font-size: 29px
+        font-size: 25.52px
     }
     .seva-stat-value.seva-tier {
-        font-size: 24px
+        font-size: 21.12px
     }
 }
 
@@ -6318,7 +6318,7 @@ footer,
     border-radius: 12px;
     background: #001d3d !important;
     color: #ffc300 !important;
-    font-size: 20px;
+    font-size: 17.6px;
     cursor: pointer;
 }
 
@@ -6346,14 +6346,14 @@ footer,
 
 .seva-sidebar-title {
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 22.88px;
     font-weight: 600;
     color: #dde7f9 !important;
 }
 
 .seva-sidebar-subtitle {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 10.56px;
     color: #8fa3c2 !important;
 }
 
@@ -6374,7 +6374,7 @@ footer,
     border-radius: 12px;
     background: transparent;
     color: #8fa3c2 !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
@@ -6393,7 +6393,7 @@ footer,
 }
 
 .seva-sidebar-icon {
-    font-size: 18px;
+    font-size: 15.84px;
 }
 
 .seva-sidebar-bottom {
@@ -6410,7 +6410,7 @@ footer,
 }
 
 .seva-karma-score-title {
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -6420,12 +6420,12 @@ footer,
 
 .seva-karma-score-number {
     font-family: "Fraunces", serif;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #dce7f9 !important;
 }
 
 .seva-karma-score-number span {
-    font-size: 12px;
+    font-size: 10.56px;
     color: #8fa3c2 !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
@@ -6446,7 +6446,7 @@ footer,
 }
 
 .seva-karma-level {
-    font-size: 11px;
+    font-size: 9.68px;
     color: #ffc300 !important;
     font-weight: 600;
 }
@@ -6507,7 +6507,7 @@ a.seva-sidebar-item {
     border-radius: 12px;
     background: var(--bg-soft);
     color: var(--gold-light);
-    font-size: 20px;
+    font-size: 17.6px;
     cursor: pointer;
 }
 
@@ -6534,14 +6534,14 @@ a.seva-sidebar-item {
 
 .sidebar-title {
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 22.88px;
     font-weight: 600;
     color: #dde7f9;
 }
 
 .sidebar-subtitle {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
 }
 
@@ -6562,7 +6562,7 @@ a.seva-sidebar-item {
     border-radius: 12px;
     background: transparent;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
@@ -6581,7 +6581,7 @@ a.seva-sidebar-item {
 }
 
 .sidebar-icon {
-    font-size: 18px;
+    font-size: 15.84px;
 }
 
 .sidebar-bottom {
@@ -6598,7 +6598,7 @@ a.seva-sidebar-item {
 }
 
 .karma-score-title {
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -6608,12 +6608,12 @@ a.seva-sidebar-item {
 
 .karma-score-number {
     font-family: "Fraunces", serif;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #dce7f9;
 }
 
 .karma-score-number span {
-    font-size: 12px;
+    font-size: 10.56px;
     color: var(--muted);
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
@@ -6634,7 +6634,7 @@ a.seva-sidebar-item {
 }
 
 .karma-level {
-    font-size: 11px;
+    font-size: 9.68px;
     color: var(--gold);
     font-weight: 600;
 }
@@ -6669,7 +6669,7 @@ a.seva-sidebar-item {
     display: inline-block;
     margin-bottom: 22px;
     color: var(--gold) !important;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     text-decoration: none !important;
     transition: 0.2s ease;
@@ -6682,21 +6682,21 @@ a.seva-sidebar-item {
 
 .heading-kicker {
     color: #ffc300;
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px;
 }
 
 .heading-content h1 {
     margin: 12px 0 10px;
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(29.92px, 3.52vw, 42.24px);
     color: #dde7f9;
     font-weight: 600;
 }
 
 .heading-content p {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 13.2px;
 }
 
 
@@ -6741,7 +6741,7 @@ a.seva-sidebar-item {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    font-size: 28px;
+    font-size: 24.64px;
     color: #000f21;
     background: linear-gradient(135deg, #ffc300, #ffc300);
 }
@@ -6749,12 +6749,12 @@ a.seva-sidebar-item {
 .success-card h2 {
     margin: 14px 0 10px;
     color: #dde7f9;
-    font-size: 26px;
+    font-size: 22.88px;
 }
 
 .success-card p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     margin-bottom: 24px;
 }
 
@@ -6771,18 +6771,18 @@ a.seva-sidebar-item {
 }
 
 .verification-points span {
-    font-size: 24px;
+    font-size: 21.12px;
 }
 
 .verification-points strong {
     font-family: "Fraunces", serif;
     color: #dce7f9;
-    font-size: 24px;
+    font-size: 21.12px;
 }
 
 .verification-points small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 9.68px;
 }
 
 .dashboard-btn {
@@ -6858,7 +6858,7 @@ select.tree-input option {
 
 .sidebar-heading h1 {
     font-family: "Fraunces", serif;
-    font-size: 34px;
+    font-size: 29.92px;
     font-weight: 600;
     color: #d9e4f8;
     margin: 0;
@@ -6866,7 +6866,7 @@ select.tree-input option {
 
 .sidebar-heading p {
     color: #8391a4;
-    font-size: 15px;
+    font-size: 13.2px;
     margin-top: 8px;
 }
 
@@ -6893,7 +6893,7 @@ select.tree-input option {
     align-items: center;
     gap: 15px;
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 16px;
+    font-size: 14.08px;
     text-align: left;
     transition: 0.25s ease;
 }
@@ -6912,7 +6912,7 @@ select.tree-input option {
 .sidebar-icon {
     width: 28px;
     text-align: center;
-    font-size: 20px;
+    font-size: 17.6px;
 }
 
 .sidebar-karma-box {
@@ -6923,7 +6923,7 @@ select.tree-input option {
 }
 
 .sidebar-karma-label {
-    font-size: 13px;
+    font-size: 11.44px;
     letter-spacing: 2px;
     color: #8294ae;
     margin-bottom: 23px;
@@ -6931,13 +6931,13 @@ select.tree-input option {
 
 .sidebar-karma-value {
     font-family: "Fraunces", serif;
-    font-size: 31px;
+    font-size: 27.28px;
     color: #d9e5f8;
 }
 
 .sidebar-karma-value small {
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 14px;
+    font-size: 12.32px;
     color: #94a2b5;
 }
 
@@ -6959,7 +6959,7 @@ select.tree-input option {
 
 .karma-level {
     color: #909eb2;
-    font-size: 12px;
+    font-size: 10.56px;
     margin-top: 12px;
 }
 
@@ -6976,7 +6976,7 @@ select.tree-input option {
 
 .seva-back-link {
     color: #ffc300;
-    font-size: 16px;
+    font-size: 14.08px;
     font-weight: 600;
     text-decoration: none;
     display: inline-block;
@@ -6989,7 +6989,7 @@ select.tree-input option {
 
 .seva-eyebrow {
     color: #ffc300;
-    font-size: 13px;
+    font-size: 11.44px;
     letter-spacing: 4px;
     font-weight: 700;
     margin-bottom: 22px;
@@ -6998,7 +6998,7 @@ select.tree-input option {
 .seva-main-title {
     font-family: "Fraunces", serif;
     color: #d9e5f8;
-    font-size: clamp(48px, 5vw, 68px);
+    font-size: clamp(42.24px, 4.4vw, 59.84px);
     font-weight: 600;
     line-height: 1;
     margin-bottom: 20px;
@@ -7006,7 +7006,7 @@ select.tree-input option {
 
 .seva-main-description {
     color: #99a4b4;
-    font-size: 18px;
+    font-size: 15.84px;
     line-height: 1.7;
     max-width: 700px;
     margin-bottom: 48px;
@@ -7029,20 +7029,20 @@ select.tree-input option {
 
 .seva-step-number {
     color: #ffc300;
-    font-size: 21px;
+    font-size: 18.48px;
     font-weight: 700;
 }
 
 .seva-step h3 {
     color: #dce7f9;
-    font-size: 20px;
+    font-size: 17.6px;
     margin: 0 0 8px;
 }
 
 .seva-step p {
     color: #8c96a5;
     margin: 0;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .seva-upload-box {
@@ -7065,20 +7065,20 @@ select.tree-input option {
 }
 
 .seva-upload-icon {
-    font-size: 35px;
+    font-size: 30.8px;
     margin-bottom: 13px;
 }
 
 .seva-upload-title {
     color: #ffc300;
-    font-size: 18px;
+    font-size: 15.84px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 .seva-upload-text {
     color: #808b9b;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 .seva-preview {
@@ -7106,7 +7106,7 @@ select.tree-input option {
     display: block;
     padding: 8px;
     color: #8692a4;
-    font-size: 11px;
+    font-size: 9.68px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -7119,7 +7119,7 @@ select.tree-input option {
 .seva-form-group label {
     display: block;
     color: #dae5f8;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     margin-bottom: 10px;
 }
@@ -7139,7 +7139,7 @@ select.tree-input option {
     padding: 14px 16px;
     outline: none;
     font-family: "Inter", "Hind Vadodara", sans-serif;
-    font-size: 14px;
+    font-size: 12.32px;
     transition: 0.2s ease;
 }
 
@@ -7162,7 +7162,7 @@ select.tree-input option {
     padding: 0 18px;
     border-radius: 13px;
     font-weight: 600;
-    font-size: 13px;
+    font-size: 11.44px;
     transition: 0.2s ease;
 }
 
@@ -7185,7 +7185,7 @@ select.tree-input option {
     align-items: center;
     justify-content: space-between;
     color: #919fb3;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .seva-karma-reward>div {
@@ -7196,12 +7196,12 @@ select.tree-input option {
 
 .reward-icon {
     color: #ffc300;
-    font-size: 20px;
+    font-size: 17.6px;
 }
 
 .seva-karma-reward strong {
     color: #ffc300;
-    font-size: 17px;
+    font-size: 14.96px;
 }
 
 .seva-submit-btn {
@@ -7212,7 +7212,7 @@ select.tree-input option {
     border-radius: 13px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #001d3d;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     transition: 0.25s ease;
 }
@@ -7257,13 +7257,13 @@ select.tree-input option {
 
 .seva-success-message strong {
     display: block;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .seva-success-message p {
     margin: 4px 0 0;
     color: #8eaa90;
-    font-size: 12px;
+    font-size: 10.56px;
 }
 
 .seva-journey-section {
@@ -7286,7 +7286,7 @@ select.tree-input option {
 .seva-history-heading h2 {
     font-family: "Fraunces", serif;
     color: #d9e4f8;
-    font-size: 34px;
+    font-size: 29.92px;
     margin: 0;
 }
 
@@ -7306,7 +7306,7 @@ select.tree-input option {
 }
 
 .seva-stat-icon {
-    font-size: 27px;
+    font-size: 23.76px;
     margin-bottom: 13px;
 }
 
@@ -7317,20 +7317,20 @@ select.tree-input option {
 .seva-stat-value {
     color: #ffd60a;
     font-family: "Fraunces", serif;
-    font-size: 30px;
+    font-size: 26.4px;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .seva-stat-label {
     color: #687485;
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 1.5px;
     font-weight: 700;
 }
 
 .seva-tier {
-    font-size: 22px;
+    font-size: 19.36px;
     padding-top: 5px;
 }
 
@@ -7351,7 +7351,7 @@ select.tree-input option {
 
 .history-count {
     color: #78869a;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 .history-item {
@@ -7374,7 +7374,7 @@ select.tree-input option {
     align-items: center;
     justify-content: center;
     background: rgba(255, 202, 4, 0.13);
-    font-size: 21px;
+    font-size: 18.48px;
     flex-shrink: 0;
 }
 
@@ -7387,12 +7387,12 @@ select.tree-input option {
 
 .history-details strong {
     color: #d7e3f7;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .history-details span {
     color: #5c6674;
-    font-size: 12px;
+    font-size: 10.56px;
 }
 
 .history-status {
@@ -7404,12 +7404,12 @@ select.tree-input option {
 
 .history-status span {
     color: #6fc47a;
-    font-size: 11px;
+    font-size: 9.68px;
 }
 
 .history-status strong {
     color: #ffc300;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .history-status .pending-status {
@@ -7450,7 +7450,7 @@ select.tree-input option {
         grid-template-columns: 1fr;
     }
     .seva-main-title {
-        font-size: 48px;
+        font-size: 42.24px;
     }
     .seva-action-card {
         padding: 25px 18px;
@@ -7522,19 +7522,19 @@ select.tree-input option {
 }
 
 .seva-upload-icon {
-    font-size: 38px;
+    font-size: 33.44px;
     margin-bottom: 12px;
 }
 
 .seva-upload-title {
-    font-size: 18px;
+    font-size: 15.84px;
     font-weight: 700;
     color: #eaf1ff;
 }
 
 .seva-upload-text {
     margin-top: 7px;
-    font-size: 13px;
+    font-size: 11.44px;
     color: #8fa3c2;
 }
 
@@ -7575,7 +7575,7 @@ select.tree-input option {
     background: rgba(0, 10, 24, 0.85);
     color: #fff;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 
@@ -7588,7 +7588,7 @@ select.tree-input option {
 .seva-form-group label {
     display: block;
     margin-bottom: 9px;
-    font-size: 14px;
+    font-size: 12.32px;
     font-weight: 600;
     color: #eaf1ff;
 }
@@ -7683,7 +7683,7 @@ select.tree-input option {
     justify-content: center;
     border-radius: 12px;
     background: rgba(255, 207, 6, 0.1);
-    font-size: 22px;
+    font-size: 19.36px;
 }
 
 .ai-verification-content {
@@ -7693,19 +7693,19 @@ select.tree-input option {
 .ai-verification-content strong {
     display: block;
     color: #eaf1ff;
-    font-size: 15px;
+    font-size: 13.2px;
 }
 
 .ai-verification-content p {
     margin: 4px 0 0;
     color: #8fa3c2;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 .ai-status {
     padding: 6px 11px;
     border-radius: 30px;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -7743,17 +7743,17 @@ select.tree-input option {
     align-items: center;
     gap: 10px;
     color: #dbe6f9;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .reward-icon {
     color: #ffc300;
-    font-size: 21px;
+    font-size: 18.48px;
 }
 
 .seva-karma-reward strong {
     color: #ffc300;
-    font-size: 16px;
+    font-size: 14.08px;
 }
 
 
@@ -7767,7 +7767,7 @@ select.tree-input option {
     margin-top: 18px;
     background: linear-gradient(135deg, #ffc300, #ffc300);
     color: #000814;
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.25s ease;
@@ -7816,13 +7816,13 @@ select.tree-input option {
 
 .seva-success-message strong {
     color: #70d39a;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .seva-success-message p {
     margin: 4px 0 0;
     color: #8fa3c2;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 
@@ -7941,14 +7941,14 @@ select.tree-input option {
 }
 
 .priority-option span {
-    font-size: 15px;
+    font-size: 13.2px;
     font-weight: 700;
     color: #eaf1ff;
 }
 
 .priority-option small {
     color: #8fa3c2;
-    font-size: 12px;
+    font-size: 10.56px;
 }
 
 .priority-option:has(input:checked) {
@@ -7984,7 +7984,7 @@ select.tree-input option {
     justify-content: center;
     border-radius: 12px;
     background: rgba(255, 207, 6, 0.1);
-    font-size: 21px;
+    font-size: 18.48px;
 }
 
 .report-status-content {
@@ -7994,13 +7994,13 @@ select.tree-input option {
 .report-status-content strong {
     display: block;
     color: #eaf1ff;
-    font-size: 15px;
+    font-size: 13.2px;
 }
 
 .report-status-content p {
     margin: 4px 0 0;
     color: #8fa3c2;
-    font-size: 13px;
+    font-size: 11.44px;
 }
 
 .report-status {
@@ -8008,7 +8008,7 @@ select.tree-input option {
     border-radius: 30px;
     background: rgba(255, 255, 255, 0.08);
     color: #8fa3c2;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -8042,12 +8042,12 @@ select.tree-input option {
     align-items: center;
     gap: 10px;
     color: #dbe6f9;
-    font-size: 14px;
+    font-size: 12.32px;
 }
 
 .rescue-karma-reward strong {
     color: #ffc300;
-    font-size: 16px;
+    font-size: 14.08px;
 }
 
 
@@ -8162,7 +8162,7 @@ select.tree-input option {
     border-radius: 20px;
     background: rgba(138, 149, 165, .15);
     color: var(--muted);
-    font-size: 12px;
+    font-size: 10.56px;
     font-weight: 700;
     white-space: nowrap
 }
@@ -8197,7 +8197,7 @@ select.tree-input option {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 70px;
+    font-size: 61.6px;
     background: rgba(255, 207, 6, .08)
 }
 
@@ -8208,20 +8208,20 @@ select.tree-input option {
 .adoption-card-content h3 {
     margin: 0 0 8px;
     font-family: "Fraunces", serif;
-    font-size: 25px;
+    font-size: 22px;
     color: var(--cream)
 }
 
 .adoption-card-content p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     min-height: 42px
 }
 
 .adoption-card-content span {
     display: block;
     color: var(--gold-light);
-    font-size: 13px;
+    font-size: 11.44px;
     margin-bottom: 15px
 }
 
@@ -8319,7 +8319,7 @@ select.tree-input option {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 70px;
+    font-size: 61.6px;
     background: rgba(255, 207, 6, .08)
 }
 
@@ -8330,20 +8330,20 @@ select.tree-input option {
 .adoption-card-content h3 {
     margin: 0 0 8px;
     font-family: "Fraunces", serif;
-    font-size: 26px;
+    font-size: 22.88px;
     color: var(--cream)
 }
 
 .adoption-card-content p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 12.32px;
     min-height: 42px
 }
 
 .adoption-card-content span {
     display: block;
     color: var(--gold-light);
-    font-size: 13px;
+    font-size: 11.44px;
     margin-bottom: 15px
 }
 
@@ -8451,20 +8451,20 @@ select.tree-input option {
     border: 1px solid rgba(255, 207, 6, .3);
     border-radius: 15px;
     background: rgba(255, 207, 6, .08);
-    font-size: 30px
+    font-size: 26.4px
 }
 
 .history-header h3 {
     margin: 0 0 3px;
     font-family: "Fraunces", serif;
-    font-size: 34px;
+    font-size: 29.92px;
     color: var(--cream)
 }
 
 .history-header p {
     margin: 0;
     color: var(--muted);
-    font-size: 14px
+    font-size: 12.32px
 }
 
 .history-total-card {
@@ -8479,7 +8479,7 @@ select.tree-input option {
 .history-total-card span {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 10.56px;
     text-transform: uppercase;
     letter-spacing: 1px
 }
@@ -8488,7 +8488,7 @@ select.tree-input option {
     display: inline-block;
     margin-top: 3px;
     color: var(--gold-light);
-    font-size: 30px
+    font-size: 26.4px
 }
 
 .history-total-card small {
@@ -8514,19 +8514,19 @@ select.tree-input option {
 }
 
 .summary-icon {
-    font-size: 28px
+    font-size: 24.64px
 }
 
 .history-summary-card strong {
     display: block;
     color: var(--gold-light);
-    font-size: 24px
+    font-size: 21.12px
 }
 
 .history-summary-card span:last-child {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 10.56px;
     margin-top: 2px
 }
 
@@ -8551,7 +8551,7 @@ select.tree-input option {
     padding: 16px 20px;
     text-align: left;
     color: var(--gold);
-    font-size: 13px;
+    font-size: 11.44px;
     letter-spacing: 1px;
     white-space: nowrap
 }
@@ -8560,7 +8560,7 @@ select.tree-input option {
     padding: 16px 20px;
     border-top: 1px solid rgba(255, 207, 6, .12);
     color: var(--cream);
-    font-size: 14px;
+    font-size: 12.32px;
     vertical-align: middle
 }
 
@@ -8583,7 +8583,7 @@ select.tree-input option {
     justify-content: center;
     border-radius: 10px;
     background: rgba(255, 207, 6, .1);
-    font-size: 20px
+    font-size: 17.6px
 }
 
 .history-details {
@@ -8602,14 +8602,14 @@ select.tree-input option {
     border-radius: 20px;
     background: rgba(50, 180, 100, .12);
     color: #6ee7a0;
-    font-size: 11px;
+    font-size: 9.68px;
     font-weight: 700
 }
 
 .history-karma {
     color: var(--gold-light)!important;
     font-weight: 700;
-    font-size: 16px!important;
+    font-size: 14.08px!important;
     white-space: nowrap
 }
 
@@ -8619,7 +8619,7 @@ select.tree-input option {
 }
 
 .history-empty>div {
-    font-size: 48px;
+    font-size: 42.24px;
     margin-bottom: 10px
 }
 
@@ -8627,7 +8627,7 @@ select.tree-input option {
     margin: 0 0 6px;
     color: var(--cream);
     font-family: "Fraunces", serif;
-    font-size: 28px
+    font-size: 24.64px
 }
 
 .history-empty p {
@@ -8642,12 +8642,12 @@ select.tree-input option {
     padding: 18px 25px;
     border-top: 1px solid rgba(255, 207, 6, .2);
     background: rgba(0, 23, 48, .5);
-    font-size: 18px;
+    font-size: 15.84px;
     color: var(--cream)
 }
 
 .history-total-row strong {
-    font-size: 25px;
+    font-size: 22px;
     color: var(--gold-light)
 }
 

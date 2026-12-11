@@ -5,7 +5,7 @@ import type { ActivityDashboardConfig, KarmaActivity } from "@/lib/activity-conf
 import { API_BASE_URL, apiRequest, getToken } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
 import { useKarmaDomains } from "@/lib/catalog-data";
-import { Camera, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { Camera, Check, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 type PhotoItem = { file: File; url: string };
 
@@ -118,7 +118,7 @@ export default function ActivityDashboard({ config }: Props) {
         const lat = position.coords.latitude.toFixed(6);
         const lng = position.coords.longitude.toFixed(6);
         setLocation(`${lat}, ${lng}`);
-        setLocationStatus("✓ Location detected successfully.");
+        setLocationStatus("Location detected successfully.");
         setLocationError(false);
         setLocating(false);
       },
@@ -362,7 +362,9 @@ export default function ActivityDashboard({ config }: Props) {
 
       <div className="success-overlay" style={{ display: successPoints !== null ? "flex" : "none" }}>
         <div className="success-card">
-          <div className="success-icon">✓</div>
+          <div className="success-icon">
+            <Check size={30} strokeWidth={2.5} />
+          </div>
           <span className="section-kicker">SUBMISSION RECEIVED</span>
           <h2>Karma Submitted!</h2>
           <p>Your activity has been submitted and is now awaiting verification.</p>

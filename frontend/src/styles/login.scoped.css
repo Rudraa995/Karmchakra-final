@@ -51,7 +51,7 @@
 
 .login-page .logo {
     font-family: var(--serif);
-    font-size: 2rem;
+    font-size: 1.76rem;
     color: var(--cream);
     text-decoration: none;
     align-self: center;
@@ -109,7 +109,7 @@
 .login-page .brand-text h1 {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: 2.6rem;
+    font-size: 2.29rem;
     line-height: 1.15;
     margin-bottom: 14px;
 }
@@ -151,7 +151,7 @@
     cursor: pointer;
     background: transparent;
     color: var(--muted);
-    font: 500 .95rem var(--sans);
+    font: 500 .84rem var(--sans);
     transition: background .2s, color .2s;
 }
 
@@ -163,7 +163,7 @@
 .login-page h2 {
     font-family: var(--serif);
     font-weight: 600;
-    font-size: 2rem;
+    font-size: 1.76rem;
 }
 
 .login-page .sub {
@@ -211,7 +211,7 @@
     border: 1px solid var(--line);
     background: rgba(0, 8, 20, .28);
     color: #fff;
-    font: 400 .95rem var(--sans);
+    font: 400 .84rem var(--sans);
     transition: border-color .2s, box-shadow .2s;
 }
 
@@ -260,7 +260,7 @@
     border: 0;
     background: none;
     color: var(--amber);
-    font: 500 .8rem var(--sans);
+    font: 500 .7rem var(--sans);
     cursor: pointer;
     padding: 6px 8px;
 }
@@ -306,9 +306,14 @@
 }
 
 .login-page .rules li::before {
-    content: "○";
+    content: "";
     position: absolute;
     left: 0;
+    top: .38em;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
 }
 
 .login-page .rules li.met {
@@ -316,7 +321,13 @@
 }
 
 .login-page .rules li.met::before {
-    content: "✓";
+    content: "";
+    width: 10px;
+    height: 6px;
+    top: .45em;
+    border-left: 2px solid var(--ok);
+    border-bottom: 2px solid var(--ok);
+    transform: rotate(-45deg);
 }
 
 .login-page .row {
@@ -357,7 +368,7 @@
     cursor: pointer;
     background: linear-gradient(90deg, var(--amber), var(--amber-2));
     color: #001125;
-    font: 600 1rem var(--sans);
+    font: 600 .88rem var(--sans);
     transition: transform .2s, box-shadow .2s, opacity .2s;
 }
 
@@ -440,7 +451,7 @@
 .login-page .kc-navbar .kc-brand {
     color: #d9e4f8;
     font-family: var(--serif);
-    font-size: 2rem;
+    font-size: 1.76rem;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -485,7 +496,7 @@
     border-radius: 999px;
     background: linear-gradient(90deg, #ffc300, #ffc300);
     color: #001024;
-    font: 600 1rem var(--sans);
+    font: 600 .88rem var(--sans);
 }
 
 .login-page .kc-navbar .kc-join-btn:hover {
@@ -524,7 +535,7 @@
 
 @media (max-width: 576px) {
     .login-page .kc-navbar .kc-brand {
-        font-size: 1.65rem;
+        font-size: 1.45rem;
     }
 
     .login-page .kc-navbar .brand-symbol {
@@ -614,7 +625,7 @@
     border-radius: 10px;
     background: rgba(0, 8, 20, 0.28);
     color: var(--cream);
-    font: 400 .95rem var(--sans);
+    font: 400 .84rem var(--sans);
 }
 
 .login-page .field input::placeholder {

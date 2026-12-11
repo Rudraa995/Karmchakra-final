@@ -7,6 +7,7 @@ import KarmaIcon from "@/components/karma-icon";
 import {
   Bot,
   Camera,
+  Check,
   ClipboardList,
   Dog,
   FileText,
@@ -599,7 +600,9 @@ export default function JeevaDashboard() {
 
                 {feedSuccess ? (
                   <div className="seva-success-message show">
-                    <span>✓</span>
+                    <span>
+                    <Check size={14} strokeWidth={3} />
+                  </span>
                     <div>
                       <strong>Seva submitted successfully!</strong>
                       <p>Your animal-feeding activity has been submitted for AI and community verification.</p>
@@ -734,7 +737,9 @@ export default function JeevaDashboard() {
 
               {rescueSuccess ? (
                 <div className="seva-success-message show">
-                  <span>✓</span>
+                  <span>
+                    <Check size={14} strokeWidth={3} />
+                  </span>
                   <div>
                     <strong>Rescue report submitted!</strong>
                     <p>Your report has been submitted. You can track its verification status here.</p>
@@ -928,7 +933,9 @@ export default function JeevaDashboard() {
 
                   {adoptSuccess ? (
                     <div className="seva-success-message show">
-                      <span>✓</span>
+                      <span>
+                    <Check size={14} strokeWidth={3} />
+                  </span>
                       <div>
                         <strong>Animal listed successfully!</strong>
                         <p>

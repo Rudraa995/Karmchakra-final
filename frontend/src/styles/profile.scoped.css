@@ -31,7 +31,7 @@
 .profile-page .pf-avatar {
   position: absolute; inset: 12px; border-radius: 50%; display: grid; place-items: center;
   background: #001329 center/cover no-repeat; border: 1px solid var(--pf-line);
-  font-family: var(--pf-serif); font-size: 3rem; color: var(--pf-amber-2);
+  font-family: var(--pf-serif); font-size: 2.64rem; color: var(--pf-amber-2);
 }
 .profile-page .pf-avatar.has-photo span { display: none; }
 .profile-page .pf-cam {
@@ -40,14 +40,14 @@
 }
 .profile-page .pf-cam:hover { transform: scale(1.1); }
 
-.profile-page .pf-id h1 { font-family: var(--pf-serif); font-weight: 600; font-size: 2.4rem; line-height: 1.1; margin: 0; }
+.profile-page .pf-id h1 { font-family: var(--pf-serif); font-weight: 600; font-size: 2.11rem; line-height: 1.1; margin: 0; }
 .profile-page .pf-level { color: var(--pf-amber-2); margin: 6px 0 8px; font-weight: 500; }
 .profile-page .pf-bio { color: var(--pf-muted); margin: 0 0 16px; max-width: 460px; }
 .profile-page .pf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .profile-page .pf-btn {
   padding: 10px 22px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
-  background: linear-gradient(90deg, var(--pf-amber), var(--pf-amber-2)); color: #001125; font: 600 .9rem var(--pf-sans);
+  background: linear-gradient(90deg, var(--pf-amber), var(--pf-amber-2)); color: #001125; font: 600 .79rem var(--pf-sans);
   transition: transform .2s, box-shadow .2s;
 }
 .profile-page .pf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255, 204, 5,.3); }
@@ -56,7 +56,7 @@
 
 .profile-page .pf-mudra { padding-left: 32px; border-left: 1px solid var(--pf-line); }
 .profile-page .pf-mudra .label { color: var(--pf-muted); font-size: .85rem; }
-.profile-page .pf-mudra strong { display: block; font-family: var(--pf-serif); font-weight: 500; font-size: 3.4rem; line-height: 1.1; color: var(--pf-amber-2); }
+.profile-page .pf-mudra strong { display: block; font-family: var(--pf-serif); font-weight: 500; font-size: 2.99rem; line-height: 1.1; color: var(--pf-amber-2); }
 .profile-page .pf-mudra .bar,.profile-page  .dom-bar { height: 7px; border-radius: 6px; background: rgba(255, 255, 255,.09); overflow: hidden; }
 .profile-page .pf-mudra .bar { margin: 10px 0 6px; }
 .profile-page .pf-mudra .bar i,.profile-page  .dom-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--pf-amber), var(--pf-amber-2)); transition: width 1.2s ease .3s; }
@@ -65,13 +65,13 @@
 /* ---------- Stats ---------- */
 .profile-page .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .profile-page .pf-stats div { padding: 20px 22px; border-radius: 20px; border: 1px solid var(--pf-line); background: rgba(255, 255, 255,.03); }
-.profile-page .pf-stats strong { display: block; font-family: var(--pf-serif); font-weight: 500; font-size: 2.2rem; color: var(--pf-cream); }
+.profile-page .pf-stats strong { display: block; font-family: var(--pf-serif); font-weight: 500; font-size: 1.94rem; color: var(--pf-cream); }
 .profile-page .pf-stats span { color: var(--pf-muted); font-size: .85rem; }
 
 /* ---------- Cards ---------- */
 .profile-page .pf-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
 .profile-page .pf-card { padding: 26px 28px; border-radius: 24px; border: 1px solid var(--pf-line); background: rgba(255, 255, 255,.03); }
-.profile-page .pf-card h2 { font-family: var(--pf-serif); font-weight: 600; font-size: 1.6rem; margin: 0 0 18px; }
+.profile-page .pf-card h2 { font-family: var(--pf-serif); font-weight: 600; font-size: 1.41rem; margin: 0 0 18px; }
 
 .profile-page .dom { margin-bottom: 16px; }
 .profile-page .dom-top { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 6px; }
@@ -89,7 +89,7 @@
 .profile-page .pf-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 .profile-page .badge-item { text-align: center; padding: 18px 12px; border-radius: 18px; border: 1px solid var(--pf-line); background: rgba(255, 204, 5,.06); transition: transform .2s; }
 .profile-page .badge-item:hover { transform: translateY(-3px); }
-.profile-page .badge-item .ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+.profile-page .badge-item .ico { font-size: 1.76rem; display: block; margin-bottom: 6px; }
 .profile-page .badge-item b { display: block; font-size: .9rem; font-weight: 600; }
 .profile-page .badge-item small { color: var(--pf-muted); font-size: .75rem; }
 .profile-page .badge-item.locked { opacity: .45; filter: grayscale(1); }
@@ -97,13 +97,13 @@
 /* ---------- Edit popup ---------- */
 .profile-page .pf-dialog { width: min(460px, 92vw); padding: 30px; border-radius: 24px; border: 1px solid var(--pf-line); background: #000f22; color: var(--pf-cream); }
 .profile-page .pf-dialog::backdrop { background: rgba(0, 8, 20,.65); backdrop-filter: blur(3px); }
-.profile-page .pf-dialog h2 { font-family: var(--pf-serif); font-size: 1.8rem; margin: 0 0 18px; }
+.profile-page .pf-dialog h2 { font-family: var(--pf-serif); font-size: 1.58rem; margin: 0 0 18px; }
 .profile-page .field { margin-bottom: 16px; }
 .profile-page .field label { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: 6px; }
 .profile-page .field label span { color: var(--pf-muted); }
 .profile-page .field input,.profile-page  .field textarea {
   width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--pf-line);
-  background: rgba(0, 8, 20,.3); color: #fff; font: 400 .95rem var(--pf-sans); resize: none;
+  background: rgba(0, 8, 20,.3); color: #fff; font: 400 .84rem var(--pf-sans); resize: none;
 }
 .profile-page .field input:focus,.profile-page  .field textarea:focus { outline: none; border-color: var(--pf-amber); box-shadow: 0 0 0 3px rgba(255, 204, 5,.2); }
 .profile-page .field.invalid input { border-color: var(--pf-bad); }

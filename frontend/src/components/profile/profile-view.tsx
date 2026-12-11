@@ -426,7 +426,9 @@ export default function ProfileView() {
               {profile.activity.length ? (
                 profile.activity.map((activity, index) => (
                   <li key={index}>
-                    <div className="act-ico">{activity.icon}</div>
+                    <div className="act-ico">
+                      <KarmaIcon icon={activity.icon} size={16} />
+                    </div>
                     <div className="act-info">
                       <span>{activity.title}</span>
                       <small>{activity.when}</small>
@@ -447,7 +449,9 @@ export default function ProfileView() {
             {profile.badges.length ? (
               profile.badges.map((badge, index) => (
                 <div className={`badge-item${badge.earned ? "" : " locked"}`} key={index}>
-                  <span className="ico">{badge.icon}</span>
+                  <span className="ico">
+                    <KarmaIcon icon={badge.icon} size={18} />
+                  </span>
                   <b>{badge.name}</b>
                   <small>{badge.note}</small>
                 </div>

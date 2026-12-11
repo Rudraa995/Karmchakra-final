@@ -30,13 +30,13 @@
 }
 
 .kl-page .kl-sidebar .sidebar-title {
-  font-size: 23px;
+  font-size: 20.24px;
   line-height: 1.1;
 }
 
 .kl-page .kl-sidebar .sidebar-subtitle {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 9.68px;
 }
 
 .kl-page .kl-sidebar .sidebar-navigation {
@@ -62,14 +62,14 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 11.88px;
   flex: 0 0 auto;
 }
 
 .kl-page .kl-sidebar .sidebar-icon {
   width: 20px;
   flex: 0 0 20px;
-  font-size: 16px;
+  font-size: 14.08px;
 }
 
 .kl-page .kl-sidebar .sidebar-bottom {
@@ -90,7 +90,7 @@
 
 .kl-page .kl-sidebar .karma-score-number {
   margin-top: 6px;
-  font-size: 23px;
+  font-size: 20.24px;
   line-height: 1;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .kl-page .kl-sidebar .karma-level {
-  font-size: 10.5px;
+  font-size: 9.24px;
 }
 
 /* --------------------------------------------------------------------------
@@ -126,23 +126,23 @@
 
 .kl-page .back-link {
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: 10.56px;
 }
 
 .kl-page .heading-kicker {
-  font-size: 10.5px;
+  font-size: 9.24px;
   letter-spacing: 2.4px;
 }
 
 .kl-page .heading-content h1 {
   margin: 6px 0 4px;
-  font-size: clamp(25px, 2.4vw, 30px);
+  font-size: clamp(22px, 2.11vw, 26.4px);
   line-height: 1.1;
 }
 
 .kl-page .heading-content p {
   margin: 0;
-  font-size: 14px;
+  font-size: 12.32px;
   line-height: 1.5;
 }
 
@@ -287,7 +287,7 @@
   margin: 0 0 6px;
   color: var(--cream);
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13.5px;
+  font-size: 11.88px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -301,7 +301,7 @@
 .kl-page .kl-content .emergency-form-help {
   margin: 0 0 9px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 10.56px;
   line-height: 1.5;
 }
 
@@ -315,7 +315,7 @@
 .kl-page .kl-content .seva-step h3 {
   margin: 0 0 3px;
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13.5px;
+  font-size: 11.88px;
   font-weight: 600;
   color: var(--cream);
 }
@@ -323,7 +323,7 @@
 .kl-page .kl-content .seva-step p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 10.56px;
   line-height: 1.5;
 }
 
@@ -337,7 +337,7 @@
   background: transparent;
   color: var(--gold);
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13.5px;
+  font-size: 11.88px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -372,7 +372,7 @@
   background: #000e1f;
   color: var(--cream);
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13px;
+  font-size: 11.44px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -388,7 +388,7 @@
   background: #000e1f;
   color: var(--cream);
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13px;
+  font-size: 11.44px;
   line-height: 1.5;
   outline: none;
   resize: vertical;
@@ -442,7 +442,7 @@
 .kl-page .kl-content .upload-icon,
 .kl-page .kl-content .seva-upload-icon,
 .kl-page .kl-content .emergency-upload-icon {
-  font-size: 22px;
+  font-size: 19.36px;
   line-height: 1;
 }
 
@@ -451,7 +451,7 @@
 .kl-page .kl-content .emergency-upload-title {
   margin-top: 6px;
   color: var(--gold-light);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -460,7 +460,7 @@
 .kl-page .kl-content .emergency-upload-subtitle {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 9.24px;
 }
 
 /* Keep previews compact inside the photo card */
@@ -495,7 +495,7 @@
   background: linear-gradient(135deg, #ffc300, #ffc300);
   color: #001023;
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 13px;
+  font-size: 11.44px;
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
@@ -526,7 +526,7 @@
   background: rgba(255, 207, 6, 0.08);
   color: var(--gold-light);
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 12px;
+  font-size: 10.56px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -573,7 +573,7 @@
 .kl-page .kl-content .verification-info h3 {
   margin: 0 0 3px;
   font-family: "Inter", "Hind Vadodara", sans-serif;
-  font-size: 12px;
+  font-size: 10.56px;
   font-weight: 600;
   color: var(--cream);
 }
@@ -582,7 +582,7 @@
 .kl-page .kl-content .ai-verification-content p {
   margin: 0;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 10.12px;
   line-height: 1.45;
 }
 
@@ -590,14 +590,14 @@
 .kl-page .kl-content .emergency-secure-note {
   margin: 0;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 9.24px;
   text-align: center;
 }
 
 .kl-page .kl-content .character-count {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 9.24px;
 }
 
 /* --------------------------------------------------------------------------
@@ -637,7 +637,7 @@
   }
 
   .kl-page .heading-content h1 {
-    font-size: 26px;
+    font-size: 22.88px;
   }
 
   .kl-page .kl-content .location-row,

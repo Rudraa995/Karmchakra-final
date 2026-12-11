@@ -13,7 +13,7 @@ export default function NotFound() {
     >
       <div>
         <p className="section-kicker">LOST ON THE PATH</p>
-        <h1 style={{ fontSize: "clamp(48px, 8vw, 96px)", margin: "12px 0" }}>404</h1>
+        <h1 style={{ fontSize: "clamp(42px, 7vw, 84px)", margin: "12px 0" }}>404</h1>
         <p style={{ color: "var(--muted)", marginBottom: 28 }}>
           This page could not be found. Perhaps the karma you seek is elsewhere.
         </p>

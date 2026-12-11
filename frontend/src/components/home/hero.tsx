@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import AnimatedContent from "@/components/reactbits/animated-content";
 import KarmaIcon from "@/components/karma-icon";
+import { Flower2 } from "lucide-react";
 import { formatCompactCount, useKarmaDomains, usePublicStats } from "@/lib/catalog-data";
 
 export default function Hero() {
@@ -68,7 +69,9 @@ export default function Hero() {
               </div>
 
               <div className="chakra-center">
-                <span className="chakra-center-symbol">✺</span>
+                <span className="chakra-center-symbol" aria-hidden="true">
+                  <Flower2 size={20} />
+                </span>
                 <span className="chakra-center-number">
                   {stats ? stats.total_mudra.toLocaleString("en-IN") : "4,820"}
                 </span>

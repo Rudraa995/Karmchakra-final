@@ -17,6 +17,7 @@ import {
   type DashboardRange,
 } from "@/lib/dashboard";
 import { useDashboardSummary } from "@/lib/dashboard-data";
+import KarmaIcon from "@/components/karma-icon";
 
 export default function DashboardKarmaDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -105,7 +106,9 @@ export default function DashboardKarmaDetailPage() {
 
       <div className="dash-page-head">
         <div className={`dash-karma-head tone-${theme.tone}`}>
-          <span className="dash-karma-icon">{theme.icon}</span>
+          <span className="dash-karma-icon" aria-hidden="true">
+            <KarmaIcon icon={theme.icon} size={30} />
+          </span>
           <div className="dash-karma-head-copy">
             <span className="dash-demo-chip">{theme.subtitle}</span>
             <h1 style={{ marginTop: 6 }}>{theme.name}</h1>

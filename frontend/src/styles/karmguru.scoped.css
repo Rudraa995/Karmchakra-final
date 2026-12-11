@@ -129,7 +129,7 @@
 .karmguru-page .kg-guru h1 {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: 2.3rem;
+    font-size: 2.02rem;
 }
 
 .karmguru-page .role {
@@ -192,7 +192,7 @@
 .karmguru-page .chat-head h2 {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: 1.35rem;
+    font-size: 1.19rem;
     flex: 1;
 }
 
@@ -203,7 +203,7 @@
     padding: 6px 14px;
     border-radius: 999px;
     cursor: pointer;
-    font: 500 .8rem var(--sans);
+    font: 500 .7rem var(--sans);
     transition: .2s;
 }
 
@@ -251,7 +251,7 @@
 
 .karmguru-page .msg .bubble {
     font-family: var(--serif);
-    font-size: 1.12rem;
+    font-size: 0.99rem;
     line-height: 1.55;
     padding: 12px 16px;
     border-radius: 4px 18px 18px 18px;
@@ -331,7 +331,7 @@
     color: var(--amber-2);
     padding: 7px 14px;
     border-radius: 999px;
-    font: 500 .8rem var(--sans);
+    font: 500 .7rem var(--sans);
     transition: .2s;
 }
 
@@ -362,7 +362,7 @@
     border: 0;
     outline: 0;
     color: #fff;
-    font: 400 .95rem var(--sans);
+    font: 400 .84rem var(--sans);
     padding: 10px 0;
 }
 
@@ -465,7 +465,7 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     background: rgba(0, 8, 20, .35);
-    font: 400 .8rem var(--sans);
+    font: 400 .7rem var(--sans);
     color: var(--amber-2);
 }
 
@@ -542,7 +542,7 @@
 .karmguru-page .md-body h2,
 .karmguru-page .md-body h3,
 .karmguru-page .md-body h4 {
-    font-size: 1.08em;
+    font-size: 0.95em;
     font-weight: 700;
     color: var(--cream);
     margin: .7em 0 .35em;

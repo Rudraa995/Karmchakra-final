@@ -27,7 +27,7 @@ export default function ChatWidget({ mode = "mini" }: ChatWidgetProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const nextId = useRef(1);
 
-  const welcome = `Namaste 🙏, ${firstName}. I am Karma Guru. Ask me for guidance, or let me suggest a karma for today.`;
+  const welcome = `Namaste, ${firstName}. I am Karma Guru. Ask me for guidance, or let me suggest a karma for today.`;
 
   useEffect(() => {
     setMessages([{ id: nextId.current++, who: "bot", text: welcome }]);

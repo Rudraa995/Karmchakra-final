@@ -32,13 +32,13 @@ export default function KarmaGuruChat() {
   const nextId = useRef(1);
 
   const welcomeText = () =>
-    `Namaste 🙏, ${name}. I am Karma Guru, a keeper of ancient wisdom, awakened in digital form. Tell me what weighs on your heart, or ask which karma awaits you today.`;
+    `Namaste, ${name}. I am Karma Guru, a keeper of ancient wisdom, awakened in digital form. Tell me what weighs on your heart, or ask which karma awaits you today.`;
 
   useEffect(() => {
     const user = getSavedUser();
     const firstName = String(user.name || user.full_name || "").split(" ")[0] || "friend";
     setName(firstName);
-    setMessages([{ id: nextId.current++, who: "guru", text: `Namaste 🙏, ${firstName}. I am Karma Guru, a keeper of ancient wisdom, awakened in digital form. Tell me what weighs on your heart, or ask which karma awaits you today.` }]);
+    setMessages([{ id: nextId.current++, who: "guru", text: `Namaste, ${firstName}. I am Karma Guru, a keeper of ancient wisdom, awakened in digital form. Tell me what weighs on your heart, or ask which karma awaits you today.` }]);
   }, []);
 
   useEffect(() => {
