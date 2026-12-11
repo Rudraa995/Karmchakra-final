@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Bell, KeyRound, LogOut, Mail, User } from "lucide-react";
 import { useDashboardUser } from "@/components/dashboard/DashboardUserContext";
@@ -10,7 +10,9 @@ import {
   apiRequest,
   clearSession,
   getSavedUser,
+  getSessionExpiresAt,
   getToken,
+  isRememberedSession,
   updateSavedUser,
 } from "@/lib/api";
 import { getInitials } from "@/lib/dashboard";
@@ -49,6 +51,36 @@ export default function DashboardSettingsPage() {
     verificationAlerts: true,
     weeklySummary: false,
   });
+  const [sessionNote, setSessionNote] = useState("");
+
+  const prefsKey = `kc:notifications:${user.id ?? user.email ?? "guest"}`;
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(prefsKey);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Partial<Record<NotificationKey, boolean>>;
+        setNotifications((current) => ({ ...current, ...parsed }));
+      }
+    } catch {
+      // Corrupt prefs — keep the defaults.
+    }
+
+    const expiresAt = getSessionExpiresAt();
+    const expiryText = expiresAt
+      ? ` This session expires on ${new Date(expiresAt).toLocaleString([], {
+          dateStyle: "medium",
+          timeStyle: "short",
+        })} and you will be logged out automatically.`
+      : "";
+    setSessionNote(
+      isRememberedSession()
+        ? `Remembered on this device.${expiryText}`
+        : `Not remembered — it ends when this tab is closed.${expiryText}`,
+    );
+    // prefsKey is derived from the signed-in user and stable for this page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -90,12 +122,20 @@ export default function DashboardSettingsPage() {
   };
 
   const logout = () => {
-    clearSession();
-    router.replace("/login");
+    clearSession({ reason: "logged-out" });
+    router.replace("/login?reason=logged-out");
   };
 
   const toggle = (key: NotificationKey) => {
-    setNotifications((current) => ({ ...current, [key]: !current[key] }));
+    setNotifications((current) => {
+      const next = { ...current, [key]: !current[key] };
+      try {
+        localStorage.setItem(prefsKey, JSON.stringify(next));
+      } catch {
+        // Storage full/unavailable — toggle still applies for this visit.
+      }
+      return next;
+    });
   };
 
   return (
@@ -260,6 +300,7 @@ export default function DashboardSettingsPage() {
           <p className="dash-note">
             You are signed in as <strong style={{ color: "var(--cream)" }}>{user.name}</strong>. Logging
             out clears the saved session on this device only.
+            {sessionNote ? <> {sessionNote}</> : null}
           </p>
 
           <div className="dash-form-actions">

@@ -42,7 +42,7 @@ export default function ProgressRing({
           cy="60"
           r={radius}
           fill="none"
-          stroke="rgba(217, 152, 18, 0.14)"
+          stroke="rgba(255, 195, 0, 0.14)"
           strokeWidth={stroke}
         />
         <circle

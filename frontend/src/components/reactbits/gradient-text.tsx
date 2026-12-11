@@ -17,7 +17,7 @@ const ANGLES = { horizontal: 90, vertical: 180, diagonal: 135 };
 export default function GradientText({
   children,
   className = "",
-  colors = ["#ffb236", "#f5c42c", "#ff8a05"],
+  colors = ["#ffc300", "#ffc300", "#ffc300"],
   animationSpeed = 8,
   direction = "horizontal",
   showBorder = false,

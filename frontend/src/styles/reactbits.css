@@ -63,7 +63,7 @@
   transition: opacity 0.3s ease;
   background: radial-gradient(
     circle var(--spotlight-size, 320px) at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    var(--spotlight-color, rgba(255, 178, 54, 0.22)),
+    var(--spotlight-color, rgba(255, 204, 5, 0.22)),
     transparent 70%
   );
   pointer-events: none;

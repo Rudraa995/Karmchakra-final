@@ -8,7 +8,15 @@ import {
   DashboardUserContext,
   type DashboardUser,
 } from "./DashboardUserContext";
-import { API_BASE_URL, apiRequest, clearSession, getToken } from "@/lib/api";
+import {
+  ApiError,
+  API_BASE_URL,
+  apiRequest,
+  buildLoginUrl,
+  clearSession,
+  getLogoutReason,
+  getToken,
+} from "@/lib/api";
 
 type SessionState = "loading" | "ready" | "error";
 
@@ -32,7 +40,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
     const token = getToken();
     if (!token) {
-      router.replace("/login");
+      router.replace(buildLoginUrl(window.location.pathname, getLogoutReason() ?? undefined));
       return;
     }
 
@@ -55,9 +63,9 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     } catch (sessionError) {
       const message = (sessionError as Error).message || "Could not load your session.";
 
-      if (/401|unauthor|invalid|expired|credential|token/i.test(message)) {
-        clearSession();
-        router.replace("/login");
+      if (sessionError instanceof ApiError && sessionError.status === 401) {
+        // apiRequest already cleared the dead session; just leave cleanly.
+        router.replace(buildLoginUrl(window.location.pathname, "expired"));
         return;
       }
 
@@ -100,8 +108,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                   type="button"
                   className="dash-btn dash-btn--ghost"
                   onClick={() => {
-                    clearSession();
-                    router.replace("/login");
+                    clearSession({ reason: "logged-out" });
+                    router.replace("/login?reason=logged-out");
                   }}
                 >
                   Log in again

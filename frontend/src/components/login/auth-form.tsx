@@ -5,7 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import SpotlightCard from "@/components/reactbits/spotlight-card";
-import { API_BASE_URL, apiRequest, getToken, saveSession, type SavedUser } from "@/lib/api";
+import {
+  API_BASE_URL,
+  apiRequest,
+  getLogoutReason,
+  getToken,
+  resolvePostAuthPath,
+  saveSession,
+  type SavedUser,
+} from "@/lib/api";
 
 type Mode = "login" | "signup";
 type Errors = Record<string, string>;
@@ -25,8 +33,8 @@ const PASSWORD_CHECKS = [
 const STRENGTH = [
   ["Password strength", "0%", "transparent"],
   ["Very weak", "20%", "#ff5a4d"],
-  ["Weak", "40%", "#ff8a3d"],
-  ["Fair", "60%", "#ffc94d"],
+  ["Weak", "40%", "#ff9f1c"],
+  ["Fair", "60%", "#ffd60a"],
   ["Good", "80%", "#9ad46b"],
   ["Strong", "100%", "#6fcf8f"],
 ] as const;
@@ -55,10 +63,19 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
 
   const isValidPassword = score === PASSWORD_CHECKS.length;
 
-  // Already signed in? Skip the auth screen and open the dashboard.
+  // Already signed in (with a still-valid token)? Skip the auth screen.
+  // Otherwise explain why the user landed here (expired / logged out).
   useEffect(() => {
     if (getToken()) {
-      router.replace("/dashboard");
+      router.replace(resolvePostAuthPath());
+      return;
+    }
+    const reason =
+      new URLSearchParams(window.location.search).get("reason") ?? getLogoutReason();
+    if (reason === "expired") {
+      setAlert({ message: "Your session has expired. Please log in again.", type: "err" });
+    } else if (reason === "logged-out") {
+      setAlert({ message: "You have been logged out successfully.", type: "ok" });
     }
   }, [router]);
 
@@ -167,7 +184,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
         remember,
       );
 
-      router.push("/dashboard");
+      router.replace(resolvePostAuthPath());
     } catch (error) {
       setAlert({
         message:
@@ -226,7 +243,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
             },
             false,
           );
-          router.replace("/dashboard");
+          router.replace(resolvePostAuthPath());
           return;
         }
       } catch (autoLoginError) {
@@ -277,7 +294,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
         </section>
 
         <section className="panel">
-          <SpotlightCard className="card" spotlightColor="rgba(255, 169, 31, 0.16)" spotlightSize={360}>
+          <SpotlightCard className="card" spotlightColor="rgba(255, 195, 0, 0.16)" spotlightSize={360}>
             <div className="tabs" role="tablist">
               <button
                 type="button"

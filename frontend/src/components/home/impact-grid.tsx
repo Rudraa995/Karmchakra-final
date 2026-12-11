@@ -8,7 +8,7 @@ export default function ImpactGrid() {
   return (
     <>
       <h2>
-        <GradientText colors={["#ffb236", "#f5c42c", "#ff8a05"]} animationSpeed={7}>
+        <GradientText colors={["#ffc300", "#ffc300", "#ffc300"]} animationSpeed={7}>
           Collective Impact
         </GradientText>
       </h2>

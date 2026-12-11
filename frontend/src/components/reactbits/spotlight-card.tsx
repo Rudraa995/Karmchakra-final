@@ -17,7 +17,7 @@ export default function SpotlightCard({
   as: Component = "div",
   children,
   className = "",
-  spotlightColor = "rgba(255, 178, 54, 0.22)",
+  spotlightColor = "rgba(255, 204, 5, 0.22)",
   spotlightSize = 320,
   style,
   ...rest

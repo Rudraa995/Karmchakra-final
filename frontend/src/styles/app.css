@@ -24,7 +24,7 @@ body {
 @media (max-width: 991.98px) {
   .kc-navbar .navbar-collapse {
     padding: 18px 4px 8px;
-    background: rgba(16, 7, 2, 0.97);
+    background: rgba(0, 10, 24, 0.97);
     border-top: 1px solid var(--border);
   }
 
@@ -41,12 +41,12 @@ body {
 
 /* ---------- Shiny eyebrow ---------- */
 .eyebrow .shiny-text {
-  color: #dca92e;
+  color: #ffc300;
   background: linear-gradient(
     120deg,
-    rgba(220, 169, 46, 0.45) 35%,
-    #ffe6a1 50%,
-    rgba(220, 169, 46, 0.45) 65%
+    rgba(255, 208, 7, 0.45) 35%,
+    #e1ebfb 50%,
+    rgba(255, 208, 7, 0.45) 65%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -63,17 +63,17 @@ body {
   gap: 10px;
   padding: 15px 25px;
   border-radius: 30px;
-  color: #241103;
+  color: #001023;
   font-size: 15px;
   font-weight: 700;
-  background: linear-gradient(135deg, #ff8f05, #f5c42c);
-  box-shadow: 0 13px 32px rgba(255, 142, 7, 0.2);
+  background: linear-gradient(135deg, #ffc300, #ffc300);
+  box-shadow: 0 13px 32px rgba(255, 201, 3, 0.2);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .star-border-hero:hover .inner-content {
   transform: translateY(-3px);
-  box-shadow: 0 17px 40px rgba(255, 142, 7, 0.3);
+  box-shadow: 0 17px 40px rgba(255, 201, 3, 0.3);
 }
 
 .star-border-hero .inner-content .btn-arrow {
@@ -139,7 +139,7 @@ button:focus-visible {
 
 /* Dialog element used by the profile editor */
 .pf-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 8, 20, 0.72);
   backdrop-filter: blur(3px);
 }
 
@@ -175,4 +175,38 @@ button:focus-visible {
 .kc-spin {
   display: inline-block;
   animation: kc-spin 0.9s linear infinite;
+}
+
+/* ---------- Responsive hardening (all pages) ---------- */
+
+/* Hero stats: keep all three on one row instead of wrapping 2 + 1. */
+@media (max-width: 620px) {
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero-stats .stat {
+    min-width: 0;
+  }
+
+  .hero-stats .stat-number {
+    font-size: 22px;
+  }
+
+  .hero-stats .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.6px;
+  }
+}
+
+/* Form fields at 16px+ stop iOS Safari from auto-zooming on focus. */
+@media (max-width: 767.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }

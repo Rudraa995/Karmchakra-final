@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/styles/style.css";
 import "@/styles/reactbits.css";
 import "@/styles/app.css";
+import SessionManager from "@/components/session-manager";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "KarmChakra — Every Good Action Creates Positive Change",
@@ -21,7 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SessionManager />
+        {children}
+      </body>
     </html>
   );
 }

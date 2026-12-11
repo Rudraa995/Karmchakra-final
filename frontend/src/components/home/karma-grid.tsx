@@ -13,7 +13,7 @@ export default function KarmaGrid() {
           as={Link}
           href={`/dashboard/karma/${domain.id}`}
           className="karma-card"
-          spotlightColor="rgba(255, 178, 54, 0.2)"
+          spotlightColor="rgba(255, 195, 0, 0.2)"
         >
           <span className={`karma-card-icon tone-${domain.tone}`}>{domain.icon}</span>
           <h3 className="karma-card-title">{domain.name}</h3>

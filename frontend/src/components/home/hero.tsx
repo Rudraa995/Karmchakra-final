@@ -35,7 +35,7 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <StarBorder as={Link} href="/#karmas" className="star-border-hero" color="#ffb236" speed="5s">
+              <StarBorder as={Link} href="/#karmas" className="star-border-hero" color="#ffc300" speed="5s">
                 Explore Karma
                 <span className="btn-arrow">→</span>
               </StarBorder>

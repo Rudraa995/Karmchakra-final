@@ -4,7 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
-import { API_BASE_URL, apiRequest, clearSession, getToken } from "@/lib/api";
+import {
+  ApiError,
+  API_BASE_URL,
+  apiRequest,
+  buildLoginUrl,
+  clearSession,
+  getLogoutReason,
+  getToken,
+} from "@/lib/api";
 import { formatNumber } from "@/lib/dashboard";
 import "@/styles/karma-log.css";
 
@@ -54,7 +62,7 @@ export default function KarmaLogLayout({
   useEffect(() => {
     const token = getToken();
     if (!token) {
-      router.replace("/login");
+      router.replace(buildLoginUrl(window.location.pathname, getLogoutReason() ?? undefined));
       setAuthorized(false);
       return;
     }
@@ -70,10 +78,15 @@ export default function KarmaLogLayout({
       .then(() => {
         if (active) setAuthorized(true);
       })
-      .catch(() => {
+      .catch((error) => {
         if (!active) return;
-        clearSession();
-        router.replace("/login");
+        if (error instanceof ApiError && error.status === 401) {
+          // apiRequest already cleared the dead session.
+          router.replace(buildLoginUrl(window.location.pathname, "expired"));
+        } else {
+          clearSession();
+          router.replace(buildLoginUrl(window.location.pathname));
+        }
         setAuthorized(false);
       });
 

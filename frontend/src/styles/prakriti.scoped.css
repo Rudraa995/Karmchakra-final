@@ -15,8 +15,8 @@
     justify-content: space-between;
     gap: 20px;
     padding: 0 28px;
-    background: rgba(14, 7, 2, .94);
-    border-bottom: 1px solid rgba(218, 154, 26, .14);
+    background: rgba(0, 10, 23, .94);
+    border-bottom: 1px solid rgba(255, 206, 6, .14);
     backdrop-filter: blur(14px)
 }
 
@@ -24,14 +24,14 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #f0d38c;
+    color: #d9e4f8;
     font-family: "Cormorant Garamond", serif;
     font-size: 27px;
     font-weight: 600
 }
 
 .prakriti-page .brand-logo {
-    color: #c8902a;
+    color: #ffc300;
     font-size: 28px
 }
 
@@ -44,7 +44,7 @@
 .prakriti-page .top-navigation a {
     padding: 10px 16px;
     border-radius: 24px;
-    color: #a99b86;
+    color: #8a95a5;
     font-size: 14px;
     font-weight: 500;
     transition: .25s
@@ -52,8 +52,8 @@
 
 .prakriti-page .top-navigation a:hover,.prakriti-page 
 .top-navigation a.active {
-    color: #f4bd32;
-    background: rgba(139, 79, 13, .26)
+    color: #ffc300;
+    background: rgba(255, 200, 3, .26)
 }
 
 .prakriti-page .join-button {
@@ -61,8 +61,8 @@
     border-radius: 24px;
     padding: 11px 24px;
     font-weight: 700;
-    color: #201003;
-    background: linear-gradient(135deg, #ff970b, #f6bf2e);
+    color: #000f21;
+    background: linear-gradient(135deg, #ffc300, #ffc300);
     cursor: pointer
 }
 
@@ -107,14 +107,14 @@
 
 .prakriti-page .result-header h2 {
     margin: 6px 0 0;
-    color: #efd49c
+    color: #dde7f9
 }
 
 .prakriti-page .status-badge {
     padding: 6px 14px;
     border-radius: 20px;
-    background: rgba(217, 152, 18, .15);
-    color: #f5c84b;
+    background: rgba(255, 207, 6, .15);
+    color: #ffc300;
     font-size: 12px;
     font-weight: 700
 }
@@ -141,11 +141,11 @@
     font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #a99a86
+    color: #8a95a5
 }
 
 .prakriti-page .detail-value {
-    color: #f4e8cf
+    color: #eaf1fe
 }
 
 @media(max-width:700px) {
@@ -161,7 +161,7 @@
     border: 1px solid var(--border-strong);
     border-radius: 18px;
     overflow: hidden;
-    background: rgba(16, 7, 2, .55)
+    background: rgba(0, 10, 24, .55)
 }
 
 .prakriti-page .history-head,.prakriti-page 
@@ -174,14 +174,14 @@
 }
 
 .prakriti-page .history-head {
-    background: rgba(58, 24, 6, .65);
+    background: rgba(0, 23, 48, .65);
     color: var(--gold);
     font-size: 13px;
     letter-spacing: 1px
 }
 
 .prakriti-page .history-row {
-    border-top: 1px solid rgba(217, 152, 18, .12);
+    border-top: 1px solid rgba(255, 207, 6, .12);
     font-size: 14px
 }
 
@@ -208,7 +208,7 @@
     justify-content: space-between;
     padding: 18px 24px;
     border-top: 1px solid var(--border);
-    background: rgba(58, 24, 6, .5)
+    background: rgba(0, 23, 48, .5)
 }
 
 .prakriti-page .history-total strong {
@@ -249,7 +249,7 @@
     margin: 10px 0 0;
     font-size: 15px;
     font-family: Inter, sans-serif;
-    color: #f2e2bd
+    color: #e5edfc
 }
 
 .prakriti-page .emergency-report-card {
@@ -272,7 +272,7 @@
 
 .prakriti-page .emergency-report-header h2 {
     margin: 0;
-    color: #efd49c;
+    color: #dde7f9;
     font-size: 28px
 }
 
@@ -291,7 +291,7 @@
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
-    color: #f2e2bd
+    color: #e5edfc
 }
 
 .prakriti-page .emergency-form-label span {
@@ -304,7 +304,7 @@
     padding: 13px 15px;
     border: 1px solid var(--border);
     border-radius: 11px;
-    background: #180a03;
+    background: #000d1d;
     color: var(--cream);
     outline: none;
     font-family: inherit
@@ -327,7 +327,7 @@
     cursor: pointer;
     border: 2px dashed var(--border-strong);
     border-radius: 16px;
-    background: rgba(0, 0, 0, .15)
+    background: rgba(0, 8, 20, .15)
 }
 
 .prakriti-page .emergency-upload-box:hover {
@@ -380,8 +380,8 @@
     border: 0;
     border-radius: 11px;
     font-weight: 700;
-    color: #241103;
-    background: linear-gradient(135deg, #ff8f05, #f5c42c);
+    color: #001023;
+    background: linear-gradient(135deg, #ffc300, #ffc300);
     cursor: pointer
 }
 
@@ -391,8 +391,8 @@
     border: 0;
     border-radius: 30px;
     font-weight: 700;
-    color: #241103;
-    background: linear-gradient(135deg, #ff8f05, #f5c42c);
+    color: #001023;
+    background: linear-gradient(135deg, #ffc300, #ffc300);
     cursor: pointer
 }
 
@@ -433,7 +433,7 @@
     height: 28px;
     border: 0;
     border-radius: 50%;
-    background: rgba(0, 0, 0, .75);
+    background: rgba(0, 8, 20, .75);
     color: #fff;
     cursor: pointer
 }
@@ -445,7 +445,7 @@
     z-index: 2000;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, .7)
+    background: rgba(0, 8, 20, .7)
 }
 
 .prakriti-page .emergency-success-card {
@@ -465,7 +465,7 @@
 }
 
 .prakriti-page .emergency-success-card h2 {
-    color: #efd49c;
+    color: #dde7f9;
     font-size: 26px;
     margin: 12px 0
 }
@@ -484,8 +484,8 @@
     justify-content: center;
     border-radius: 50%;
     font-size: 26px;
-    color: #201003;
-    background: linear-gradient(135deg, #ff970b, #f6bf2e)
+    color: #000f21;
+    background: linear-gradient(135deg, #ffc300, #ffc300)
 }
 
 .prakriti-page .emergency-success-btn {
@@ -495,7 +495,7 @@
     border: 0;
     border-radius: 30px;
     font-weight: 700;
-    background: linear-gradient(135deg, #ff8f05, #f5c42c);
+    background: linear-gradient(135deg, #ffc300, #ffc300);
     cursor: pointer
 }
 
@@ -507,7 +507,7 @@
 }
 
 .prakriti-page .competition-details-header h2 {
-    color: #efd49c;
+    color: #dde7f9;
     font-size: 28px;
     margin: 0
 }
@@ -533,7 +533,7 @@
 
 .prakriti-page .competition-detail-card h3 {
     font-size: 20px;
-    color: #f2e2bd;
+    color: #e5edfc;
     margin: 10px 0 14px
 }
 
@@ -552,8 +552,8 @@
     border-radius: 20px;
     font-size: 11px;
     font-weight: 700;
-    background: rgba(217, 152, 18, .15);
-    color: #f5c84b
+    background: rgba(255, 207, 6, .15);
+    color: #ffc300
 }
 
 .prakriti-page .competition-detail-row {
@@ -561,7 +561,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 8px 0;
-    border-top: 1px solid rgba(217, 152, 18, .1);
+    border-top: 1px solid rgba(255, 207, 6, .1);
     font-size: 13px
 }
 
@@ -570,7 +570,7 @@
 }
 
 .prakriti-page .competition-detail-row strong {
-    color: #f4e8cf;
+    color: #eaf1fe;
     text-align: right
 }
 
@@ -611,7 +611,7 @@
     margin: 12px 0 6px;
     font-size: 16px;
     font-family: Inter, sans-serif;
-    color: #f2e2bd
+    color: #e5edfc
 }
 
 .prakriti-page .reward-preview-card p {
@@ -642,7 +642,7 @@
 }
 
 .prakriti-page .section-title h2 {
-    color: #efd49c;
+    color: #dde7f9;
     margin: 0
 }
 

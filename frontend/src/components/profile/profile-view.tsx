@@ -78,11 +78,34 @@ export default function ProfileView() {
   useEffect(() => {
     const saved = getSavedUser();
     setProfile((current) => applyUser(current, saved));
-    const photo = localStorage.getItem("profilePhoto");
+    const photo = loadPhoto(saved);
     if (photo) setAvatarPhoto(photo);
     init();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Photos are scoped per account so one user's picture never shows up
+  // for a different user on the same browser.
+  const photoKeyFor = (user: SavedUser) => {
+    const id = user.id ?? user.email;
+    return id ? `profilePhoto:${id}` : "profilePhoto:guest";
+  };
+
+  const loadPhoto = (user: SavedUser): string => {
+    try {
+      const scoped = localStorage.getItem(photoKeyFor(user));
+      if (scoped) return scoped;
+      const legacy = localStorage.getItem("profilePhoto");
+      if (legacy && user.id) {
+        localStorage.setItem(photoKeyFor(user), legacy);
+        localStorage.removeItem("profilePhoto");
+        return legacy;
+      }
+    } catch {
+      // Storage unavailable — fall through to the initials avatar.
+    }
+    return "";
+  };
 
   const applyUser = (current: ProfileState, user: SavedUser): ProfileState => {
     if (!user || typeof user !== "object") return current;
@@ -210,7 +233,7 @@ export default function ProfileView() {
       const result = String(reader.result);
       setAvatarPhoto(result);
       try {
-        localStorage.setItem("profilePhoto", result);
+        localStorage.setItem(photoKeyFor(getSavedUser()), result);
         showToast("Profile photo updated.");
       } catch {
         showToast("Photo updated for this session.");
@@ -220,8 +243,8 @@ export default function ProfileView() {
   };
 
   const logout = () => {
-    clearSession();
-    router.push("/login");
+    clearSession({ reason: "logged-out" });
+    router.replace("/login?reason=logged-out");
   };
 
   return (

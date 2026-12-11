@@ -28,8 +28,8 @@ export default function Topbar({ onMenu }: TopbarProps) {
   }, []);
 
   const logout = () => {
-    clearSession();
-    router.replace("/login");
+    clearSession({ reason: "logged-out" });
+    router.replace("/login?reason=logged-out");
   };
 
   return (

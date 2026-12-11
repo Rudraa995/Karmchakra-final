@@ -208,30 +208,39 @@ export async function POST(request: NextRequest) {
   const baseUrl = (
     process.env.GURU_LLM_BASE_URL || "https://api.openai.com/v1"
   ).replace(/\/$/, "");
-  const model = process.env.GURU_LLM_MODEL || "gpt-4o-mini";
+  // Pick a sane default per provider when GURU_LLM_MODEL is not set
+  // (e.g. the OpenAI default model does not exist on Groq).
+  const defaultModel = baseUrl.includes("groq.com")
+    ? "llama-3.3-70b-versatile"
+    : "gpt-4o-mini";
+  const model = process.env.GURU_LLM_MODEL || defaultModel;
 
   if (!apiKey) {
     return streamText(buildFallbackReply(lastUserMessage, context));
   }
 
   try {
+    const upstreamController = new AbortController();
+    const upstreamTimer = setTimeout(() => upstreamController.abort(), 30_000);
     const upstream = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
+      signal: upstreamController.signal,
       body: JSON.stringify({
         model,
         stream: true,
-        temperature: 0.7,
-        max_tokens: 320,
+        temperature: 0.65,
+        max_tokens: 400,
         messages: [
           { role: "system", content: systemPrompt },
           ...messages,
         ],
       }),
     });
+    clearTimeout(upstreamTimer);
 
     if (!upstream.ok || !upstream.body) {
       console.error("Karma Guru LLM failed", upstream.status);

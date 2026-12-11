@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getToken } from "@/lib/api";
+import { getToken, subscribeSessionChanges } from "@/lib/api";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -24,6 +24,14 @@ export default function SiteNav() {
     setSignedIn(Boolean(getToken()));
   }, [pathname]);
 
+  // Keep the Login/Dashboard button in sync with logins, logouts and
+  // expiries from any tab — not just after navigating.
+  useEffect(() => {
+    return subscribeSessionChanges(() => {
+      setSignedIn(Boolean(getToken()));
+    });
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -35,7 +43,12 @@ export default function SiteNav() {
     setOpen(false);
   }, [pathname]);
 
-  if (ACTIVITY_ROUTE.test(pathname) || pathname === "/seva") {
+  if (
+    ACTIVITY_ROUTE.test(pathname) ||
+    pathname === "/seva" ||
+    pathname === "/login" ||
+    pathname === "/signup"
+  ) {
     return null;
   }
 

@@ -151,7 +151,7 @@ export default function VerificationPage() {
                   width={46}
                   allowDecimals={false}
                 />
-                <Tooltip content={<MonthlyTooltip />} cursor={{ fill: "rgba(245, 200, 75, 0.05)" }} />
+                <Tooltip content={<MonthlyTooltip />} cursor={{ fill: "rgba(255, 214, 10, 0.05)" }} />
                 <Bar
                   dataKey="verified"
                   name="Verified"
