@@ -7,8 +7,8 @@
   --pf-muted: #8fa3c2;
   --pf-line: rgba(255, 195, 0, .26);
   --pf-bad: #ff7b6b;
-  --pf-serif: 'Cormorant Garamond', Georgia, serif;
-  --pf-sans: 'Inter', system-ui, sans-serif;
+  --pf-serif: 'Fraunces', Georgia, serif;
+  --pf-sans: 'Inter', 'Hind Vadodara', system-ui, sans-serif;
 }
 
 .profile-page .pf-body {

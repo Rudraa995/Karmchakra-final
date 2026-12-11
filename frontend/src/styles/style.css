@@ -41,14 +41,14 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--cream);
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     overflow-x: hidden
 }
 
 h1,
 h2,
 h3 {
-    font-family: "Cormorant Garamond", serif
+    font-family: "Fraunces", serif
 }
 
 a {
@@ -96,7 +96,7 @@ a {
     align-items: center;
     gap: 12px;
     color: #d9e4f8 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 27px;
     font-weight: 600;
     letter-spacing: .2px
@@ -293,7 +293,7 @@ a {
 
 .stat-number {
     color: #dbe6f9;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 30px;
     line-height: 1
 }
@@ -387,7 +387,7 @@ a {
 }
 
 .chakra-center-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #dce7f9;
     font-size: clamp(20px, 2.6vw, 34px);
     line-height: 1
@@ -672,7 +672,7 @@ a {
 }
 
 .impact-stat-value {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #dce7f9;
     font-size: clamp(22px, 2.2vw, 30px);
     line-height: 1
@@ -731,7 +731,7 @@ a {
 
 .footer-tagline {
     margin: 0 0 8px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #e5edfc;
     font-size: clamp(20px, 2.4vw, 28px);
     font-weight: 600
@@ -1299,7 +1299,7 @@ a {
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(42px, 6vw, 68px);
     font-weight: 700
 }
@@ -1329,7 +1329,7 @@ a {
 
 .seva-goal-main h2 {
     margin: 8px 0;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 38px
 }
 
@@ -1430,7 +1430,7 @@ a {
 
 .seva-activity-info h2 {
     margin: 10px 0 15px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 42px
 }
 
@@ -1625,7 +1625,7 @@ footer,
 .seva-activity-header h1 {
     margin: 8px 0 12px !important;
     color: #dde7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(44px, 6vw, 76px);
     line-height: 1;
     font-weight: 600
@@ -1661,7 +1661,7 @@ footer,
 .seva-goal-main h2 {
     margin: 10px 0 !important;
     color: #e5edfc !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(30px, 4vw, 44px);
     font-weight: 600
 }
@@ -1684,7 +1684,7 @@ footer,
 .seva-goal-points strong {
     display: block;
     color: #dce7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 46px;
     line-height: 1
 }
@@ -1746,7 +1746,7 @@ footer,
 .seva-history-content h3 {
     margin: 0 0 5px !important;
     color: #e5edfc !important;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 14px;
     font-weight: 600
 }
@@ -1795,7 +1795,7 @@ footer,
 .seva-activity-info h2 {
     margin: 12px 0 14px !important;
     color: #dde7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 42px;
     font-weight: 600
 }
@@ -2080,7 +2080,7 @@ footer,
 
 .seva-journey-heading h2 {
     margin: 0;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(42px, 4vw, 58px);
     font-weight: 600;
     line-height: 1.1;
@@ -2122,7 +2122,7 @@ footer,
 }
 
 .seva-stat-value {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 34px;
     font-weight: 500;
     line-height: 1.2;
@@ -2136,7 +2136,7 @@ footer,
 }
 
 .seva-stat-label {
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -2277,7 +2277,7 @@ footer,
 }
 
 .seva-sidebar-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 26px;
     font-weight: 600;
     color: #dde7f9 !important;
@@ -2308,7 +2308,7 @@ footer,
     color: #8fa3c2 !important;
     font-size: 14px;
     font-weight: 500;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
@@ -2351,7 +2351,7 @@ footer,
 }
 
 .seva-karma-score-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 28px;
     color: #dce7f9 !important;
 }
@@ -2359,7 +2359,7 @@ footer,
 .seva-karma-score-number span {
     font-size: 12px;
     color: #8fa3c2 !important;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
 
@@ -2465,7 +2465,7 @@ a.seva-sidebar-item {
 }
 
 .sidebar-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 26px;
     font-weight: 600;
     color: #dde7f9;
@@ -2496,7 +2496,7 @@ a.seva-sidebar-item {
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
@@ -2539,7 +2539,7 @@ a.seva-sidebar-item {
 }
 
 .karma-score-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 28px;
     color: #dce7f9;
 }
@@ -2547,7 +2547,7 @@ a.seva-sidebar-item {
 .karma-score-number span {
     font-size: 12px;
     color: var(--muted);
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
 
@@ -2707,7 +2707,7 @@ a.seva-sidebar-item {
 }
 
 .verification-points strong {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #dce7f9;
     font-size: 24px;
 }
@@ -2813,7 +2813,7 @@ select.tree-input option {
     align-items: center;
     gap: 12px;
     color: #d9e4f8 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 27px;
     font-weight: 600;
     letter-spacing: .2px;
@@ -2978,7 +2978,7 @@ select.tree-input option {
 .hero-copy h1 {
     margin: 0;
     color: #dde7f9;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(72px, 6.2vw, 106px);
     line-height: .88;
     font-weight: 500;
@@ -3001,7 +3001,7 @@ select.tree-input option {
     max-width: 650px;
     margin: 30px 0 22px;
     color: #eaf1ff;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(29px, 2.25vw, 40px);
     line-height: 1.12;
     font-weight: 600;
@@ -3103,7 +3103,7 @@ select.tree-input option {
 
 .stat-number {
     color: #dbe6f9;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 30px;
     line-height: 1;
 }
@@ -3244,7 +3244,7 @@ select.tree-input option {
 }
 
 .chakra-center-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #dce7f9;
     font-size: clamp(24px, 2.7vw, 37px);
     line-height: 1;
@@ -4045,7 +4045,7 @@ select.tree-input option {
     max-width: 395px;
     margin: 0;
     color: #e5edfc;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(28px, 3vw, 38px);
     line-height: 1.17;
     font-weight: 500;
@@ -4064,7 +4064,7 @@ select.tree-input option {
     align-items: center;
     gap: 9px;
     color: #ffc300;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 11px;
     font-weight: 600;
 }
@@ -4256,7 +4256,7 @@ select.tree-input option {
     border-radius: 50%;
     color: #ffc300;
     background: #000c1c;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 13px;
 }
 
@@ -4525,7 +4525,7 @@ select.tree-input option {
 .about-copy-simple h2 {
     margin: 14px 0 24px;
     color: #dee8fa;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(42px, 5vw, 68px);
     line-height: 1;
     font-weight: 600;
@@ -4611,7 +4611,7 @@ select.tree-input option {
     z-index: 1;
     margin: 28px 0 24px;
     color: #e3ecfb;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(25px, 2.2vw, 34px);
     line-height: 1.25;
     font-weight: 600;
@@ -4718,7 +4718,7 @@ select.tree-input option {
     align-items: center;
     gap: 12px;
     color: #d9e4f8 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 27px;
     font-weight: 600;
     letter-spacing: .2px;
@@ -5367,7 +5367,7 @@ select.tree-input option {
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(42px, 6vw, 68px);
     font-weight: 700
 }
@@ -5397,7 +5397,7 @@ select.tree-input option {
 
 .seva-goal-main h2 {
     margin: 8px 0;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 38px
 }
 
@@ -5498,7 +5498,7 @@ select.tree-input option {
 
 .seva-activity-info h2 {
     margin: 10px 0 15px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 42px
 }
 
@@ -5693,7 +5693,7 @@ footer,
 .seva-activity-header h1 {
     margin: 8px 0 12px !important;
     color: #dde7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(44px, 6vw, 76px);
     line-height: 1;
     font-weight: 600
@@ -5729,7 +5729,7 @@ footer,
 .seva-goal-main h2 {
     margin: 10px 0 !important;
     color: #e5edfc !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(30px, 4vw, 44px);
     font-weight: 600
 }
@@ -5752,7 +5752,7 @@ footer,
 .seva-goal-points strong {
     display: block;
     color: #dce7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 46px;
     line-height: 1
 }
@@ -5814,7 +5814,7 @@ footer,
 .seva-history-content h3 {
     margin: 0 0 5px !important;
     color: #e5edfc !important;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 14px;
     font-weight: 600
 }
@@ -5863,7 +5863,7 @@ footer,
 .seva-activity-info h2 {
     margin: 12px 0 14px !important;
     color: #dde7f9 !important;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 42px;
     font-weight: 600
 }
@@ -6148,7 +6148,7 @@ footer,
 
 .seva-journey-heading h2 {
     margin: 0;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: clamp(42px, 4vw, 58px);
     font-weight: 600;
     line-height: 1.1;
@@ -6190,7 +6190,7 @@ footer,
 }
 
 .seva-stat-value {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 34px;
     font-weight: 500;
     line-height: 1.2;
@@ -6204,7 +6204,7 @@ footer,
 }
 
 .seva-stat-label {
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -6345,7 +6345,7 @@ footer,
 }
 
 .seva-sidebar-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 26px;
     font-weight: 600;
     color: #dde7f9 !important;
@@ -6376,7 +6376,7 @@ footer,
     color: #8fa3c2 !important;
     font-size: 14px;
     font-weight: 500;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
@@ -6419,7 +6419,7 @@ footer,
 }
 
 .seva-karma-score-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 28px;
     color: #dce7f9 !important;
 }
@@ -6427,7 +6427,7 @@ footer,
 .seva-karma-score-number span {
     font-size: 12px;
     color: #8fa3c2 !important;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
 
@@ -6533,7 +6533,7 @@ a.seva-sidebar-item {
 }
 
 .sidebar-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 26px;
     font-weight: 600;
     color: #dde7f9;
@@ -6564,7 +6564,7 @@ a.seva-sidebar-item {
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     text-align: left;
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
@@ -6607,7 +6607,7 @@ a.seva-sidebar-item {
 }
 
 .karma-score-number {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 28px;
     color: #dce7f9;
 }
@@ -6615,7 +6615,7 @@ a.seva-sidebar-item {
 .karma-score-number span {
     font-size: 12px;
     color: var(--muted);
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
 
@@ -6775,7 +6775,7 @@ a.seva-sidebar-item {
 }
 
 .verification-points strong {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #dce7f9;
     font-size: 24px;
 }
@@ -6857,7 +6857,7 @@ select.tree-input option {
 }
 
 .sidebar-heading h1 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 34px;
     font-weight: 600;
     color: #d9e4f8;
@@ -6892,7 +6892,7 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 15px;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 16px;
     text-align: left;
     transition: 0.25s ease;
@@ -6930,13 +6930,13 @@ select.tree-input option {
 }
 
 .sidebar-karma-value {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 31px;
     color: #d9e5f8;
 }
 
 .sidebar-karma-value small {
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 14px;
     color: #94a2b5;
 }
@@ -6996,7 +6996,7 @@ select.tree-input option {
 }
 
 .seva-main-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #d9e5f8;
     font-size: clamp(48px, 5vw, 68px);
     font-weight: 600;
@@ -7138,7 +7138,7 @@ select.tree-input option {
     color: #e0e9fa;
     padding: 14px 16px;
     outline: none;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 14px;
     transition: 0.2s ease;
 }
@@ -7284,7 +7284,7 @@ select.tree-input option {
 
 .seva-journey-heading h2,
 .seva-history-heading h2 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     color: #d9e4f8;
     font-size: 34px;
     margin: 0;
@@ -7316,7 +7316,7 @@ select.tree-input option {
 
 .seva-stat-value {
     color: #ffd60a;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 30px;
     font-weight: 600;
     margin-bottom: 8px;
@@ -7602,7 +7602,7 @@ select.tree-input option {
     color: #eaf1ff;
     padding: 13px 15px;
     outline: none;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     transition: 0.25s ease;
 }
 
@@ -7649,7 +7649,7 @@ select.tree-input option {
     color: #ffc300;
     padding: 0 18px;
     border-radius: 12px;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Hind Vadodara", sans-serif;
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s ease;
@@ -8207,7 +8207,7 @@ select.tree-input option {
 
 .adoption-card-content h3 {
     margin: 0 0 8px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 25px;
     color: var(--cream)
 }
@@ -8329,7 +8329,7 @@ select.tree-input option {
 
 .adoption-card-content h3 {
     margin: 0 0 8px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 26px;
     color: var(--cream)
 }
@@ -8456,7 +8456,7 @@ select.tree-input option {
 
 .history-header h3 {
     margin: 0 0 3px;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 34px;
     color: var(--cream)
 }
@@ -8626,7 +8626,7 @@ select.tree-input option {
 .history-empty h3 {
     margin: 0 0 6px;
     color: var(--cream);
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Fraunces", serif;
     font-size: 28px
 }
 

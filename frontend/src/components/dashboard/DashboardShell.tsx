@@ -91,7 +91,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               <h2
                 style={{
                   margin: "0 0 6px",
-                  fontFamily: '"Cormorant Garamond", serif',
+                  fontFamily: '"Fraunces", serif',
                   fontSize: 24,
                   color: "var(--cream)",
                 }}

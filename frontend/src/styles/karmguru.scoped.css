@@ -6,8 +6,8 @@
     --cream: #eaf1ff;
     --muted: #8fa3c2;
     --line: rgba(255, 195, 0, .28);
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Inter', system-ui, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', 'Hind Vadodara', system-ui, sans-serif;
 }
 
 .karmguru-page * {

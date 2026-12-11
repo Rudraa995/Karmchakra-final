@@ -87,7 +87,7 @@
 
 .dash-brand-title {
   display: block;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 22px;
   line-height: 1.05;
   color: #d9e4f8;
@@ -205,7 +205,7 @@
 .dash-quote-card p {
   position: relative;
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 16px;
   line-height: 1.35;
   color: #dee8fa;
@@ -297,7 +297,7 @@
 
 .dash-welcome h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 600;
   line-height: 1.15;
@@ -511,7 +511,7 @@
 
 .dash-card-title {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.2;
@@ -586,7 +586,7 @@
 }
 
 .dash-stat-value {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 34px;
   line-height: 1;
   font-weight: 600;
@@ -594,7 +594,7 @@
 }
 
 .dash-stat-value small {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 12px;
   color: var(--dash-muted);
   margin-left: 4px;
@@ -649,7 +649,7 @@
 
 .dash-ring-value {
   display: block;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 25px;
   font-weight: 600;
   line-height: 1;
@@ -916,7 +916,7 @@
 }
 
 .dash-donut-center strong {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 28px;
   line-height: 1;
   font-weight: 600;
@@ -1223,7 +1223,7 @@
 
 .dash-empty h3 {
   margin: 6px 0 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 19px;
   color: var(--cream);
 }
@@ -1304,7 +1304,7 @@
 
 .dash-chat-head h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 21px;
   font-weight: 600;
   color: var(--cream);
@@ -1609,7 +1609,7 @@
 
 .dash-settings-id h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: 28px;
   font-weight: 600;
   color: var(--cream);
@@ -1683,7 +1683,7 @@
 
 .dash-page-head h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 600;
   color: var(--cream);
@@ -1738,7 +1738,7 @@
 
 .dash-karma-head-copy h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Fraunces", serif;
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 600;
   color: var(--cream);

@@ -286,7 +286,7 @@
   display: block;
   margin: 0 0 6px;
   color: var(--cream);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -314,7 +314,7 @@
 
 .kl-page .kl-content .seva-step h3 {
   margin: 0 0 3px;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--cream);
@@ -336,7 +336,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--gold);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -371,7 +371,7 @@
   border-radius: 10px;
   background: #000e1f;
   color: var(--cream);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -387,7 +387,7 @@
   border-radius: 10px;
   background: #000e1f;
   color: var(--cream);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13px;
   line-height: 1.5;
   outline: none;
@@ -494,7 +494,7 @@
   border-radius: 11px;
   background: linear-gradient(135deg, #ffc300, #ffc300);
   color: #001023;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
@@ -525,7 +525,7 @@
   border-radius: 10px;
   background: rgba(255, 207, 6, 0.08);
   color: var(--gold-light);
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -572,7 +572,7 @@
 
 .kl-page .kl-content .verification-info h3 {
   margin: 0 0 3px;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Hind Vadodara", sans-serif;
   font-size: 12px;
   font-weight: 600;
   color: var(--cream);
