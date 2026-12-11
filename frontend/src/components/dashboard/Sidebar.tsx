@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import { KARMA_DOMAINS } from "@/lib/karma";
+import { useKarmaDomains } from "@/lib/catalog-data";
 import KarmaIcon from "@/components/karma-icon";
 import { clearSession } from "@/lib/api";
 
@@ -37,15 +37,7 @@ const MAIN_LINK = {
   icon: LayoutDashboard,
 };
 
-const GROUPS: NavGroup[] = [
-  {
-    label: "Karma Sections",
-    items: KARMA_DOMAINS.map((domain) => ({
-      href: `/dashboard/karma/${domain.id}`,
-      label: domain.name.replace(" Karma", ""),
-      emoji: domain.icon,
-    })),
-  },
+const STATIC_GROUPS_REST: NavGroup[] = [
   {
     label: "Karma Verification",
     items: [
@@ -81,6 +73,19 @@ const GROUPS: NavGroup[] = [
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const domains = useKarmaDomains();
+
+  const groups: NavGroup[] = [
+    {
+      label: "Karma Sections",
+      items: domains.map((domain) => ({
+        href: `/dashboard/karma/${domain.id}`,
+        label: domain.name.replace(" Karma", ""),
+        emoji: domain.icon,
+      })),
+    },
+    ...STATIC_GROUPS_REST,
+  ];
 
   const isActive = (href: string) =>
     href === "/dashboard"
@@ -123,7 +128,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           {MAIN_LINK.label}
         </Link>
 
-        {GROUPS.map((group) => (
+        {groups.map((group) => (
           <div key={group.label}>
             <div className="dash-nav-label">{group.label}</div>
             {group.items.map((item) => {

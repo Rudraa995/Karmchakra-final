@@ -3,12 +3,13 @@
 import Link from "next/link";
 import SpotlightCard from "@/components/reactbits/spotlight-card";
 import KarmaIcon from "@/components/karma-icon";
-import { KARMA_DOMAINS } from "@/lib/karma";
+import { useKarmaDomains } from "@/lib/catalog-data";
 
 export default function KarmaGrid() {
+  const domains = useKarmaDomains();
   return (
     <div className="karma-grid">
-      {KARMA_DOMAINS.map((domain) => (
+      {domains.map((domain) => (
         <SpotlightCard
           key={domain.id}
           as={Link}

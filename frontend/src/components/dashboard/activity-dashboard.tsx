@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import type { ActivityDashboardConfig, KarmaActivity } from "@/lib/activity-config";
 import { API_BASE_URL, apiRequest, getToken } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
+import { useKarmaDomains } from "@/lib/catalog-data";
 import { Camera, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 type PhotoItem = { file: File; url: string };
@@ -26,7 +27,27 @@ export default function ActivityDashboard({ config }: Props) {
   const [successPoints, setSuccessPoints] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const active = config.activities.find((activity) => activity.id === activeId) ?? config.activities[0];
+  // Display metadata (name/icon/points/title/description) comes from the
+  // catalog module in the database; the static config keeps only the
+  // form field schema, which is UI structure rather than data.
+  const catalogDomains = useKarmaDomains();
+  const catalogActivities =
+    catalogDomains.find((domain) => domain.id === config.domain)?.activities ?? [];
+  const activities = config.activities.map((activity) => {
+    const catalog = catalogActivities.find((item) => item.id === activity.id);
+    return catalog
+      ? {
+          ...activity,
+          name: catalog.name,
+          icon: catalog.icon,
+          points: catalog.points,
+          title: catalog.title,
+          description: catalog.description,
+        }
+      : activity;
+  });
+
+  const active = activities.find((activity) => activity.id === activeId) ?? activities[0];
 
   useEffect(() => {
     return () => {
@@ -179,14 +200,14 @@ export default function ActivityDashboard({ config }: Props) {
         description={active.description}
         backHref={config.backHref ?? `/dashboard/karma/${config.domain}`}
         backLabel={config.backLabel ?? `Back to ${config.title.replace(" Dashboard", "")}`}
-        sections={config.activities.map((activity) => ({
+        sections={activities.map((activity) => ({
           id: activity.id,
           label: activity.name,
           icon: activity.icon,
         }))}
         activeSection={activeId}
         onSectionChange={(id) => {
-          const activity = config.activities.find((item) => item.id === id);
+          const activity = activities.find((item) => item.id === id);
           if (activity) selectActivity(activity);
         }}
         scoreValue={0}

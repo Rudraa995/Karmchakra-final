@@ -179,6 +179,8 @@ class AdoptionHelpSubmission(Base):
     age = Column(String(50), nullable=True)
     gender = Column(String(30), nullable=True)
     location = Column(String(255), nullable=False)
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
     details = Column(Text, nullable=False)
     contact = Column(String(150), nullable=False)
     status = Column(String(30), nullable=False, default="pending")
@@ -186,6 +188,14 @@ class AdoptionHelpSubmission(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     __table_args__ = (
+        CheckConstraint(
+            "latitude IS NULL OR (latitude >= -90 AND latitude <= 90)",
+            name="adoption_valid_latitude"
+        ),
+        CheckConstraint(
+            "longitude IS NULL OR (longitude >= -180 AND longitude <= 180)",
+            name="adoption_valid_longitude"
+        ),
         CheckConstraint(
             "karma_points >= 0",
             name="adoption_valid_karma"

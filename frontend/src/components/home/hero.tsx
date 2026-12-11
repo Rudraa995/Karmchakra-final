@@ -4,9 +4,11 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import AnimatedContent from "@/components/reactbits/animated-content";
 import KarmaIcon from "@/components/karma-icon";
-import { KARMA_DOMAINS } from "@/lib/karma";
+import { formatCompactCount, useKarmaDomains, usePublicStats } from "@/lib/catalog-data";
 
 export default function Hero() {
+  const stats = usePublicStats();
+  const domains = useKarmaDomains();
   return (
     <main id="main-content" className="hero-section">
       <div className="hero-glow" />
@@ -33,14 +35,16 @@ export default function Hero() {
             <div className="hero-stats">
               <div className="stat">
                 <div>
-                  <div className="stat-number">1.2 L+</div>
+                  <div className="stat-number">
+                    {stats ? formatCompactCount(stats.karmas_verified) : "1.2 L+"}
+                  </div>
                   <div className="stat-label">Karmas verified</div>
                 </div>
               </div>
 
               <div className="stat">
                 <div>
-                  <div className="stat-number">6</div>
+                  <div className="stat-number">{domains.length}</div>
                   <div className="stat-label">Karma domains</div>
                 </div>
               </div>
@@ -65,13 +69,15 @@ export default function Hero() {
 
               <div className="chakra-center">
                 <span className="chakra-center-symbol">✺</span>
-                <span className="chakra-center-number">4,820</span>
+                <span className="chakra-center-number">
+                  {stats ? stats.total_mudra.toLocaleString("en-IN") : "4,820"}
+                </span>
                 <span className="chakra-center-label">KARMA MUDRĀ</span>
                 <span className="chakra-center-level">Karma Yogi · Level 7</span>
               </div>
 
               <div className="orbit-track">
-                {KARMA_DOMAINS.map((domain, index) => (
+                {domains.map((domain, index) => (
                   <Link
                     key={domain.id}
                     href={`/dashboard/karma/${domain.id}`}

@@ -296,6 +296,8 @@ async def submit_adoption_help(
     contact: str = Form(...),
     age: Optional[str] = Form(None),
     gender: Optional[str] = Form(None),
+    latitude: Optional[float] = Form(None),
+    longitude: Optional[float] = Form(None),
     current_user: Registration = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -319,6 +321,8 @@ async def submit_adoption_help(
             detail="Animal name, type, location, details and contact are required."
         )
 
+    validate_coordinates(latitude, longitude)
+
     saved_path = None
 
     try:
@@ -336,6 +340,8 @@ async def submit_adoption_help(
             age=age.strip() if age else None,
             gender=gender.strip() if gender else None,
             location=location,
+            latitude=latitude,
+            longitude=longitude,
             details=details,
             contact=contact,
             status="pending",

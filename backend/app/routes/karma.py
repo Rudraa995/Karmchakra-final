@@ -172,18 +172,3 @@ async def submit_karma(
     finally:
         for upload in evidence:
             await upload.close()
-
-
-@router.get("/history")
-def get_karma_history(
-    domain: Optional[str] = None,
-    current_user: Registration = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    query = db.query(KarmaSubmission).filter(KarmaSubmission.user_id == current_user.id)
-
-    if domain:
-        query = query.filter(KarmaSubmission.domain == domain.strip().lower())
-
-    records = query.order_by(KarmaSubmission.created_at.desc()).all()
-    return [_row_to_dict(record) for record in records]

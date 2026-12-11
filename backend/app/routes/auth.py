@@ -1,9 +1,10 @@
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 from pwdlib import PasswordHash
@@ -17,8 +18,16 @@ from ..schemas import (
     RegistrationResponse,
     LoginRequest,
     LoginResponse,
+    NotificationPreferences,
+    NotificationPreferencesUpdate,
     ProfileUpdateRequest,
     ProfileResponse
+)
+from ..services.image_intake import (
+    MAX_FILE_SIZE,
+    ImageRejected,
+    remove_saved_image,
+    save_uploaded_image,
 )
 
 load_dotenv()
@@ -149,6 +158,7 @@ def register_user(
         full_name=data.full_name.strip(),
         username=username,
         email=email,
+        phone=data.phone,
         password_hash=password_hash.hash(data.password)
     )
 
@@ -239,6 +249,27 @@ def update_profile(
 
         current_user.username = username
 
+    if data.email is not None:
+        email = str(data.email).lower().strip()
+        existing_email = db.query(Registration).filter(
+            Registration.email == email,
+            Registration.id != current_user.id
+        ).first()
+
+        if existing_email:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Email is already registered"
+            )
+
+        current_user.email = email
+
+    if data.phone is not None:
+        current_user.phone = data.phone
+
+    if data.bio is not None:
+        current_user.bio = data.bio.strip() or None
+
     try:
         db.commit()
         db.refresh(current_user)
@@ -250,3 +281,79 @@ def update_profile(
         )
 
     return current_user
+
+
+@router.post("/avatar", response_model=ProfileResponse)
+async def upload_avatar(
+    avatar: UploadFile = File(...),
+    current_user: Registration = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Upload/replace the profile photo. The image goes through the same
+    safety pipeline as karma proof photos (real-format check, EXIF-stripped
+    display copy under /uploads/avatars/)."""
+    file_data = await avatar.read(MAX_FILE_SIZE + 1)
+
+    try:
+        saved = save_uploaded_image(file_data, subfolder="avatars")
+    except ImageRejected as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    try:
+        current_user.avatar_path = saved.display_url_path
+        db.commit()
+        db.refresh(current_user)
+    except Exception:
+        db.rollback()
+        remove_saved_image(saved)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Could not save the profile photo",
+        )
+
+    return current_user
+
+
+PREFERENCE_DEFAULTS = {
+    "emailUpdates": True,
+    "verificationAlerts": True,
+    "weeklySummary": False,
+}
+
+
+def _stored_preferences(user: Registration) -> dict:
+    prefs = dict(PREFERENCE_DEFAULTS)
+    if user.notification_prefs:
+        try:
+            stored = json.loads(user.notification_prefs)
+            if isinstance(stored, dict):
+                for key in prefs:
+                    if isinstance(stored.get(key), bool):
+                        prefs[key] = stored[key]
+        except (TypeError, ValueError):
+            pass
+    return prefs
+
+
+@router.get("/preferences", response_model=NotificationPreferences)
+def get_preferences(
+    current_user: Registration = Depends(get_current_user),
+):
+    return _stored_preferences(current_user)
+
+
+@router.put("/preferences", response_model=NotificationPreferences)
+def update_preferences(
+    data: NotificationPreferencesUpdate,
+    current_user: Registration = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    prefs = _stored_preferences(current_user)
+    for key in PREFERENCE_DEFAULTS:
+        value = getattr(data, key)
+        if value is not None:
+            prefs[key] = value
+
+    current_user.notification_prefs = json.dumps(prefs)
+    db.commit()
+    return prefs

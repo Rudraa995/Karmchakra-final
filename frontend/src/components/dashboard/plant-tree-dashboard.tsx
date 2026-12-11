@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import { API_BASE_URL, apiRequest, clearSession, getToken, mediaUrl } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
 import KarmaIcon from "@/components/karma-icon";
+import { useCompetitions, useRewardTiers } from "@/lib/catalog-data";
 import {
   Camera,
   Gift,
@@ -118,6 +119,15 @@ function validatePhoto(file: File | undefined): boolean {
 
 export default function PlantTreeDashboard() {
   const [section, setSection] = useState<Section>("plant-tree");
+  const rewardTiers = useRewardTiers(
+    REWARDS.map((reward) => ({
+      trees_required: 0,
+      title: reward.title,
+      description: reward.text,
+      icon: reward.icon,
+    })),
+  );
+  const competitions = useCompetitions(COMPETITIONS);
 
   // Tree form
   const [treePhoto, setTreePhoto] = useState<FileItem | null>(null);
@@ -786,11 +796,11 @@ export default function PlantTreeDashboard() {
               </div>
             </div>
             <div className="rewards-preview">
-              {REWARDS.map((reward) => (
+              {rewardTiers.map((reward) => (
                 <div className="reward-preview-card" key={reward.title}>
                   <span className="reward-icon"><KarmaIcon icon={reward.icon} size={18} /></span>
                   <h3>{reward.title}</h3>
-                  <p>{reward.text}</p>
+                  <p>{reward.description}</p>
                 </div>
               ))}
             </div>
@@ -828,7 +838,7 @@ export default function PlantTreeDashboard() {
                 <p>Upcoming environmental competitions for schools and colleges.</p>
               </div>
               <div className="competition-details-grid">
-                {COMPETITIONS.map((competition) => (
+                {competitions.map((competition) => (
                   <div className="competition-detail-card" key={competition.title}>
                     <div className="competition-detail-top">
                       <span className="competition-detail-icon"><KarmaIcon icon={competition.icon} size={18} /></span>

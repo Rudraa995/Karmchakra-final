@@ -496,6 +496,126 @@
     color: #ff9d8a;
 }
 
+/* ---------- Markdown answers (Karma Guru) ---------- */
+
+.karmguru-page .plain-text {
+    white-space: pre-wrap;
+}
+
+.karmguru-page .md-body {
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.karmguru-page .md-body > *:first-child {
+    margin-top: 0;
+}
+
+.karmguru-page .md-body > *:last-child {
+    margin-bottom: 0;
+}
+
+.karmguru-page .md-body p {
+    margin: 0 0 .55em;
+}
+
+.karmguru-page .md-body ul,
+.karmguru-page .md-body ol {
+    margin: .35em 0 .7em;
+    padding-left: 1.3em;
+}
+
+.karmguru-page .md-body li {
+    margin: .22em 0;
+}
+
+.karmguru-page .md-body li::marker {
+    color: var(--amber-2);
+}
+
+.karmguru-page .md-body strong {
+    color: var(--amber-2);
+    font-weight: 700;
+}
+
+.karmguru-page .md-body h1,
+.karmguru-page .md-body h2,
+.karmguru-page .md-body h3,
+.karmguru-page .md-body h4 {
+    font-size: 1.08em;
+    font-weight: 700;
+    color: var(--cream);
+    margin: .7em 0 .35em;
+    line-height: 1.35;
+}
+
+.karmguru-page .md-body a {
+    color: var(--amber-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.karmguru-page .md-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .88em;
+    background: rgba(0, 8, 20, .5);
+    border: 1px solid var(--line);
+    padding: .12em .35em;
+    border-radius: 6px;
+}
+
+.karmguru-page .md-body pre {
+    overflow-x: auto;
+    background: rgba(0, 8, 20, .5);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: .5em 0 .8em;
+}
+
+.karmguru-page .md-body pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.karmguru-page .md-body blockquote {
+    border-left: 3px solid var(--amber);
+    margin: .5em 0;
+    padding: .15em 0 .15em .8em;
+    opacity: .92;
+}
+
+.karmguru-page .md-body hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: .8em 0;
+}
+
+.karmguru-page .md-table-wrap {
+    overflow-x: auto;
+    margin: .5em 0 .8em;
+}
+
+.karmguru-page .md-body table {
+    border-collapse: collapse;
+    font-size: .92em;
+    width: 100%;
+}
+
+.karmguru-page .md-body th,
+.karmguru-page .md-body td {
+    border: 1px solid var(--line);
+    padding: 6px 9px;
+    text-align: left;
+}
+
+.karmguru-page .md-body th {
+    background: rgba(255, 204, 5, .1);
+    color: var(--amber-2);
+    font-weight: 600;
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 900px) {

@@ -7,6 +7,7 @@ import { useDashboardUser } from "./DashboardUserContext";
 import { prepareChatImage } from "@/lib/chatbot/image";
 import { SUGGESTED_PROMPTS } from "@/lib/chatbot/knowledge";
 import { streamGuruReply } from "@/lib/guru-client";
+import ChatMarkdown from "@/components/chat-markdown";
 
 type Message = { id: number; who: "bot" | "user"; text: string; imageUrl?: string };
 
@@ -161,7 +162,11 @@ export default function ChatWidget({ mode = "mini" }: ChatWidgetProps) {
                 alt="Photo you shared with Karma Guru"
               />
             ) : null}
-            {message.text}
+            {message.who === "bot" ? (
+              <ChatMarkdown text={message.text} />
+            ) : (
+              <span className="plain-text">{message.text}</span>
+            )}
           </div>
         ))}
 

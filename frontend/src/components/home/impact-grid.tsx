@@ -3,9 +3,23 @@
 import CountUp from "@/components/reactbits/count-up";
 import GradientText from "@/components/reactbits/gradient-text";
 import KarmaIcon from "@/components/karma-icon";
+import { usePublicStats } from "@/lib/catalog-data";
 import { COLLECTIVE_IMPACT } from "@/lib/karma";
 
 export default function ImpactGrid() {
+  const stats = usePublicStats();
+
+  const items = stats
+    ? [
+        { icon: "tree-pine", value: stats.trees_planted, suffix: "", label: "Trees Planted" },
+        { icon: "utensils", value: stats.meals_served, suffix: "", label: "Meals Served" },
+        { icon: "dog", value: stats.animals_helped, suffix: "", label: "Animals Helped" },
+        { icon: "graduation-cap", value: stats.hours_taught, suffix: "", label: "Hours Taught" },
+        { icon: "globe", value: stats.co2_offset_t, suffix: " t", label: "CO₂ Offset" },
+        { icon: "heart-handshake", value: stats.total_actions, suffix: "", label: "Lives Touched" },
+      ]
+    : COLLECTIVE_IMPACT;
+
   return (
     <>
       <h2>
@@ -15,7 +29,7 @@ export default function ImpactGrid() {
       </h2>
 
       <div className="impact-stats">
-        {COLLECTIVE_IMPACT.map((stat) => (
+        {items.map((stat) => (
           <div className="impact-stat" key={stat.label}>
             <span className="impact-stat-icon">
               <KarmaIcon icon={stat.icon} size={22} />

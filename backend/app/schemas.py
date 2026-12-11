@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class TreeResponse(BaseModel):
@@ -56,6 +56,8 @@ class AdoptionResponse(BaseModel):
     age: Optional[str] = None
     gender: Optional[str] = None
     location: str
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
     details: str
     contact: str
     status: str
@@ -85,10 +87,25 @@ class AnimalHistoryResponse(BaseModel):
     records: list[AnimalHistoryItem]
 
 
-class RegistrationRequest(BaseModel):
+PHONE_PATTERN = r"^[6-9]\d{9}$"
+
+
+class _EmptyToNone:
+    """Validator mixin behaviour: blank strings from forms mean 'not provided'."""
+
+    @field_validator("phone", mode="before")
+    @classmethod
+    def _blank_phone_is_none(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
+class RegistrationRequest(_EmptyToNone, BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     username: Optional[str] = Field(default=None, min_length=3, max_length=80)
     email: EmailStr
+    phone: Optional[str] = Field(default=None, pattern=PHONE_PATTERN)
     password: str = Field(min_length=8, max_length=128)
 
 
@@ -113,9 +130,12 @@ class LoginResponse(BaseModel):
     user: RegistrationResponse
 
 
-class ProfileUpdateRequest(BaseModel):
+class ProfileUpdateRequest(_EmptyToNone, BaseModel):
     full_name: Optional[str] = Field(default=None, min_length=2, max_length=150)
     username: Optional[str] = Field(default=None, min_length=3, max_length=80)
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = Field(default=None, pattern=PHONE_PATTERN)
+    bio: Optional[str] = Field(default=None, max_length=160)
 
 
 class ProfileResponse(BaseModel):
@@ -123,6 +143,21 @@ class ProfileResponse(BaseModel):
     full_name: str
     username: str
     email: EmailStr
+    phone: Optional[str] = None
+    bio: Optional[str] = None
+    avatar_path: Optional[str] = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class NotificationPreferences(BaseModel):
+    emailUpdates: bool = True
+    verificationAlerts: bool = True
+    weeklySummary: bool = False
+
+
+class NotificationPreferencesUpdate(NotificationPreferences):
+    emailUpdates: Optional[bool] = None
+    verificationAlerts: Optional[bool] = None
+    weeklySummary: Optional[bool] = None

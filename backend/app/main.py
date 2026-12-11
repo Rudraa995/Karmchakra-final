@@ -5,16 +5,24 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .database import Base, engine
+from .database import Base, SessionLocal, engine
+from . import catalog_models  # noqa: F401  (registers catalog tables)
 from .auth_models import Registration, Login
+from .catalog_seed import seed_catalog
 from .routes.tree import router as tree_router
 from .routes.emergency import router as emergency_router
 from .routes.animal import router as animal_router
 from .routes.auth import router as auth_router
 from .routes.karma import router as karma_router
 from .routes.dashboard import router as dashboard_router
+from .routes.catalog import router as catalog_router
 
 Base.metadata.create_all(bind=engine)
+_seed_db = SessionLocal()
+try:
+    seed_catalog(_seed_db)
+finally:
+    _seed_db.close()
 
 app = FastAPI(
     title="Karmachakra API",
@@ -61,6 +69,7 @@ app.include_router(animal_router)
 app.include_router(auth_router)
 app.include_router(karma_router)
 app.include_router(dashboard_router)
+app.include_router(catalog_router)
 
 
 @app.get("/")
