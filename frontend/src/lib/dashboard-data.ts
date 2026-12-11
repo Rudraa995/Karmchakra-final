@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { API_BASE_URL, apiRequest, getToken } from "@/lib/api";
+import { API_BASE_URL, cachedApiRequest, getToken } from "@/lib/api";
 import { KARMA_DOMAINS } from "@/lib/karma";
 import {
   normalizeStatus,
@@ -126,7 +126,7 @@ export function useDashboardSummary() {
     }
 
     try {
-      const summary = await apiRequest<ApiSummary>(
+      const summary = await cachedApiRequest<ApiSummary>(
         `${API_BASE_URL}/api/dashboard/summary`,
         {
           method: "GET",

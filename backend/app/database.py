@@ -12,7 +12,15 @@ if not DATABASE_URL:
 
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True
+    # Supabase is a remote pooler (~280ms RTT from here): the default
+    # pool_pre_ping adds a full round-trip to EVERY request, and connections
+    # left idle get recycled by the pooler causing ~2s reconnect stalls.
+    # Recycle proactively instead of pinging on every checkout.
+    pool_pre_ping=False,
+    pool_recycle=240,
+    pool_size=10,
+    max_overflow=5,
+    pool_timeout=30,
 )
 
 SessionLocal = sessionmaker(

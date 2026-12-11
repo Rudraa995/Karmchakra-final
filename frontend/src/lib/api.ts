@@ -145,6 +145,7 @@ export function clearSession(
     { action: "logout", reason: options.reason },
     options.broadcast ?? true,
   );
+  invalidateApiCache();
 }
 
 export function getLogoutReason(): "expired" | "logged-out" | null {
@@ -226,6 +227,7 @@ export function saveSession(token: string, user: SavedUser, remember: boolean): 
     // Ignore unavailable storage.
   }
   emitSessionChange({ action: "login" });
+  invalidateApiCache();
 }
 
 export function updateSavedUser(user: SavedUser): void {
@@ -381,6 +383,7 @@ export async function apiRequest<T = unknown>(
 ): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const method = (options.method || "GET").toUpperCase();
 
   try {
     const response = await fetch(url, {
@@ -401,6 +404,9 @@ export async function apiRequest<T = unknown>(
       throw new ApiError(message, response.status, data);
     }
 
+    // A successful mutation can change totals/profile — drop cached reads.
+    if (method !== "GET") invalidateApiCache();
+
     return data as T;
   } catch (error) {
     if ((error as Error).name === "AbortError") {
@@ -413,6 +419,71 @@ export async function apiRequest<T = unknown>(
   } finally {
     clearTimeout(timer);
   }
+}
+
+/* --------------------------------------------------------------------------
+   Short-lived GET cache with in-flight de-duplication.
+
+   Pages routinely ask for the same thing (/auth/me, /dashboard/summary,
+   /dashboard/score) from several components at once, and the backend is a
+   remote database where every round-trip costs hundreds of milliseconds.
+   Concurrent identical calls share ONE request; completed results are
+   reused for a few seconds. Any successful mutation (and any session
+   change) invalidates everything, so the UI never shows stale totals
+   after submitting karma.
+   -------------------------------------------------------------------------- */
+type GetCacheEntry = {
+  at: number;
+  done: boolean;
+  data?: unknown;
+  promise: Promise<unknown>;
+};
+
+const getCache = new Map<string, GetCacheEntry>();
+
+export function invalidateApiCache(): void {
+  getCache.clear();
+}
+
+function authKeyFor(options: RequestInit): string {
+  const headers = options.headers;
+  if (headers && !(headers instanceof Headers) && !Array.isArray(headers)) {
+    const record = headers as Record<string, string>;
+    const key = Object.keys(record).find((name) => name.toLowerCase() === "authorization");
+    if (key) return record[key];
+  }
+  return getToken() ?? "";
+}
+
+export function cachedApiRequest<T = unknown>(
+  url: string,
+  options: RequestInit = {},
+  ttlMs = 30_000,
+): Promise<T> {
+  const method = (options.method || "GET").toUpperCase();
+  if (method !== "GET") return apiRequest<T>(url, options);
+
+  const key = `${url}|${authKeyFor(options)}`;
+  const now = Date.now();
+  const hit = getCache.get(key);
+  if (hit && now - hit.at < ttlMs) {
+    return hit.done ? Promise.resolve(hit.data as T) : (hit.promise as Promise<T>);
+  }
+
+  const entry: GetCacheEntry = { at: now, done: false, promise: Promise.resolve(undefined) };
+  entry.promise = apiRequest<unknown>(url, options)
+    .then((data) => {
+      entry.data = data;
+      entry.done = true;
+      entry.at = Date.now();
+      return data;
+    })
+    .catch((error) => {
+      if (getCache.get(key) === entry) getCache.delete(key);
+      throw error;
+    });
+  getCache.set(key, entry);
+  return entry.promise as Promise<T>;
 }
 
 export function mediaUrl(path?: string | null): string {

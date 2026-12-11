@@ -315,7 +315,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
           <Link href="/" className="logo">
             KarmaChakra
           </Link>
-          <Image src="/assets/login_karm.png" className="mandala" alt="KarmaChakra mandala" width={420} height={420} priority />
+          <Image src="/assets/login_karm.webp" className="mandala" alt="KarmaChakra mandala" width={420} height={420} priority />
           <div className="brand-text">
             <h1>Every good action creates positive change.</h1>
             <p>Log in to keep building your Karma Mudrā. Every verified deed adds to it.</p>

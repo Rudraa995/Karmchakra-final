@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CountUp from "@/components/reactbits/count-up";
 import KarmaIcon from "@/components/karma-icon";
-import { ApiError, API_BASE_URL, apiRequest, clearSession, getSavedUser, getToken, mediaUrl, updateSavedUser, type SavedUser } from "@/lib/api";
+import { ApiError, API_BASE_URL, apiRequest, cachedApiRequest, clearSession, getSavedUser, getToken, mediaUrl, updateSavedUser, type SavedUser } from "@/lib/api";
 import { KARMA_DOMAINS } from "@/lib/karma";
 
 type DomainProgress = { name: string; icon: string; pts: number; goal: number };
@@ -138,7 +138,7 @@ export default function ProfileView() {
     }
 
     try {
-      const result = await apiRequest<SavedUser>(`${API_BASE_URL}/api/auth/me`, {
+      const result = await cachedApiRequest<SavedUser>(`${API_BASE_URL}/api/auth/me`, {
         method: "GET",
         headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });

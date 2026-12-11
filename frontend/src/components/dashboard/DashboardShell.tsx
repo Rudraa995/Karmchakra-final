@@ -14,6 +14,7 @@ import {
   API_BASE_URL,
   apiRequest,
   buildLoginUrl,
+  cachedApiRequest,
   clearSession,
   getLogoutReason,
   getToken,
@@ -46,7 +47,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     }
 
     try {
-      const me = await apiRequest<MeResponse>(`${API_BASE_URL}/api/auth/me`, {
+      const me = await cachedApiRequest<MeResponse>(`${API_BASE_URL}/api/auth/me`, {
         method: "GET",
         headers: {
           Accept: "application/json",

@@ -8,6 +8,7 @@ import KarmaIcon from "@/components/karma-icon";
 import { prepareChatImage } from "@/lib/chatbot/image";
 import { SUGGESTED_PROMPTS } from "@/lib/chatbot/knowledge";
 import { streamGuruReply } from "@/lib/guru-client";
+import ChatMarkdown from "@/components/chat-markdown";
 
 type Message = {
   id: number;
@@ -16,7 +17,7 @@ type Message = {
   imageUrl?: string;
 };
 
-const GURU_IMAGE = "/assets/rishi.png";
+const GURU_IMAGE = "/assets/rishi.webp";
 
 export default function KarmaGuruChat() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -156,7 +157,7 @@ export default function KarmaGuruChat() {
             <div className="photo-fallback">
               Add your photo
               <br />
-              <small>assets/rishi.png</small>
+              <small>assets/rishi.webp</small>
             </div>
           </div>
 
@@ -201,7 +202,11 @@ export default function KarmaGuruChat() {
                       alt="Photo you shared with Karma Guru"
                     />
                   ) : null}
-                  {message.text}
+                  {message.who === "guru" ? (
+                    <ChatMarkdown text={message.text} />
+                  ) : (
+                    <span className="plain-text">{message.text}</span>
+                  )}
                 </div>
               </div>
             ))}

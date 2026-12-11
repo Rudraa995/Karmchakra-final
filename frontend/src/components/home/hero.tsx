@@ -60,7 +60,7 @@ export default function Hero() {
               <div className="art-ring ring-two" />
 
               <div className="chakra-core-clip">
-                <img src="/assets/chakra-core.png" alt="KarmChakra" className="chakra-core-img" width={800} height={800} fetchPriority="high" />
+                <img src="/assets/chakra-core.webp" alt="KarmChakra" className="chakra-core-img" width={800} height={800} fetchPriority="high" />
               </div>
 
               <div className="chakra-center">

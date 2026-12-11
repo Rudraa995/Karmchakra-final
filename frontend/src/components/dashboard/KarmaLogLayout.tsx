@@ -9,6 +9,7 @@ import {
   API_BASE_URL,
   apiRequest,
   buildLoginUrl,
+  cachedApiRequest,
   clearSession,
   getLogoutReason,
   getToken,
@@ -69,7 +70,7 @@ export default function KarmaLogLayout({
     }
 
     let active = true;
-    apiRequest(`${API_BASE_URL}/api/auth/me`, {
+    cachedApiRequest(`${API_BASE_URL}/api/auth/me`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -103,7 +104,7 @@ export default function KarmaLogLayout({
     if (!token) return;
 
     let active = true;
-    apiRequest<{ total_mudra: number; level: number; level_title: string }>(
+    cachedApiRequest<{ total_mudra: number; level: number; level_title: string }>(
       `${API_BASE_URL}/api/dashboard/score`,
       {
         method: "GET",
