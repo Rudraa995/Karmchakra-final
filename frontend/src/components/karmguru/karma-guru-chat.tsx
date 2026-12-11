@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { getSavedUser } from "@/lib/api";
+import KarmaIcon from "@/components/karma-icon";
 import { prepareChatImage } from "@/lib/chatbot/image";
 import { SUGGESTED_PROMPTS } from "@/lib/chatbot/knowledge";
 import { streamGuruReply } from "@/lib/guru-client";
@@ -291,9 +292,15 @@ export default function KarmaGuruChat() {
 
             <p className="suggest">
               Suggested karmas today:
-              <Link href="/#karmas">🌱 Prakriti Karma</Link>
-              <Link href="/seva">🤝 Seva Karma</Link>
-              <Link href="/#karmas">🐾 Jeeva Karma</Link>
+              <Link href="/#karmas">
+                <KarmaIcon icon="sprout" size={13} /> Prakriti Karma
+              </Link>
+              <Link href="/seva">
+                <KarmaIcon icon="handshake" size={13} /> Seva Karma
+              </Link>
+              <Link href="/#karmas">
+                <KarmaIcon icon="paw" size={13} /> Jeeva Karma
+              </Link>
             </p>
           </div>
         </section>

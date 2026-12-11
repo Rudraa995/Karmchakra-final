@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import CountUp from "@/components/reactbits/count-up";
-import { ApiError, API_BASE_URL, apiRequest, clearSession, getSavedUser, getToken, updateSavedUser, type SavedUser } from "@/lib/api";
+import KarmaIcon from "@/components/karma-icon";
+import { ApiError, API_BASE_URL, apiRequest, clearSession, getSavedUser, getToken, mediaUrl, updateSavedUser, type SavedUser } from "@/lib/api";
 import { KARMA_DOMAINS } from "@/lib/karma";
 
 type DomainProgress = { name: string; icon: string; pts: number; goal: number };
@@ -143,6 +144,9 @@ export default function ProfileView() {
       });
       setLoggedIn(true);
       setProfile((current) => applyUser(current, result));
+      // Server-stored photo wins over the browser-local copy.
+      const serverAvatar = String(result.avatar_path || "");
+      if (serverAvatar) setAvatarPhoto(mediaUrl(serverAvatar));
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         // Session is dead (apiRequest already cleared it) — show guest UI.
@@ -231,7 +235,7 @@ export default function ProfileView() {
     }
   };
 
-  const handlePhoto = (file?: File) => {
+  const handlePhoto = async (file?: File) => {
     if (!file || !loggedIn) return;
     if (!file.type.startsWith("image/")) {
       showToast("Please select a valid image.");
@@ -242,18 +246,38 @@ export default function ProfileView() {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result);
-      setAvatarPhoto(result);
-      try {
-        localStorage.setItem(photoKeyFor(getSavedUser()), result);
+    // Save to the server first so the photo survives re-login / devices.
+    try {
+      const formData = new FormData();
+      formData.append("avatar", file, file.name);
+      const result = await apiRequest<SavedUser>(
+        `${API_BASE_URL}/api/auth/avatar`,
+        { method: "POST", body: formData },
+      );
+      const serverAvatar = String(result.avatar_path || "");
+      if (serverAvatar) {
+        setAvatarPhoto(mediaUrl(serverAvatar));
         showToast("Profile photo updated.");
-      } catch {
-        showToast("Photo updated for this session.");
+        return;
       }
-    };
-    reader.readAsDataURL(file);
+      throw new Error("Server did not return the saved photo path.");
+    } catch (error) {
+      // Fall back to a browser-local preview for this session only.
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result);
+        setAvatarPhoto(result);
+        try {
+          localStorage.setItem(photoKeyFor(getSavedUser()), result);
+        } catch {
+          // Storage unavailable — preview still shows for this visit.
+        }
+        showToast(
+          `Photo shown on this device only — server save failed: ${(error as Error).message}`,
+        );
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const logout = () => {
@@ -379,8 +403,8 @@ export default function ProfileView() {
               {profile.domains.map((domain) => (
                 <div className="dom" key={domain.name}>
                   <div className="dom-top">
-                    <span>
-                      {domain.icon} {domain.name}
+                    <span className="dom-name">
+                      <KarmaIcon icon={domain.icon} size={15} /> {domain.name}
                     </span>
                     <span>{Number(domain.pts || 0).toLocaleString("en-IN")} Mudrā</span>
                   </div>

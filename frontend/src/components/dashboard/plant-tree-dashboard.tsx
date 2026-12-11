@@ -3,6 +3,18 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { API_BASE_URL, apiRequest, clearSession, getToken, mediaUrl } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
+import KarmaIcon from "@/components/karma-icon";
+import {
+  Camera,
+  Gift,
+  Lock,
+  MapPin,
+  School,
+  ShieldCheck,
+  Siren,
+  Sprout,
+  Trophy,
+} from "lucide-react";
 
 type Section = "plant-tree" | "tree-history" | "emergency" | "rewards" | "competitions";
 
@@ -45,27 +57,27 @@ const SECTION_INFO: Record<Section, [string, string]> = {
 };
 
 const MENU: { id: Section; icon: string; label: string }[] = [
-  { id: "plant-tree", icon: "🌱", label: "Plant Tree" },
-  { id: "tree-history", icon: "🌳", label: "Tree History" },
-  { id: "emergency", icon: "🚨", label: "Emergency" },
-  { id: "rewards", icon: "🎁", label: "Rewards" },
-  { id: "competitions", icon: "🎓", label: "Competitions" },
+  { id: "plant-tree", icon: "sprout", label: "Plant Tree" },
+  { id: "tree-history", icon: "tree", label: "Tree History" },
+  { id: "emergency", icon: "siren", label: "Emergency" },
+  { id: "rewards", icon: "gift", label: "Rewards" },
+  { id: "competitions", icon: "graduation-cap", label: "Competitions" },
 ];
 
 const INCIDENT_TYPES = [
-  { icon: "🌳", type: "Illegal Cutting" },
-  { icon: "🔥", type: "Forest Fire" },
-  { icon: "⚠️", type: "Pollution" },
-  { icon: "💧", type: "Water Leakage" },
+  { icon: "tree", type: "Illegal Cutting" },
+  { icon: "flame", type: "Forest Fire" },
+  { icon: "warning", type: "Pollution" },
+  { icon: "droplet", type: "Water Leakage" },
 ];
 
 const REWARDS = [
-  { icon: "🌱", title: "10 Trees Planted", text: "10% discount on selected eco-friendly products." },
-  { icon: "🌳", title: "20 Trees Planted", text: "Unlock a 15% eco-store discount." },
-  { icon: "🏆", title: "30 Trees Planted", text: "Unlock your exclusive Karma badge." },
-  { icon: "🏆", title: "40 Trees Planted", text: "Unlock a silver Karma badge." },
-  { icon: "🏆", title: "50 Trees Planted", text: "Unlock a gold Karma badge." },
-  { icon: "👑", title: "100 Trees Planted", text: "Unlock the Eco Champion title." },
+  { icon: "sprout", title: "10 Trees Planted", text: "10% discount on selected eco-friendly products." },
+  { icon: "tree", title: "20 Trees Planted", text: "Unlock a 15% eco-store discount." },
+  { icon: "trophy", title: "30 Trees Planted", text: "Unlock your exclusive Karma badge." },
+  { icon: "trophy", title: "40 Trees Planted", text: "Unlock a silver Karma badge." },
+  { icon: "trophy", title: "50 Trees Planted", text: "Unlock a gold Karma badge." },
+  { icon: "crown", title: "100 Trees Planted", text: "Unlock the Eco Champion title." },
 ];
 
 const COLLEGES = [
@@ -82,10 +94,10 @@ const SCHOOLS = [
 ];
 
 const COMPETITIONS = [
-  { icon: "🌱", title: "Green Campus Challenge", college: "SCET", date: "20 Oct 2026", reward: "₹10,000 Eco Grant" },
-  { icon: "🌳", title: "Tree Plantation Drive", college: "SVNIT", date: "25 Oct 2026", reward: "Eco Champion Badge" },
-  { icon: "♻️", title: "Clean Campus Mission", college: "PDEU", date: "30 Oct 2026", reward: "₹7,500 Sustainability Grant" },
-  { icon: "💧", title: "Water Conservation Challenge", college: "NIT Surat", date: "5 Nov 2026", reward: "Eco Store Vouchers" },
+  { icon: "sprout", title: "Green Campus Challenge", college: "SCET", date: "20 Oct 2026", reward: "₹10,000 Eco Grant" },
+  { icon: "tree", title: "Tree Plantation Drive", college: "SVNIT", date: "25 Oct 2026", reward: "Eco Champion Badge" },
+  { icon: "recycle", title: "Clean Campus Mission", college: "PDEU", date: "30 Oct 2026", reward: "₹7,500 Sustainability Grant" },
+  { icon: "droplet", title: "Water Conservation Challenge", college: "NIT Surat", date: "5 Nov 2026", reward: "Eco Store Vouchers" },
 ];
 
 function validatePhoto(file: File | undefined): boolean {
@@ -391,7 +403,7 @@ export default function PlantTreeDashboard() {
                   </label>
                   <p className="form-help">Upload a clear photo showing the tree you planted.</p>
                   <label htmlFor="treePhoto" className="upload-box">
-                    <div className="upload-icon">📷</div>
+                    <div className="upload-icon"><Camera size={22} /></div>
                     <div className="upload-title">{treePhoto ? "Change Photo" : "Select Photo"}</div>
                     <div className="upload-subtitle">JPG, JPEG or PNG · Max 10 MB</div>
                     <input
@@ -463,7 +475,7 @@ export default function PlantTreeDashboard() {
                         )
                       }
                     >
-                      📍 Get Location
+                      <MapPin size={14} /> Get Location
                     </button>
                   </div>
                   <div className="location-status">{treeLocationStatus}</div>
@@ -490,7 +502,7 @@ export default function PlantTreeDashboard() {
                 </div>
 
                 <div className="verification-info">
-                  <div className="verification-icon">✨</div>
+                  <div className="verification-icon"><ShieldCheck size={20} /></div>
                   <div>
                     <h3>AI Verification</h3>
                     <p>Our Karma AI will analyze your photo, location and details to verify your Karma.</p>
@@ -503,7 +515,7 @@ export default function PlantTreeDashboard() {
                 <button type="submit" className="submit-btn" disabled={treeSubmitting}>
                   {treeSubmitting ? "Submitting…" : "Submit for Verification"}
                 </button>
-                <p className="secure-note">🔒 Your submission is securely processed for Karma verification.</p>
+                <p className="secure-note"><Lock size={12} /> Your submission is securely processed for Karma verification.</p>
                 </div>
               </form>
             </div>
@@ -573,12 +585,12 @@ export default function PlantTreeDashboard() {
                   return (
                     <div className="history-row" key={tree.id}>
                       <span>
-                        <div className="tree-name">🌱 {tree.tree_name || "Unnamed tree"}</div>
+                        <div className="tree-name"><Sprout size={14} /> {tree.tree_name || "Unnamed tree"}</div>
                       </span>
                       <span>
                         {tree.created_at ? new Date(tree.created_at).toLocaleDateString("en-IN") : "—"}
                       </span>
-                      <span>📍 {tree.location || "—"}</span>
+                      <span><MapPin size={13} /> {tree.location || "—"}</span>
                       <span>
                         <span className={`status ${status}`}>
                           {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -593,7 +605,7 @@ export default function PlantTreeDashboard() {
               </div>
               {!trees.length ? (
                 <div className="history-empty">
-                  🌱 {treesLoading ? "Loading tree history…" : treesError || "No trees planted yet."}
+                  <Sprout size={14} /> {treesLoading ? "Loading tree history…" : treesError || "No trees planted yet."}
                   <br />
                   {!treesLoading && !treesError ? "Plant a tree to create your first history record." : null}
                 </div>
@@ -616,7 +628,7 @@ export default function PlantTreeDashboard() {
                   className={`emergency-card${incidentType === incident.type ? " selected" : ""}`}
                   onClick={() => setIncidentType(incident.type)}
                 >
-                  <span>{incident.icon}</span>
+                  <span><KarmaIcon icon={incident.icon} size={16} /></span>
                   <h3>{incident.type}</h3>
                 </button>
               ))}
@@ -624,7 +636,7 @@ export default function PlantTreeDashboard() {
 
             <div className="emergency-report-card">
               <div className="emergency-report-header">
-                <div className="emergency-report-icon">🚨</div>
+                <div className="emergency-report-icon"><Siren size={20} /></div>
                 <div>
                   <h2>Report an Environmental Incident</h2>
                   <p>Provide evidence and details to help us respond.</p>
@@ -658,7 +670,7 @@ export default function PlantTreeDashboard() {
                   </label>
                   <p className="emergency-form-help">Upload a clear photo showing the incident.</p>
                   <label htmlFor="incidentPhoto" className="emergency-upload-box">
-                    <div className="emergency-upload-icon">📷</div>
+                    <div className="emergency-upload-icon"><Camera size={22} /></div>
                     <div className="emergency-upload-title">
                       {incidentPhoto ? "Change Evidence Photo" : "Select Evidence Photo"}
                     </div>
@@ -701,7 +713,7 @@ export default function PlantTreeDashboard() {
                         )
                       }
                     >
-                      📍 Get Location
+                      <MapPin size={14} /> Get Location
                     </button>
                   </div>
                   <div className="emergency-location-status">{incidentLocationStatus}</div>
@@ -729,7 +741,7 @@ export default function PlantTreeDashboard() {
                 <button type="submit" className="emergency-submit-btn" disabled={incidentSubmitting}>
                   {incidentSubmitting ? "Submitting…" : "Submit Report"}
                 </button>
-                <p className="emergency-secure-note">🔒 Your report is securely processed.</p>
+                <p className="emergency-secure-note"><Lock size={12} /> Your report is securely processed.</p>
               </form>
             </div>
 
@@ -745,11 +757,11 @@ export default function PlantTreeDashboard() {
                 const status = String(incident.status || "pending").toLowerCase();
                 return (
                   <div className="history-row emergency-history-row" key={incident.id}>
-                    <span>🚨 {incident.incident_type || "Unknown incident"}</span>
+                    <span><Siren size={14} /> {incident.incident_type || "Unknown incident"}</span>
                     <span>
                       {incident.created_at ? new Date(incident.created_at).toLocaleDateString("en-IN") : "—"}
                     </span>
-                    <span>📍 {incident.location || "—"}</span>
+                    <span><MapPin size={13} /> {incident.location || "—"}</span>
                     <span>
                       <span className={`status ${status}`}>{status}</span>
                     </span>
@@ -758,7 +770,7 @@ export default function PlantTreeDashboard() {
                 );
               })}
               {!incidents.length ? (
-                <div className="history-empty">🚨 {incidentsError || "No emergency reports submitted yet."}</div>
+                <div className="history-empty"><Siren size={16} /> {incidentsError || "No emergency reports submitted yet."}</div>
               ) : null}
             </div>
           </section>
@@ -767,7 +779,7 @@ export default function PlantTreeDashboard() {
         {section === "rewards" ? (
           <section className="dashboard-section active">
             <div className="section-title">
-              <span className="section-icon">🎁</span>
+              <span className="section-icon"><Gift size={18} /></span>
               <div>
                 <h2>Rewards</h2>
                 <p>Your environmental actions unlock exciting rewards.</p>
@@ -776,7 +788,7 @@ export default function PlantTreeDashboard() {
             <div className="rewards-preview">
               {REWARDS.map((reward) => (
                 <div className="reward-preview-card" key={reward.title}>
-                  <span className="reward-icon">{reward.icon}</span>
+                  <span className="reward-icon"><KarmaIcon icon={reward.icon} size={18} /></span>
                   <h3>{reward.title}</h3>
                   <p>{reward.text}</p>
                 </div>
@@ -789,7 +801,7 @@ export default function PlantTreeDashboard() {
           <section className="dashboard-section active">
             <div className="competition-grid">
               <div className="competition-card">
-                <h3>🏫 Top Colleges</h3>
+                <h3><School size={16} /> Top Colleges</h3>
                 {COLLEGES.map(([rank, name, value]) => (
                   <div className="ranking-row" key={name}>
                     <span>{rank}</span>
@@ -799,7 +811,7 @@ export default function PlantTreeDashboard() {
                 ))}
               </div>
               <div className="competition-card">
-                <h3>🏫 Top Schools</h3>
+                <h3><School size={16} /> Top Schools</h3>
                 {SCHOOLS.map(([rank, name, value]) => (
                   <div className="ranking-row" key={name}>
                     <span>{rank}</span>
@@ -812,14 +824,14 @@ export default function PlantTreeDashboard() {
 
             <div className="competition-details">
               <div className="competition-details-header">
-                <h2>🏆 Competition Details</h2>
+                <h2><Trophy size={18} /> Competition Details</h2>
                 <p>Upcoming environmental competitions for schools and colleges.</p>
               </div>
               <div className="competition-details-grid">
                 {COMPETITIONS.map((competition) => (
                   <div className="competition-detail-card" key={competition.title}>
                     <div className="competition-detail-top">
-                      <span className="competition-detail-icon">{competition.icon}</span>
+                      <span className="competition-detail-icon"><KarmaIcon icon={competition.icon} size={18} /></span>
                       <span className="competition-status">Upcoming</span>
                     </div>
                     <h3>{competition.title}</h3>
@@ -850,7 +862,7 @@ export default function PlantTreeDashboard() {
           <h2>Tree Added!</h2>
           <p>Your tree has been added to Tree History.</p>
           <div className="verification-points">
-            <span>🌱</span>
+            <span><Sprout size={16} /></span>
             <strong>+{KARMA_PER_TREE} Karma Points</strong>
             <small>Status: Pending Verification</small>
           </div>

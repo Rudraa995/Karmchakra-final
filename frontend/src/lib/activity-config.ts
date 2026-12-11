@@ -49,7 +49,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "health-awareness",
         name: "Health Awareness Drive",
-        icon: "🩺",
+        icon: "stethoscope",
         points: 80,
         title: "Health Awareness Drive",
         description: "Spread awareness about health, vaccination and wellbeing.",
@@ -58,7 +58,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "fitness-session",
         name: "Fitness Session",
-        icon: "🧘",
+        icon: "lotus",
         points: 60,
         title: "Fitness Session",
         description: "Attend or organise fitness sessions like yoga, sports or gym.",
@@ -103,7 +103,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "blood-donation",
         name: "Blood Donation",
-        icon: "🩸",
+        icon: "droplet",
         points: 150,
         title: "Blood Donation",
         description: "Donate blood and help save lives.",
@@ -127,7 +127,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "health-camp",
         name: "Health Camp",
-        icon: "🏥",
+        icon: "hospital",
         points: 130,
         title: "Health Camp Organising",
         description: "Organise health camps for dental, mental, eye or other checkups.",
@@ -160,7 +160,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "volunteering-ngo",
         name: "Volunteering NGO",
-        icon: "🤝",
+        icon: "handshake",
         points: 90,
         title: "Volunteering NGO",
         description: "Volunteer with an NGO and contribute to their mission.",
@@ -184,7 +184,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "awareness-program",
         name: "Awareness Program",
-        icon: "📢",
+        icon: "megaphone",
         points: 70,
         title: "Awareness Program",
         description: "Attend or organise programs on safety, mental health, education and more.",
@@ -206,7 +206,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "disaster-support",
         name: "Disaster Support",
-        icon: "🆘",
+        icon: "life-buoy",
         points: 150,
         title: "Natural Disaster Support",
         description: "Help with relief work after floods, fires or other disasters.",
@@ -215,7 +215,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "community-service",
         name: "Community Service",
-        icon: "🧹",
+        icon: "broom",
         points: 80,
         title: "Community Service",
         description: "Clean roads, rivers, lakes and other public spaces.",
@@ -233,7 +233,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "women-safety",
         name: "Women Safety",
-        icon: "🛡️",
+        icon: "shield",
         points: 100,
         title: "Women Safety Support",
         description: "Help create a safer environment for women around you.",
@@ -242,7 +242,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "scam-reporting",
         name: "Scam Reporting",
-        icon: "🚫",
+        icon: "ban",
         points: 70,
         title: "Scam Reporting",
         description: "Report scams and fraud attempts to protect others.",
@@ -251,7 +251,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "fake-news-reporting",
         name: "Fake News Reporting",
-        icon: "📰",
+        icon: "newspaper",
         points: 60,
         title: "Fake News Reporting",
         description: "Flag misinformation and rumors spreading on social media.",
@@ -260,7 +260,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "life-saving",
         name: "Life Saving Support",
-        icon: "🚑",
+        icon: "ambulance",
         points: 150,
         title: "Life Saving Support",
         description: "Help save lives during accidents and emergencies.",
@@ -278,7 +278,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "career-counselling",
         name: "Career Counselling",
-        icon: "🧭",
+        icon: "compass",
         points: 100,
         title: "Career Counselling",
         description: "Organise or support career guidance sessions for students.",
@@ -297,7 +297,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "digital-literacy",
         name: "Digital Literacy",
-        icon: "💻",
+        icon: "laptop",
         points: 80,
         title: "Digital Literacy",
         description: "Teach digital and cyber safety skills to those who need them.",
@@ -315,7 +315,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "financial-literacy",
         name: "Financial Literacy",
-        icon: "💰",
+        icon: "coins",
         points: 80,
         title: "Financial Literacy",
         description: "Help others understand savings, budgeting and basic finance.",
@@ -333,7 +333,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "teach-children",
         name: "Teach Children",
-        icon: "📚",
+        icon: "book-open",
         points: 90,
         title: "Teaching Underprivileged Children",
         description: "Teach or mentor underprivileged children in various subjects.",
@@ -370,7 +370,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "feed-hungry",
         name: "Feed the Hungry",
-        icon: "🍲",
+        icon: "utensils",
         points: 80,
         title: "Feed the Hungry",
         description: "Distribute meals to people in need.",
@@ -379,7 +379,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "donate-essentials",
         name: "Donate Essentials",
-        icon: "👕",
+        icon: "shirt",
         points: 60,
         title: "Donate Essentials",
         description: "Give old clothes, blankets or books to those who need them.",
@@ -388,7 +388,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "elderly-care",
         name: "Elderly Care Visit",
-        icon: "👵",
+        icon: "elderly",
         points: 90,
         title: "Elderly Care Visit",
         description: "Spend time helping or checking in on elderly people.",
@@ -397,7 +397,7 @@ export const ACTIVITY_DASHBOARDS: Record<string, ActivityDashboardConfig> = {
       {
         id: "teach-support",
         name: "Community Teaching",
-        icon: "📚",
+        icon: "book-open",
         points: 70,
         title: "Community Teaching Support",
         description: "Teach or mentor underprivileged children or adults.",

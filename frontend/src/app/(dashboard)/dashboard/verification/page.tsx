@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import ActionsTable from "@/components/dashboard/ActionsTable";
 import EmptyState from "@/components/dashboard/EmptyState";
+import KarmaIcon from "@/components/karma-icon";
 import Skeleton from "@/components/dashboard/Skeleton";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import VerificationDonut from "@/components/dashboard/VerificationDonut";
@@ -200,7 +201,9 @@ export default function VerificationPage() {
               <div key={metric.slug} className={`tone-${metric.tone}`}>
                 <div className="dash-inline" style={{ justifyContent: "space-between" }}>
                   <span className="dash-karma-mini-name">
-                    <span className="dash-karma-mini-icon">{metric.icon}</span>
+                    <span className="dash-karma-mini-icon">
+                      <KarmaIcon icon={metric.icon} size={15} />
+                    </span>
                     <span>{metric.name}</span>
                   </span>
                   <span className="dash-faint" style={{ fontSize: 10.5 }}>

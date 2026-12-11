@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { KarmaMetric } from "@/lib/dashboard";
+import KarmaIcon from "@/components/karma-icon";
 
 type KarmaCardProps = {
   metric: KarmaMetric;
@@ -14,7 +15,9 @@ export default function KarmaCard({ metric }: KarmaCardProps) {
     >
       <div className="dash-karma-mini-top">
         <span className="dash-karma-mini-name">
-          <span className="dash-karma-mini-icon">{metric.icon}</span>
+          <span className="dash-karma-mini-icon">
+            <KarmaIcon icon={metric.icon} size={15} />
+          </span>
           <span>{metric.shortName}</span>
         </span>
       </div>

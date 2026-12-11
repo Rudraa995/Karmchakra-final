@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import AnimatedContent from "@/components/reactbits/animated-content";
-import ShinyText from "@/components/reactbits/shiny-text";
-import StarBorder from "@/components/reactbits/star-border";
+import KarmaIcon from "@/components/karma-icon";
 import { KARMA_DOMAINS } from "@/lib/karma";
 
 export default function Hero() {
@@ -15,18 +14,9 @@ export default function Hero() {
       <div className="container kc-container hero-content">
         <div className="row align-items-center g-0">
           <AnimatedContent className="col-lg-5 hero-copy" distance={40} duration={0.9}>
-            <div className="eyebrow">
-              <span>ॐ</span>
-              <ShinyText text="ANCIENT WISDOM × MODERN AI" speed={6} />
-            </div>
+            <h1>KarmChakra</h1>
 
-            <h1>
-              Karm<span>Chakra</span>
-            </h1>
-
-            <h2>
-              Every Good Action Creates <span>Positive Change</span>
-            </h2>
+            <h2>Every good action creates positive change</h2>
 
             <p className="hero-description">
               An AI-powered platform that recognizes, verifies and rewards real-world good karma. Perform
@@ -35,40 +25,30 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <StarBorder as={Link} href="/#karmas" className="star-border-hero" color="#ffc300" speed="5s">
+              <Link href="/#karmas" className="hero-cta">
                 Explore Karma
-                <span className="btn-arrow">→</span>
-              </StarBorder>
+              </Link>
             </div>
 
             <div className="hero-stats">
               <div className="stat">
-                <span className="stat-icon" aria-hidden="true">
-                  ✤
-                </span>
                 <div>
                   <div className="stat-number">1.2 L+</div>
-                  <div className="stat-label">KARMAS VERIFIED</div>
+                  <div className="stat-label">Karmas verified</div>
                 </div>
               </div>
 
               <div className="stat">
-                <span className="stat-icon" aria-hidden="true">
-                  ✧
-                </span>
                 <div>
                   <div className="stat-number">6</div>
-                  <div className="stat-label">KARMA DOMAINS</div>
+                  <div className="stat-label">Karma domains</div>
                 </div>
               </div>
 
               <div className="stat">
-                <span className="stat-icon" aria-hidden="true">
-                  ◈
-                </span>
                 <div>
                   <div className="stat-number">AI</div>
-                  <div className="stat-label">PROOF VERIFICATION</div>
+                  <div className="stat-label">Proof verification</div>
                 </div>
               </div>
             </div>
@@ -99,7 +79,9 @@ export default function Hero() {
                     style={{ "--i": index } as CSSProperties}
                     aria-label={`${domain.name} — open karma details`}
                   >
-                    <span className="orbit-badge-circle">{domain.icon}</span>
+                    <span className="orbit-badge-circle">
+                      <KarmaIcon icon={domain.icon} size={20} />
+                    </span>
                     <span className="orbit-badge-label">{domain.name}</span>
                   </Link>
                 ))}

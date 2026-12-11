@@ -261,6 +261,146 @@ button:focus-visible,
   text-wrap: balance;
 }
 
+/* ---------- Anti-slop flattening ----------
+   One memorable element (the mandala artwork) stays; everything else goes
+   quiet: flat navy surfaces, hairline borders, solid yellow actions, no
+   glow orbs, no perpetual decoration motion, no hover spotlight wash. */
+
+.hero-section.hero-section {
+  background: linear-gradient(180deg, #000814 0%, #000d1d 55%, #000814 100%);
+}
+
+.hero-glow {
+  display: none;
+}
+
+.hero-art .chakra-core-clip {
+  box-shadow: none;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 999px;
+  background: #ffc300;
+  color: #001023;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-cta:hover {
+  background: #ffd60a;
+  color: #001023;
+  transform: translateY(-2px);
+}
+
+.spotlight-card__light {
+  display: none;
+}
+
+.dash-shell.dash-shell {
+  background: var(--bg);
+}
+
+.dash-shell .dash-card {
+  background: var(--dash-surface);
+  box-shadow: none;
+  border-radius: 16px;
+}
+
+.dash-shell .dash-card--hover:hover {
+  box-shadow: none;
+}
+
+.dash-shell .dash-btn--primary {
+  background: #ffc300;
+  box-shadow: none;
+}
+
+.dash-shell .dash-btn--primary:hover {
+  background: #ffd60a;
+  box-shadow: none;
+}
+
+.dash-shell .dash-sidebar {
+  background: #000d1d;
+  box-shadow: none;
+}
+
+.dash-shell .dash-quote-card {
+  background: var(--dash-surface);
+}
+
+.dash-shell .dash-quote-card img {
+  opacity: 0.16;
+}
+
+/* Line icons inherit the domain tone instead of rendering as emoji. */
+.dash-shell .dash-karma-mini-icon svg,
+.karma-card-icon svg,
+.orbit-badge-circle svg,
+.impact-stat-icon svg,
+.dash-nav-emoji svg {
+  color: inherit;
+}
+
+.karma-card-icon {
+  color: rgb(var(--tone-rgb, var(--tone-gold)));
+}
+
+.orbit-badge-circle {
+  color: rgb(var(--tone-rgb, var(--tone-gold)));
+}
+
+.impact-stat-icon {
+  color: #ffc300;
+}
+
+.dash-karma-mini-icon {
+  color: rgb(var(--tone-rgb, var(--tone-gold)));
+}
+
+.dom-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dom-name svg {
+  color: #ffc300;
+  flex: 0 0 auto;
+}
+
+/* Inline icons inside notes/labels sit on the text baseline. */
+.secure-note svg,
+.emergency-secure-note svg,
+.kl-form-fields label svg,
+.kl-content label svg {
+  vertical-align: -3px;
+}
+
+/* Priority dots (replacing red/green circle emoji). */
+.priority-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.priority-dot--ok {
+  background: #6ee7a0;
+}
+
+.priority-dot--bad {
+  background: #ff7b6b;
+}
+
 /* ---------- Responsive hardening (all pages) ---------- */
 
 /* Hero stats: keep all three on one row instead of wrapping 2 + 1. */

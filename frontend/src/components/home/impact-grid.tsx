@@ -2,6 +2,7 @@
 
 import CountUp from "@/components/reactbits/count-up";
 import GradientText from "@/components/reactbits/gradient-text";
+import KarmaIcon from "@/components/karma-icon";
 import { COLLECTIVE_IMPACT } from "@/lib/karma";
 
 export default function ImpactGrid() {
@@ -16,7 +17,9 @@ export default function ImpactGrid() {
       <div className="impact-stats">
         {COLLECTIVE_IMPACT.map((stat) => (
           <div className="impact-stat" key={stat.label}>
-            <span className="impact-stat-icon">{stat.icon}</span>
+            <span className="impact-stat-icon">
+              <KarmaIcon icon={stat.icon} size={22} />
+            </span>
             <div className="impact-stat-value">
               <CountUp
                 to={stat.value}

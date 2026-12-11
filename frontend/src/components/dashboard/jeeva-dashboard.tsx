@@ -3,6 +3,20 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { API_BASE_URL, apiRequest, getToken, mediaUrl } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
+import KarmaIcon from "@/components/karma-icon";
+import {
+  Bot,
+  Camera,
+  ClipboardList,
+  Dog,
+  FileText,
+  House,
+  MapPin,
+  PawPrint,
+  Phone,
+  Siren,
+  Star,
+} from "lucide-react";
 
 type Section = "animal" | "rescue" | "adopt" | "history";
 type FileItem = { file: File; url: string };
@@ -61,10 +75,10 @@ const SECTION_CONTENT: Record<Section, { title: string; description: string }> =
 };
 
 const MENU: { id: Section; icon: string; label: string }[] = [
-  { id: "animal", icon: "🐕", label: "Feed an Animal" },
-  { id: "rescue", icon: "🚑", label: "Rescue & Report" },
-  { id: "adopt", icon: "🏠", label: "Adopt / Help a Stray" },
-  { id: "history", icon: "📜", label: "Animal History" },
+  { id: "animal", icon: "dog", label: "Feed an Animal" },
+  { id: "rescue", icon: "ambulance", label: "Rescue & Report" },
+  { id: "adopt", icon: "house", label: "Adopt / Help a Stray" },
+  { id: "history", icon: "scroll", label: "Animal History" },
 ];
 
 function validateFile(file: File, allowVideo = false): boolean {
@@ -471,7 +485,7 @@ export default function JeevaDashboard() {
                 </div>
 
                 <label className="seva-upload-box" htmlFor="proofMedia">
-                  <div className="seva-upload-icon">📸</div>
+                  <div className="seva-upload-icon"><Camera size={22} /></div>
                   <div className="seva-upload-title">Select Photo or Video</div>
                   <div className="seva-upload-text">JPG, JPEG, PNG or MP4 · Max 20 MB · Up to 5 files</div>
                 </label>
@@ -508,7 +522,7 @@ export default function JeevaDashboard() {
 
                 <div className="kl-form-fields">
                 <div className="seva-form-group">
-                  <label>📍 Location</label>
+                  <label><MapPin size={14} /> Location</label>
                   <div className="seva-location-row">
                     <input
                       className="seva-input"
@@ -531,7 +545,7 @@ export default function JeevaDashboard() {
                 </div>
 
                 <div className="seva-form-group">
-                  <label htmlFor="animalType">🐕 Animal Type</label>
+                  <label htmlFor="animalType"><Dog size={14} /> Animal Type</label>
                   <input
                     id="animalType"
                     className="seva-input"
@@ -543,7 +557,7 @@ export default function JeevaDashboard() {
                 </div>
 
                 <div className="seva-form-group">
-                  <label htmlFor="descriptionInput">📝 Describe Your Seva</label>
+                  <label htmlFor="descriptionInput"><FileText size={14} /> Describe your seva</label>
                   <textarea
                     id="descriptionInput"
                     className="seva-textarea"
@@ -556,7 +570,7 @@ export default function JeevaDashboard() {
                 </div>
 
                 <div className="ai-verification-box">
-                  <div className="ai-verification-icon">🤖</div>
+                  <div className="ai-verification-icon"><Bot size={20} /></div>
                   <div className="ai-verification-content">
                     <strong>AI Verification</strong>
                     <p>
@@ -570,7 +584,7 @@ export default function JeevaDashboard() {
 
                 <div className="seva-karma-reward">
                   <div>
-                    <span className="reward-icon">✺</span>
+                    <span className="reward-icon"><Star size={18} /></span>
                     <span>Estimated Karma Reward</span>
                   </div>
                   <strong>+10 Karma</strong>
@@ -608,9 +622,9 @@ export default function JeevaDashboard() {
               </div>
 
               <div className="seva-form-group">
-                <label>📸 Upload Photo</label>
+                <label><Camera size={14} /> Upload photo</label>
                 <label className="seva-upload-box rescue-upload-box" htmlFor="rescuePhoto">
-                  <div className="seva-upload-icon">📷</div>
+                  <div className="seva-upload-icon"><Camera size={22} /></div>
                   <div className="seva-upload-title">Upload Rescue Evidence</div>
                   <div className="seva-upload-text">JPG, JPEG or PNG · Max 10 MB</div>
                 </label>
@@ -632,7 +646,7 @@ export default function JeevaDashboard() {
               </div>
 
               <div className="seva-form-group">
-                <label>📍 GPS / Location</label>
+                <label><MapPin size={14} /> GPS / Location</label>
                 <div className="seva-location-row">
                   <input
                     className="seva-input"
@@ -657,7 +671,7 @@ export default function JeevaDashboard() {
               </div>
 
               <div className="seva-form-group">
-                <label htmlFor="rescueDescription">📝 Describe the Situation</label>
+                <label htmlFor="rescueDescription"><FileText size={14} /> Describe the situation</label>
                 <textarea
                   id="rescueDescription"
                   className="seva-textarea"
@@ -670,7 +684,7 @@ export default function JeevaDashboard() {
               </div>
 
               <div className="seva-form-group">
-                <label>🚨 Report Priority</label>
+                <label><Siren size={14} /> Report priority</label>
                 <div className="priority-options">
                   <label className="priority-option normal-priority">
                     <input
@@ -680,7 +694,7 @@ export default function JeevaDashboard() {
                       checked={priority === "normal"}
                       onChange={() => setPriority("normal")}
                     />
-                    <span>🟢 Normal</span>
+                    <span><span className="priority-dot priority-dot--ok" /> Normal</span>
                     <small>Regular rescue request</small>
                   </label>
                   <label className="priority-option emergency-priority">
@@ -691,14 +705,14 @@ export default function JeevaDashboard() {
                       checked={priority === "emergency"}
                       onChange={() => setPriority("emergency")}
                     />
-                    <span>🔴 Emergency</span>
+                    <span><span className="priority-dot priority-dot--bad" /> Emergency</span>
                     <small>Immediate help required</small>
                   </label>
                 </div>
               </div>
 
               <div className="report-status-box">
-                <div className="report-status-icon">📋</div>
+                <div className="report-status-icon"><ClipboardList size={20} /></div>
                 <div className="report-status-content">
                   <strong>Track Report Status</strong>
                   <p>{reportStatusText}</p>
@@ -708,7 +722,7 @@ export default function JeevaDashboard() {
 
               <div className="rescue-karma-reward">
                 <div>
-                  <span className="reward-icon">⭐</span>
+                  <span className="reward-icon"><Star size={18} /></span>
                   <span>Karma after verification</span>
                 </div>
                 <strong>+10 Karma</strong>
@@ -760,9 +774,9 @@ export default function JeevaDashboard() {
                   </div>
 
                   <div className="seva-form-group">
-                    <label>📸 Animal Photo</label>
+                    <label><Camera size={14} /> Animal photo</label>
                     <label className="seva-upload-box" htmlFor="adoptAnimalPhoto">
-                      <div className="seva-upload-icon">🐾</div>
+                      <div className="seva-upload-icon"><PawPrint size={22} /></div>
                       <div className="seva-upload-title">Upload Animal Photo</div>
                       <div className="seva-upload-text">JPG, JPEG or PNG · Max 10 MB</div>
                     </label>
@@ -785,7 +799,7 @@ export default function JeevaDashboard() {
 
                   <div className="adopt-form-grid">
                     <div className="seva-form-group">
-                      <label htmlFor="adoptAnimalName">🐾 Animal Name</label>
+                      <label htmlFor="adoptAnimalName"><PawPrint size={14} /> Animal name</label>
                       <input
                         id="adoptAnimalName"
                         className="seva-input"
@@ -847,7 +861,7 @@ export default function JeevaDashboard() {
                   </div>
 
                   <div className="seva-form-group">
-                    <label>📍 Location</label>
+                    <label><MapPin size={14} /> Location</label>
                     <div className="seva-location-row">
                       <input
                         className="seva-input"
@@ -869,7 +883,7 @@ export default function JeevaDashboard() {
                   </div>
 
                   <div className="seva-form-group">
-                    <label htmlFor="adoptAnimalDetails">📝 Animal Details</label>
+                    <label htmlFor="adoptAnimalDetails"><FileText size={14} /> Animal details</label>
                     <textarea
                       id="adoptAnimalDetails"
                       className="seva-textarea"
@@ -883,7 +897,7 @@ export default function JeevaDashboard() {
                   </div>
 
                   <div className="seva-form-group">
-                    <label htmlFor="adopterContact">📞 Contact Information</label>
+                    <label htmlFor="adopterContact"><Phone size={14} /> Contact information</label>
                     <input
                       id="adopterContact"
                       className="seva-input"
@@ -897,7 +911,7 @@ export default function JeevaDashboard() {
 
                   <div className="seva-karma-reward">
                     <div>
-                      <span className="reward-icon">⭐</span>
+                      <span className="reward-icon"><Star size={18} /></span>
                       <span>Karma for verified adoption/help</span>
                     </div>
                     <strong>+20 Karma</strong>
@@ -948,14 +962,14 @@ export default function JeevaDashboard() {
                           {animal.photo_path ? (
                             <img src={mediaUrl(animal.photo_path)} alt={animal.animal_name || "Animal"} />
                           ) : (
-                            "🐾"
+                            <PawPrint size={28} />
                           )}
                         </div>
                         <div className="adoption-card-content">
                           <h3>{animal.animal_name || "Animal"}</h3>
                           <p>{animal.details || animal.description || "Looking for a safe and loving home."}</p>
                           <span>{animal.animal_type || "Animal"}</span>
-                          <span>📍 {animal.location || "Location not provided"}</span>
+                          <span><MapPin size={13} /> {animal.location || "Location not provided"}</span>
                           <button
                             type="button"
                             className="contact-adopter-btn"
@@ -975,7 +989,7 @@ export default function JeevaDashboard() {
                   ) : null}
 
                   <div className="adoption-status-box">
-                    <div className="report-status-icon">🏠</div>
+                    <div className="report-status-icon"><House size={20} /></div>
                     <div>
                       <strong>Track Adoption Status</strong>
                       <p>{adoptionStatusText}</p>
@@ -985,7 +999,7 @@ export default function JeevaDashboard() {
 
                   <div className="seva-karma-reward">
                     <div>
-                      <span className="reward-icon">⭐</span>
+                      <span className="reward-icon"><Star size={18} /></span>
                       <span>Karma for verified adoption/help</span>
                     </div>
                     <strong>+20 Karma</strong>
@@ -999,21 +1013,21 @@ export default function JeevaDashboard() {
             <div className="animal-history-section">
               <div className="history-summary">
                 <div className="history-summary-card">
-                  <span className="summary-icon">🐕</span>
+                  <span className="summary-icon"><KarmaIcon icon="dog" size={18} /></span>
                   <div>
                     <strong>{historyCounts.feed}</strong>
                     <span>Feed Activities</span>
                   </div>
                 </div>
                 <div className="history-summary-card">
-                  <span className="summary-icon">🚑</span>
+                  <span className="summary-icon"><KarmaIcon icon="ambulance" size={18} /></span>
                   <div>
                     <strong>{historyCounts.rescue}</strong>
                     <span>Rescue Reports</span>
                   </div>
                 </div>
                 <div className="history-summary-card">
-                  <span className="summary-icon">🏠</span>
+                  <span className="summary-icon"><KarmaIcon icon="house" size={18} /></span>
                   <div>
                     <strong>{historyCounts.adopt}</strong>
                     <span>Adoption Activities</span>
@@ -1035,14 +1049,14 @@ export default function JeevaDashboard() {
                   <tbody>
                     {history.map((record, index) => {
                       const type = String(record.activity_type || record.activity || "").toLowerCase();
-                      const icon = type.includes("rescue") ? "🚑" : type.includes("adopt") ? "🏠" : "🐕";
+                      const icon = type.includes("rescue") ? "ambulance" : type.includes("adopt") ? "house" : "dog";
                       const date = record.date || record.created_at;
                       const points = Number(record.karma_points ?? record.karma ?? 0);
                       return (
                         <tr key={index}>
                           <td>
                             <div className="history-activity">
-                              <span className="history-activity-icon">{icon}</span>
+                              <span className="history-activity-icon"><KarmaIcon icon={icon} size={18} /></span>
                               <span>{record.title || record.activity_type || "Animal Activity"}</span>
                             </div>
                           </td>
@@ -1076,7 +1090,7 @@ export default function JeevaDashboard() {
 
                 {!history.length ? (
                   <div className="history-empty">
-                    <div>🐾</div>
+                    <div><PawPrint size={22} /></div>
                     <h3>{historyLoading ? "Loading your history…" : "No Animal History Yet"}</h3>
                     <p>
                       {historyError ||

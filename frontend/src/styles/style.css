@@ -348,7 +348,7 @@ a {
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: spinWheel 70s linear infinite
+    animation: none
 }
 
 @keyframes spinWheel {
@@ -3197,7 +3197,7 @@ select.tree-input option {
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: spinWheel 70s linear infinite;
+    animation: none;
 }
 
 @keyframes spinWheel {

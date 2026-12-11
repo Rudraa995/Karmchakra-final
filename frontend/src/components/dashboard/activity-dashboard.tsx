@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import type { ActivityDashboardConfig, KarmaActivity } from "@/lib/activity-config";
 import { API_BASE_URL, apiRequest, getToken } from "@/lib/api";
 import KarmaLogLayout from "./KarmaLogLayout";
+import { Camera, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 type PhotoItem = { file: File; url: string };
 
@@ -202,7 +203,7 @@ export default function ActivityDashboard({ config }: Props) {
                 <p className="form-help">Upload clear photos as proof of your activity.</p>
 
                 <label className="upload-box js-upload-box">
-                  <div className="upload-icon">📷</div>
+                  <div className="upload-icon"><Camera size={22} /></div>
                   <div className="upload-title">{photos.length ? "Add More Photos" : "Select Photos"}</div>
                   <div className="upload-subtitle">JPG, JPEG or PNG · Max 10 MB · Up to {MAX_PHOTOS} photos</div>
                   <input
@@ -287,7 +288,7 @@ export default function ActivityDashboard({ config }: Props) {
                     value={location}
                   />
                   <button type="button" className="location-btn" onClick={useMyLocation} disabled={locating}>
-                    📍 {locating ? "Getting Location…" : "Get Location"}
+                    <MapPin size={14} /> {locating ? "Getting Location…" : "Get Location"}
                   </button>
                 </div>
                 <div className={`location-status${locationError ? " error" : ""}`}>{locationStatus}</div>
@@ -313,7 +314,7 @@ export default function ActivityDashboard({ config }: Props) {
               </div>
 
               <div className="verification-info">
-                <div className="verification-icon">✨</div>
+                <div className="verification-icon"><ShieldCheck size={20} /></div>
                 <div>
                   <h3>AI Verification</h3>
                   <p>
@@ -331,7 +332,7 @@ export default function ActivityDashboard({ config }: Props) {
                 {submitting ? <span className="kc-spin">⟳</span> : null}
               </button>
 
-              <p className="secure-note">🔒 Your submission is securely processed for Karma verification.</p>
+              <p className="secure-note"><Lock size={12} /> Your submission is securely processed for Karma verification.</p>
               </div>
             </form>
           </div>
@@ -345,7 +346,7 @@ export default function ActivityDashboard({ config }: Props) {
           <h2>Karma Submitted!</h2>
           <p>Your activity has been submitted and is now awaiting verification.</p>
           <div className="verification-points">
-            <span>✨</span>
+            <span><Sparkles size={16} /></span>
             <strong>+{successPoints ?? active.points} Mudrā</strong>
             <small>Status: Pending Verification</small>
           </div>

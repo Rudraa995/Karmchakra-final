@@ -66,6 +66,29 @@ export default function DashboardSettingsPage() {
       // Corrupt prefs — keep the defaults.
     }
 
+    // Server-side preferences are the source of truth (synced across
+    // devices); the localStorage copy above is just the offline cache.
+    if (getToken()) {
+      apiRequest<Partial<Record<NotificationKey, boolean>>>(
+        `${API_BASE_URL}/api/auth/preferences`,
+        { headers: { Accept: "application/json" } },
+      )
+        .then((serverPrefs) => {
+          setNotifications((current) => {
+            const next = { ...current, ...serverPrefs };
+            try {
+              localStorage.setItem(prefsKey, JSON.stringify(next));
+            } catch {
+              // Cache is best-effort only.
+            }
+            return next;
+          });
+        })
+        .catch(() => {
+          // Backend unreachable — local prefs/defaults stay in effect.
+        });
+    }
+
     const expiresAt = getSessionExpiresAt();
     const expiryText = expiresAt
       ? ` This session expires on ${new Date(expiresAt).toLocaleString([], {
@@ -133,6 +156,16 @@ export default function DashboardSettingsPage() {
         localStorage.setItem(prefsKey, JSON.stringify(next));
       } catch {
         // Storage full/unavailable — toggle still applies for this visit.
+      }
+      // Persist on the server too (best-effort; local cache already saved).
+      if (getToken()) {
+        void apiRequest(`${API_BASE_URL}/api/auth/preferences`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ [key]: next[key] }),
+        }).catch(() => {
+          // Offline/backend down — will retry on the next toggle.
+        });
       }
       return next;
     });

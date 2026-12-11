@@ -14,6 +14,7 @@ import {
   getToken,
 } from "@/lib/api";
 import { formatNumber } from "@/lib/dashboard";
+import KarmaIcon from "@/components/karma-icon";
 import "@/styles/karma-log.css";
 
 export type KarmaLogSection = {
@@ -175,7 +176,11 @@ export default function KarmaLogLayout({
               className={`sidebar-item${section.id === activeSection ? " active" : ""}`}
               onClick={() => select(section.id)}
             >
-              {section.icon ? <span className="sidebar-icon">{section.icon}</span> : null}
+              {section.icon ? (
+                <span className="sidebar-icon">
+                  <KarmaIcon icon={section.icon} size={17} />
+                </span>
+              ) : null}
               {section.label}
             </button>
           ))}

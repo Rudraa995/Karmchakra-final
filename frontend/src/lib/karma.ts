@@ -16,7 +16,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma for Nature",
     action: "Tree Plantation Drive",
     points: 100,
-    icon: "🌱",
+    icon: "sprout",
     tone: "green",
     description:
       "Prakriti Karma honors every action taken to protect, restore or nurture the natural world — from planting trees to reducing waste in daily life.",
@@ -27,7 +27,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma for All Living Beings",
     action: "Street Animal Care",
     points: 90,
-    icon: "🐾",
+    icon: "paw",
     tone: "teal",
     description:
       "Jeeva Karma recognizes compassion shown to animals and all living creatures who share our world.",
@@ -38,7 +38,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma of Protection",
     action: "Community Safety Watch",
     points: 110,
-    icon: "🛡️",
+    icon: "shield",
     tone: "blue",
     description:
       "Suraksha Karma is earned by keeping others safe — from neighbourhood watch efforts to speaking up against harm.",
@@ -49,7 +49,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma for Society",
     action: "Clean Public Space",
     points: 80,
-    icon: "🏛️",
+    icon: "landmark",
     tone: "purple",
     description:
       "Samaj Karma rewards contributions to shared public life — clean spaces, civic participation, and community upkeep.",
@@ -60,7 +60,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma of Health & Life",
     action: "Blood Donation",
     points: 150,
-    icon: "❤️",
+    icon: "heart-pulse",
     tone: "rose",
     description:
       "Arogya Karma honors actions that protect health and save lives, from blood donation to caring for the sick.",
@@ -71,7 +71,7 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
     subtitle: "Karma of Knowledge",
     action: "Teach an Underprivileged Child",
     points: 130,
-    icon: "📚",
+    icon: "book-open",
     tone: "indigo",
     description:
       "Vidya Karma celebrates the sharing of knowledge — teaching, mentoring, and opening doors through education.",
@@ -79,12 +79,12 @@ export const KARMA_DOMAINS: KarmaDomain[] = [
 ];
 
 export const COLLECTIVE_IMPACT = [
-  { icon: "🌳", value: 126, suffix: "", label: "Trees Planted" },
-  { icon: "🍲", value: 480, suffix: "", label: "Meals Served" },
-  { icon: "🐕", value: 62, suffix: "", label: "Animals Helped" },
-  { icon: "📖", value: 104, suffix: "", label: "Hours Taught" },
-  { icon: "🌍", value: 2.4, suffix: " t", label: "CO₂ Offset" },
-  { icon: "✨", value: 1320, suffix: "", label: "Lives Touched" },
+  { icon: "tree-pine", value: 126, suffix: "", label: "Trees Planted" },
+  { icon: "utensils", value: 480, suffix: "", label: "Meals Served" },
+  { icon: "dog", value: 62, suffix: "", label: "Animals Helped" },
+  { icon: "graduation-cap", value: 104, suffix: "", label: "Hours Taught" },
+  { icon: "globe", value: 2.4, suffix: " t", label: "CO₂ Offset" },
+  { icon: "heart-handshake", value: 1320, suffix: "", label: "Lives Touched" },
 ];
 
 export function getKarmaDomain(id: string | undefined | null): KarmaDomain | undefined {

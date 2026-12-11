@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { KARMA_DOMAINS } from "@/lib/karma";
+import KarmaIcon from "@/components/karma-icon";
 import { clearSession } from "@/lib/api";
 
 type SidebarProps = {
@@ -134,7 +135,11 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                   className={`dash-nav-link${isActive(item.href) ? " active" : ""}`}
                   onClick={onClose}
                 >
-                  {Icon ? <Icon /> : <span className="dash-nav-emoji">{item.emoji}</span>}
+                  {Icon ? <Icon /> : (
+                    <span className="dash-nav-emoji">
+                      <KarmaIcon icon={item.emoji ?? "sprout"} size={17} />
+                    </span>
+                  )}
                   {item.label}
                 </Link>
               );

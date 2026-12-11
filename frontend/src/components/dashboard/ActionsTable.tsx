@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { KarmaAction } from "@/lib/dashboard";
+import KarmaIcon from "@/components/karma-icon";
 import { formatDate, formatNumber, getKarmaTheme } from "@/lib/dashboard";
 import EmptyState from "./EmptyState";
 import StatusBadge from "./StatusBadge";
@@ -22,7 +23,7 @@ export default function ActionsTable({
   if (!actions.length) {
     return (
       <EmptyState
-        icon="🌱"
+        icon={<KarmaIcon icon="sprout" size={20} />}
         title={emptyTitle}
         description={emptyDescription}
         action={emptyAction}
@@ -54,7 +55,9 @@ export default function ActionsTable({
                       className={`dash-karma-mini-name tone-${theme.tone}`}
                       style={{ textDecoration: "none" }}
                     >
-                      <span className="dash-karma-mini-icon">{theme.icon}</span>
+                      <span className="dash-karma-mini-icon">
+                        <KarmaIcon icon={theme.icon} size={15} />
+                      </span>
                       <span>{theme.name.replace(" Karma", "")}</span>
                     </Link>
                   </td>

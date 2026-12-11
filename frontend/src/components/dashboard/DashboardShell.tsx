@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { TriangleAlert } from "lucide-react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 import {
@@ -85,7 +86,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           {state === "error" ? (
             <>
               <div className="dash-empty-icon" style={{ margin: "0 auto 12px" }}>
-                ⚠
+                <TriangleAlert size={20} />
               </div>
               <h2
                 style={{
