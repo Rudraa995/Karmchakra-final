@@ -112,6 +112,14 @@ def validate_coordinates(
         )
 
 
+def _awarded_points(record) -> int:
+    """Points only count once the submission is AI-verified."""
+    status = str(getattr(record, "status", "") or "").lower()
+    if "verif" in status or status == "approved":
+        return int(record.karma_points or 0)
+    return 0
+
+
 def feed_to_response(record: FeedAnimalSubmission):
     return {
         "id": record.id,
@@ -458,7 +466,7 @@ def get_animal_history(
                 location=record.location,
                 details=record.description,
                 status=record.status,
-                karma_points=record.karma_points,
+                karma_points=_awarded_points(record),
                 evidence_paths=json.loads(record.evidence_paths)
             )
         )
@@ -473,7 +481,7 @@ def get_animal_history(
                 location=record.location,
                 details=record.description,
                 status=record.status,
-                karma_points=record.karma_points,
+                karma_points=_awarded_points(record),
                 evidence_paths=[record.photo_path]
             )
         )
@@ -488,7 +496,7 @@ def get_animal_history(
                 location=record.location,
                 details=record.details,
                 status=record.status,
-                karma_points=record.karma_points,
+                karma_points=_awarded_points(record),
                 evidence_paths=[record.photo_path]
             )
         )

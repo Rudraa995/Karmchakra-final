@@ -17,13 +17,15 @@ DASHBOARD_DOMAINS = ["prakriti", "jeeva", "suraksha", "samaj", "arogya", "vidya"
 LEVEL_SIZE = 1000
 
 # One round-trip to Supabase for every karma source of the logged-in user.
+# Points are awarded ONLY for AI-verified submissions: pending/unverified
+# rows contribute 0 Mudra everywhere (summary, score, public stats).
 ACTIONS_SQL = text(
     """
     SELECT 'tree-' || t.id AS id,
            'prakriti' AS domain,
            'Planted ' || t.tree_name AS title,
            t.created_at AS created_at,
-           :tree_points AS mudra,
+           CASE WHEN lower(t.status) LIKE '%verif%' THEN :tree_points ELSE 0 END AS mudra,
            t.status AS status,
            t.location AS detail
     FROM tree_submissions t
@@ -47,7 +49,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Fed a ' || f.animal_type,
            f.created_at,
-           f.karma_points,
+           CASE WHEN lower(f.status) LIKE '%verif%' THEN f.karma_points ELSE 0 END,
            f.status,
            f.location
     FROM feed_animal_submissions f
@@ -59,7 +61,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Rescue & Report',
            r.created_at,
-           r.karma_points,
+           CASE WHEN lower(r.status) LIKE '%verif%' THEN r.karma_points ELSE 0 END,
            r.status,
            r.location
     FROM rescue_reports r
@@ -71,7 +73,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Adoption help: ' || a.animal_name,
            a.created_at,
-           a.karma_points,
+           CASE WHEN lower(a.status) LIKE '%verif%' THEN a.karma_points ELSE 0 END,
            a.status,
            a.location
     FROM adoption_help_submissions a
@@ -83,7 +85,7 @@ ACTIONS_SQL = text(
            k.domain,
            k.title,
            k.created_at,
-           k.karma_points,
+           CASE WHEN lower(k.status) LIKE '%verif%' THEN k.karma_points ELSE 0 END,
            k.status,
            k.location
     FROM karma_submissions k
@@ -174,11 +176,11 @@ def _build_monthly(actions: list[dict]) -> list[dict]:
 SCORE_SQL = text(
     """
     SELECT
-        COALESCE((SELECT COUNT(*) * :tree_points FROM tree_submissions WHERE user_id = :uid), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions WHERE user_id = :uid), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM rescue_reports WHERE user_id = :uid), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions WHERE user_id = :uid), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM karma_submissions WHERE user_id = :uid), 0)
+        COALESCE((SELECT COUNT(*) * :tree_points FROM tree_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM rescue_reports WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM karma_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
     """
 )
 

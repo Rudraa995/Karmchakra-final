@@ -111,11 +111,11 @@ STATS_SQL = text(
         + (SELECT COUNT(*) FROM rescue_reports WHERE lower(status) LIKE '%verif%')
         + (SELECT COUNT(*) FROM adoption_help_submissions WHERE lower(status) LIKE '%verif%')
         + (SELECT COUNT(*) FROM karma_submissions WHERE lower(status) LIKE '%verif%') AS verified,
-      (SELECT COUNT(*) * :tree_points FROM tree_submissions)
-        + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions), 0)
-        + COALESCE((SELECT SUM(karma_points) FROM rescue_reports), 0)
-        + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions), 0)
-        + COALESCE((SELECT SUM(karma_points) FROM karma_submissions), 0) AS total_mudra
+      (SELECT COUNT(*) * :tree_points FROM tree_submissions WHERE lower(status) LIKE '%verif%')
+        + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions WHERE lower(status) LIKE '%verif%'), 0)
+        + COALESCE((SELECT SUM(karma_points) FROM rescue_reports WHERE lower(status) LIKE '%verif%'), 0)
+        + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions WHERE lower(status) LIKE '%verif%'), 0)
+        + COALESCE((SELECT SUM(karma_points) FROM karma_submissions WHERE lower(status) LIKE '%verif%'), 0) AS total_mudra
     """
 )
 
