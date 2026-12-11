@@ -414,6 +414,88 @@
 }
 
 
+/* ---------- Photo attach ---------- */
+
+.karmguru-page .composer {
+    padding-left: 8px;
+}
+
+.karmguru-page .attach {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 204, 5, .1);
+    border: 1px solid var(--line);
+    color: var(--amber-2);
+    transition: .2s;
+}
+
+.karmguru-page .attach:hover:not(:disabled) {
+    background: rgba(255, 204, 5, .2);
+    transform: translateY(-1px);
+}
+
+.karmguru-page .attach:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.karmguru-page .msg-photo {
+    display: block;
+    max-width: 240px;
+    max-height: 200px;
+    width: auto;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    object-fit: cover;
+}
+
+.karmguru-page .pending-photo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(0, 8, 20, .35);
+    font: 400 .8rem var(--sans);
+    color: var(--amber-2);
+}
+
+.karmguru-page .pending-photo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, .18);
+}
+
+.karmguru-page .pending-photo-remove {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 204, 5, .12);
+    color: var(--cream);
+}
+
+.karmguru-page .attach-error {
+    margin: 0 0 10px;
+    font-size: .8rem;
+    color: #ff9d8a;
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 900px) {

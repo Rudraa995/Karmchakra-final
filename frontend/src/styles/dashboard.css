@@ -1491,6 +1491,85 @@
   cursor: not-allowed;
 }
 
+/* Photo attach (Karma Guru) */
+
+.dash-composer {
+  padding-left: 6px;
+}
+
+.dash-attach {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid var(--dash-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dash-attach:hover:not(:disabled) {
+  border-color: var(--dash-border-strong);
+  background: rgba(255, 210, 8, 0.08);
+}
+
+.dash-attach:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.dash-msg-photo {
+  display: block;
+  max-width: 220px;
+  max-height: 180px;
+  width: auto;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  object-fit: cover;
+}
+
+.dash-pending-photo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  padding: 5px 9px;
+  border: 1px solid var(--dash-border);
+  border-radius: 11px;
+  background: var(--dash-surface-2);
+  color: var(--dash-muted);
+  font-size: 11px;
+}
+
+.dash-pending-photo img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.dash-pending-photo-remove {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 210, 8, 0.12);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.dash-attach-error {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: #ff9d8a;
+}
+
 /* Mini chat widget */
 
 .dash-chat-mini {

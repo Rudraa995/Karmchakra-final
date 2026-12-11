@@ -74,12 +74,42 @@ function weekPlanReply(name?: string): string {
   return `${who}aek saru 7-day plan:\n${WEEK_PLAN.map((item, i) => `${i + 1}. ${item}`).join("\n")}\nDaily aek nanu verifiable deed — photo + GPS sathe submit karo.`;
 }
 
-export function buildFallbackReply(
+/**
+ * Photo guidance used only when the live vision model is unavailable
+ * (no key / provider down / free-tier limit). It must never pretend to
+ * have seen the photo — it gives the honest submission checklist instead.
+ */
+function buildPhotoFallbackReply(
   message: string,
   context: GuruUserContext | null,
 ): string {
+  const domain = domainFromText(message.toLowerCase());
+  const label = domain ? DOMAIN_LABEL[domain] : null;
+  const name = context?.user.name.split(" ")[0];
+  const who = name ? `${name}, ` : "";
+
+  return (
+    `${who}photo malyo chhe, pan atyare hu eni andar jovi shakto nathi — ` +
+    `thodu pacchi pachhu mokljo, hu dhyaan thi joi ne kahish ke enma su chhe. ` +
+    `Tya sudhi, submission mate photo aavo hovo joiye:\n` +
+    `1. Whole subject frame ma — plant/animal/person aakho dekhaay, action pan dekhaay\n` +
+    `2. Divas-na prakash ma, clear ane steady (blur na hoy)\n` +
+    `3. Sahi karma select karo${label ? ` — aa photo ${label} mate hovu joiye` : ""}; photo sathe GPS location ${label ? `ane` : `ane tunku description pan mukjo`}\n` +
+    `Screenshot no photo na moklso — original photo j saru proof rahe chhe.`
+  );
+}
+
+export function buildFallbackReply(
+  message: string,
+  context: GuruUserContext | null,
+  hasImage = false,
+): string {
   const text = message.trim();
   const lower = text.toLowerCase();
+
+  if (hasImage) {
+    return buildPhotoFallbackReply(text, context);
+  }
 
   if (!context) {
     if (PRIVATE_HINTS.test(lower) && /(mara|mari|mane|my|mera|meri|mudra|level|pending|verified|recent|progress|score)/i.test(lower)) {

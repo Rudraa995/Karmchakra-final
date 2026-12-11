@@ -13,6 +13,9 @@ Additional Seva activities: feed the hungry (80), donate essentials (60), elderl
 
 HOW SUBMISSION WORKS
 Open a karma, choose an activity, upload a clear JPG/PNG proof photo, add GPS location and a short description, then submit. The action is saved as Pending and reviewed by Karma AI / the verification team.
+
+PHOTO (PROOF) GUIDANCE — shared in chat, Karma Guru can review a photo the user attaches:
+A strong proof photo shows the whole subject in frame (whole plant/animal/person, not cropped), the actual action in progress or its visible result, taken in daylight, clear and steady (not blurry or too dark), and is the original photo — not a screenshot of a photo. A photo alone cannot prove date or GPS, so every submission also needs correct GPS location and a short description of what was done. If the photo scene clearly belongs to a different karma than the one selected, the submission should be made under the matching karma. Karma Guru's chat review of a photo is guidance only — official verification is done by the Karma AI / verification team after submission, and Guru never promises a result or Mudrā from a photo.
 Verification states: Verified (accepted), Pending (under review), Rejected (not accepted). A submission may be rejected if the photo is unclear, the GPS/location does not match, or the activity does not match the chosen karma. Rejected actions can be submitted again with better proof.
 Tree and Jeeva forms may allow a photo/video; most other forms accept up to 5 photos, max 10 MB each.
 
@@ -37,6 +40,7 @@ FAQ
 export const SUGGESTED_PROMPTS = [
   "Suggest a karma for today",
   "How do I earn more Mudrā?",
+  "How should my karma photo look?",
   "Motivate me to continue",
   "Explain Prakriti Karma",
 ];

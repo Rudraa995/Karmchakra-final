@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { ImagePlus, X } from "lucide-react";
 import { getSavedUser } from "@/lib/api";
+import { prepareChatImage } from "@/lib/chatbot/image";
 import { SUGGESTED_PROMPTS } from "@/lib/chatbot/knowledge";
 import { streamGuruReply } from "@/lib/guru-client";
 
-type Message = { id: number; who: "guru" | "user"; text: string };
+type Message = {
+  id: number;
+  who: "guru" | "user";
+  text: string;
+  imageUrl?: string;
+};
 
 const GURU_IMAGE = "/assets/rishi.png";
 
@@ -16,7 +23,10 @@ export default function KarmaGuruChat() {
   const [typing, setTyping] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [name, setName] = useState("friend");
+  const [pendingImage, setPendingImage] = useState<string | null>(null);
+  const [imageError, setImageError] = useState("");
   const messageBox = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const nextId = useRef(1);
 
   const welcomeText = () =>
@@ -35,20 +45,43 @@ export default function KarmaGuruChat() {
     }
   }, [messages, typing]);
 
-  const send = async (raw: string) => {
-    const text = raw.trim();
-    if (!text || typing) return;
+  const handlePhotoPick = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setImageError("");
+    try {
+      setPendingImage(await prepareChatImage(file));
+    } catch (error) {
+      setImageError((error as Error).message);
+    }
+  };
 
-    const userMessage: Message = { id: nextId.current++, who: "user", text };
+  const send = async (raw: string, withPhoto = false) => {
+    const text = raw.trim();
+    const imageUrl = withPhoto ? pendingImage : null;
+    if ((!text && !imageUrl) || typing) return;
+
+    const userMessage: Message = {
+      id: nextId.current++,
+      who: "user",
+      text,
+      ...(imageUrl ? { imageUrl } : {}),
+    };
     const history = [...messages, userMessage]
       .map((message) => ({
         role: message.who === "user" ? ("user" as const) : ("assistant" as const),
         content: message.text,
+        ...(message.who === "user" && message.imageUrl
+          ? { imageUrl: message.imageUrl }
+          : {}),
       }))
       .slice(-10);
 
     setMessages((current) => [...current, userMessage]);
     setInput("");
+    setPendingImage(null);
+    setImageError("");
     setTyping(true);
 
     const botId = nextId.current++;
@@ -99,12 +132,14 @@ export default function KarmaGuruChat() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    send(input);
+    send(input, true);
   };
 
   const reset = () => {
     setMessages([{ id: nextId.current++, who: "guru", text: welcomeText() }]);
     setInput("");
+    setPendingImage(null);
+    setImageError("");
     setTyping(false);
   };
 
@@ -156,7 +191,17 @@ export default function KarmaGuruChat() {
                     style={!imageFailed ? { backgroundImage: `url('${GURU_IMAGE}')` } : undefined}
                   />
                 ) : null}
-                <div className="bubble">{message.text}</div>
+                <div className="bubble">
+                  {message.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className="msg-photo"
+                      src={message.imageUrl}
+                      alt="Photo you shared with Karma Guru"
+                    />
+                  ) : null}
+                  {message.text}
+                </div>
               </div>
             ))}
 
@@ -184,11 +229,45 @@ export default function KarmaGuruChat() {
               ))}
             </div>
 
+            {pendingImage ? (
+              <div className="pending-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={pendingImage} alt="Attached karma photo" />
+                <span>Photo attached — Guru will review it</span>
+                <button
+                  type="button"
+                  className="pending-photo-remove"
+                  aria-label="Remove photo"
+                  onClick={() => setPendingImage(null)}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            ) : null}
+            {imageError ? <p className="attach-error">{imageError}</p> : null}
+
             <form className="composer" onSubmit={handleSubmit} autoComplete="off">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                onChange={handlePhotoPick}
+              />
+              <button
+                type="button"
+                className="attach"
+                title="Attach a karma photo for review"
+                aria-label="Attach a photo"
+                disabled={typing}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <ImagePlus size={19} />
+              </button>
               <input
                 type="text"
                 value={input}
-                placeholder="Ask Karma Guru for guidance..."
+                placeholder="Ask Karma Guru, or attach a karma photo…"
                 maxLength={500}
                 aria-label="Your message"
                 onChange={(event) => setInput(event.target.value)}
