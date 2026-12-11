@@ -13,6 +13,7 @@ from ..services import image_intake
 from ..services.image_metadata import extract_image_facts
 from ..services.rate_limit import tree_submit_limiter
 from ..services.verification import verify_tree_submission
+from ..services.photo_verification import FakePhotoError, enforce_real_photo
 from .auth import get_current_user
 
 
@@ -113,6 +114,15 @@ async def submit_tree(
                 detail="Submission failed verification."
             )
 
+        # AI proof check: AI-generated photos are rejected with no points.
+        try:
+            photo_status = await enforce_real_photo(
+                [saved.display_file],
+                f"tree plantation of {tree_name}",
+            )
+        except FakePhotoError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+
         # 10. Create database record
         tree = TreeSubmission(
             user_id=current_user.id,  # who submitted this tree
@@ -122,7 +132,7 @@ async def submit_tree(
             longitude=longitude,
             description=description,
             photo_path=saved.display_url_path,
-            status="pending"
+            status=photo_status
         )
 
         # 11. Save record to database

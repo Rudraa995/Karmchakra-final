@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import EmergencyReport
 from ..auth_models import Registration
+from ..services.photo_verification import FakePhotoError, enforce_real_photo
 from .auth import get_current_user
 
 
@@ -155,6 +156,15 @@ async def create_emergency(
         with open(file_path, "wb") as file:
             file.write(file_data)
 
+        # 9b. AI proof check: AI-generated photos are rejected, no points.
+        try:
+            photo_status = await enforce_real_photo(
+                [file_path],
+                f"emergency report: {incident_type}",
+            )
+        except FakePhotoError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+
         # 10. Create database record
         emergency = EmergencyReport(
             user_id=current_user.id,
@@ -164,7 +174,7 @@ async def create_emergency(
             latitude=latitude,
             longitude=longitude,
             description=description,
-            status="pending"
+            status=photo_status
         )
 
         # 11. Save to database
@@ -174,6 +184,15 @@ async def create_emergency(
 
         # 12. Return saved record
         return emergency
+
+    except HTTPException:
+
+        db.rollback()
+
+        if os.path.exists(file_path):
+            os.remove(file_path)
+
+        raise
 
     except Exception:
 

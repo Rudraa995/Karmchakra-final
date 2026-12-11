@@ -34,6 +34,21 @@ def temp_upload_folders(monkeypatch, tmp_path):
     monkeypatch.setattr(image_intake, "PUBLIC_UPLOAD_ROOT", str(tmp_path / "public"))
     monkeypatch.setattr(image_intake, "PRIVATE_UPLOAD_ROOT", str(tmp_path / "private"))
     os.environ["RATE_LIMIT_DISABLED"] = "1"
+
+    # Tests must never call the live vision AI: stub the photo gate to the
+    # "unknown" outcome (submission proceeds as pending) in every route.
+    async def _fake_enforce(file_paths, hint):
+        return "pending"
+
+    for module_name in (
+        "app.routes.tree",
+        "app.routes.emergency",
+        "app.routes.animal",
+        "app.routes.karma",
+    ):
+        module = __import__(module_name, fromlist=["enforce_real_photo"])
+        monkeypatch.setattr(module, "enforce_real_photo", _fake_enforce, raising=False)
+
     yield tmp_path
 
 

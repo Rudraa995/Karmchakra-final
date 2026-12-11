@@ -27,6 +27,7 @@ from ..schemas import (
     AnimalHistoryItem,
     AnimalHistoryResponse
 )
+from ..services.photo_verification import FakePhotoError, enforce_real_photo
 from .auth import get_current_user
 
 router = APIRouter(
@@ -172,6 +173,19 @@ async def submit_feed_activity(
             )
             saved_paths.append(path)
 
+        # AI proof check on image evidence (videos are skipped).
+        try:
+            photo_status = await enforce_real_photo(
+                [
+                    str(UPLOAD_DIR / Path(path).name)
+                    for path in saved_paths
+                    if not path.lower().endswith(".mp4")
+                ],
+                f"feeding a {animal_type}",
+            )
+        except FakePhotoError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+
         record = FeedAnimalSubmission(
             user_id=current_user.id,
             evidence_paths=json.dumps(saved_paths),
@@ -180,7 +194,7 @@ async def submit_feed_activity(
             longitude=longitude,
             animal_type=animal_type,
             description=description,
-            status="pending",
+            status=photo_status,
             karma_points=10
         )
 
@@ -250,6 +264,14 @@ async def submit_rescue_report(
             MAX_IMAGE_SIZE
         )
 
+        try:
+            photo_status = await enforce_real_photo(
+                [str(UPLOAD_DIR / Path(saved_path).name)],
+                f"rescue report: {description[:80]}",
+            )
+        except FakePhotoError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+
         record = RescueReport(
             user_id=current_user.id,
             photo_path=saved_path,
@@ -258,7 +280,7 @@ async def submit_rescue_report(
             longitude=longitude,
             description=description,
             priority=priority,
-            status="pending",
+            status=photo_status,
             karma_points=10
         )
 
@@ -332,6 +354,14 @@ async def submit_adoption_help(
             MAX_IMAGE_SIZE
         )
 
+        try:
+            photo_status = await enforce_real_photo(
+                [str(UPLOAD_DIR / Path(saved_path).name)],
+                f"adoption help listing for {animal_name}",
+            )
+        except FakePhotoError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+
         record = AdoptionHelpSubmission(
             user_id=current_user.id,
             photo_path=saved_path,
@@ -344,7 +374,7 @@ async def submit_adoption_help(
             longitude=longitude,
             details=details,
             contact=contact,
-            status="pending",
+            status=photo_status,
             karma_points=20
         )
 

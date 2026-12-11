@@ -14,6 +14,7 @@ from ..services.image_intake import (
     remove_saved_image,
     save_uploaded_image,
 )
+from ..services.photo_verification import FakePhotoError, enforce_real_photo
 from .auth import get_current_user
 
 router = APIRouter(prefix="/api/karma", tags=["Karma"])
@@ -137,6 +138,13 @@ async def submit_karma(
             saved_images.append(saved)
             saved_paths.append(saved.display_url_path)
 
+        # AI proof check: AI-generated photos are rejected outright
+        # (nothing saved, no points); real photos are saved verified.
+        photo_status = await enforce_real_photo(
+            [saved.display_file for saved in saved_images],
+            f"{domain} karma: {title}",
+        )
+
         record = KarmaSubmission(
             user_id=current_user.id,
             domain=domain,
@@ -148,7 +156,7 @@ async def submit_karma(
             description=description,
             details_json=details,
             evidence_paths=json.dumps(saved_paths),
-            status="pending",
+            status=photo_status,
             karma_points=DOMAIN_POINTS[domain][activity_id],
         )
 
@@ -156,6 +164,12 @@ async def submit_karma(
         db.commit()
         db.refresh(record)
         return _row_to_dict(record)
+
+    except FakePhotoError as error:
+        db.rollback()
+        for saved in saved_images:
+            remove_saved_image(saved)
+        raise HTTPException(status_code=422, detail=str(error))
 
     except ImageRejected as error:
         db.rollback()
