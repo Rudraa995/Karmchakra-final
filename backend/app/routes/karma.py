@@ -81,7 +81,7 @@ def _row_to_dict(record: KarmaSubmission) -> dict:
         "status": record.status,
         "karma_points": record.karma_points,
         "evidence_paths": evidence,
-        "created_at": record.created_at.isoformat(),
+        "created_at": record.created_at.isoformat() if hasattr(record.created_at, "isoformat") else str(record.created_at),
     }
 
 
@@ -138,12 +138,46 @@ async def submit_karma(
             saved_images.append(saved)
             saved_paths.append(saved.display_url_path)
 
-        # AI proof check: AI-generated photos are rejected outright
-        # (nothing saved, no points); real photos are saved verified.
-        photo_status = await enforce_real_photo(
-            [saved.display_file for saved in saved_images],
-            f"{domain} karma: {title}",
-        )
+        # AI image verification (all 7 checks).
+        from ..services.ai_verification import verify_image
+        import os
+        verification = None
+        try:
+            # read the first saved image bytes from disk
+            first_path = saved_images[0].display_file
+            with open(first_path, "rb") as _f:
+                _data = _f.read()
+            # Use the ORIGINAL private file for metadata (better EXIF). Fall back to display.
+            orig_path = os.path.join("app", "private_uploads", "karma", os.path.basename(saved_images[0].display_file).replace(".jpg", saved_images[0].real_format.lower() if saved_images[0].real_format else ".jpg"))
+            if os.path.exists(orig_path):
+                with open(orig_path, "rb") as _f:
+                    _data = _f.read()
+            verification = await verify_image(
+                db=db,
+                user_id=current_user.id,
+                file_data=_data,
+                saved_image=saved_images[0],
+                claimed_activity=f"{domain} karma: {title}",
+                description=description,
+                category=domain,
+            )
+        except Exception as e:
+            print(f"AI verification failed: {e}")
+
+        if verification is not None and verification.get("reject"):
+            db.rollback()
+            for saved in saved_images:
+                remove_saved_image(saved)
+            raise HTTPException(status_code=422, detail=verification.get("reject_reason") or "Image rejected.")
+
+        if verification is not None:
+            # AI never auto-awards points: status stays "pending" until an administrator approves.
+            photo_status = "pending"
+        else:
+            photo_status = await enforce_real_photo(
+                [saved.display_file for saved in saved_images],
+                f"{domain} karma: {title}",
+            )
 
         record = KarmaSubmission(
             user_id=current_user.id,

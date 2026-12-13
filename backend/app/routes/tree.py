@@ -114,14 +114,28 @@ async def submit_tree(
                 detail="Submission failed verification."
             )
 
-        # AI proof check: AI-generated photos are rejected with no points.
+        # AI image verification (all 7 checks).
+        from ..services.ai_verification import verify_image
+        verification = None
         try:
-            photo_status = await enforce_real_photo(
-                [saved.display_file],
-                f"tree plantation of {tree_name}",
+            verification = await verify_image(
+                db=db,
+                user_id=current_user.id,
+                file_data=file_data,
+                saved_image=saved,
+                claimed_activity=f"tree plantation of {tree_name}",
+                description=description,
+                category="prakriti",
             )
-        except FakePhotoError as error:
-            raise HTTPException(status_code=422, detail=str(error))
+        except Exception as error:
+            print(f"AI verification failed: {error}")
+
+        if verification is not None and verification.get("reject"):
+            remove_saved_image(saved)
+            raise HTTPException(status_code=422, detail=verification.get("reject_reason") or "Image rejected.")
+
+        # AI never auto-awards points: status stays "pending" until an administrator approves.
+        photo_status = "pending"
 
         # 10. Create database record
         tree = TreeSubmission(
@@ -141,6 +155,10 @@ async def submit_tree(
 
         # 11b. Save facts + fingerprints of the photo (Phase 3). Never blocks the upload.
         facts = extract_image_facts(file_data)
+        extra = {"notes": facts.notes if hasattr(facts, "notes") else []}
+        if verification is not None:
+            extra["verification"] = verification
+        import json as _json
         db.add(ImageAsset(
             tree_submission_id=tree.id,
             user_id=current_user.id,
@@ -160,7 +178,7 @@ async def submit_tree(
             exif_gps_lat=facts.exif_gps_lat,
             exif_gps_lon=facts.exif_gps_lon,
             c2pa_marker=facts.c2pa_marker,
-            extra_json=facts.extra_json(),
+            extra_json=_json.dumps(extra),
         ))
         db.commit()
         db.refresh(tree)

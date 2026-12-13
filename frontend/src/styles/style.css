@@ -1,13 +1,13 @@
 :root {
-    --bg: #000814;
-    --bg-soft: #001d3d;
-    --bg-alt: #00152e;
-    --brown: #003566;
-    --gold: #ffc300;
-    --gold-light: #ffd60a;
-    --orange: #ffd60a;
-    --cream: #eaf1ff;
-    --muted: #8fa3c2;
+    --bg: #100702;
+    --bg-soft: #1b0b03;
+    --bg-alt: #180a03;
+    --brown: #3a1806;
+    --gold: #d99812;
+    --gold-light: #f5c84b;
+    --orange: #ff9410;
+    --cream: #f4e8cf;
+    --muted: #a99a86;
     --border: rgba(255, 195, 0, 0.22);
     --border-strong: rgba(255, 214, 10, 0.5);
     --card-bg: rgba(255, 214, 10, 0.04);
@@ -15,13 +15,13 @@
     --radius-md: 16px;
     --ease: cubic-bezier(.22, .8, .3, 1);
     /* Brand palette */
-    --ink-black: #000814;
-    --prussian-blue: #001d3d;
-    --regal-navy: #003566;
-    --school-bus-yellow: #ffc300;
-    --palette-gold: #ffd60a;
+    --ink-black: #100702;
+    --prussian-blue: #1b0b03;
+    --regal-navy: #3a1806;
+    --school-bus-yellow: #d99812;
+    --palette-gold: #f5c84b;
     --tone-green: 84, 163, 96;
-    --tone-gold: 255, 195, 0;
+    --tone-gold: 217, 152, 18;
     --tone-teal: 39, 141, 137;
     --tone-blue: 55, 116, 199;
     --tone-purple: 121, 87, 176;
@@ -48,7 +48,7 @@ body {
 h1,
 h2,
 h3 {
-    font-family: "Fraunces", serif
+    font-family: "Open Sans", sans-serif
 }
 
 a {
@@ -82,7 +82,7 @@ a {
 }
 
 .kc-navbar--scrolled {
-    background: rgba(0, 10, 23, 0.92);
+    background: rgba(15, 9, 5, 0.92);
     border-bottom: 1px solid rgba(255, 206, 6, 0.14);
     backdrop-filter: blur(14px)
 }
@@ -95,8 +95,8 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #d9e4f8 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px
@@ -105,12 +105,12 @@ a {
 .brand-symbol {
     width: 32px;
     height: 32px;
-    color: #ffc300;
+    color: #d99812;
     flex-shrink: 0
 }
 
 .nav-link {
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     font-weight: 500;
     padding: 11px 16px !important;
@@ -119,7 +119,7 @@ a {
 
 .nav-link:hover,
 .nav-link.active {
-    color: #ffc300 !important
+    color: #d99812 !important
 }
 
 .nav-link.active {
@@ -132,15 +132,15 @@ a {
     border: 0;
     border-radius: 24px;
     padding: 11px 22px;
-    color: #000f21;
+    color: #1b0b03;
     font-weight: 700;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
     box-shadow: 0 7px 25px rgba(255, 201, 3, .18);
     transition: transform .25s ease, box-shadow .25s ease
 }
 
 .kc-join-btn:hover {
-    color: #000f21;
+    color: #1b0b03;
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(255, 201, 3, .28)
 }
@@ -150,7 +150,7 @@ a {
     min-height: 100vh;
     padding-top: 84px;
     overflow: hidden;
-    background: radial-gradient(circle at 76% 45%, rgba(49, 66, 90, .28), transparent 32%), radial-gradient(circle at 32% 34%, rgba(39, 53, 73, .18), transparent 34%), linear-gradient(110deg, #000a19 0%, #001d3d 45%, #000c1c 100%)
+    background: radial-gradient(circle at 76% 45%, rgba(102, 88, 75, .28), transparent 32%), radial-gradient(circle at 32% 34%, rgba(59, 40, 27, .18), transparent 34%), linear-gradient(110deg, #120702 0%, #1b0b03 45%, #180a03 100%)
 }
 
 .hero-section::before {
@@ -158,7 +158,7 @@ a {
     position: absolute;
     inset: 84px 0 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(0, 8, 20, .16), transparent 42%), radial-gradient(circle at 75% 49%, rgba(255, 204, 5, .05), transparent 25%)
+    background: linear-gradient(90deg, rgba(16, 7, 2, .16), transparent 42%), radial-gradient(circle at 75% 49%, rgba(255, 204, 5, .05), transparent 25%)
 }
 
 .hero-glow {
@@ -194,8 +194,8 @@ a {
     margin-bottom: 28px;
     border: 1px solid rgba(255, 206, 6, .7);
     border-radius: 25px;
-    color: #ffc300;
-    background: rgba(0, 19, 41, .36);
+    color: #d99812;
+    background: rgba(15, 9, 5, .36);
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 3px
@@ -208,7 +208,7 @@ a {
 
 .hero-copy h1 {
     margin: 0;
-    color: #dde7f9;
+    color: #f4e8cf;
     font-size: clamp(63.36px, 5.46vw, 95.04px);
     line-height: .86;
     font-weight: 500;
@@ -216,7 +216,7 @@ a {
 }
 
 .hero-copy h1 span {
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent
@@ -225,7 +225,7 @@ a {
 .hero-copy h2 {
     max-width: 690px;
     margin: 30px 0 22px;
-    color: #eaf1ff;
+    color: #f4e8cf;
     font-size: clamp(24.64px, 2.02vw, 36.96px);
     line-height: 1.12;
     font-weight: 600
@@ -234,7 +234,7 @@ a {
 .hero-description {
     max-width: 680px;
     margin: 0;
-    color: #a0aab9;
+    color: #bdb09c;
     font-size: 14.08px;
     line-height: 1.72
 }
@@ -257,15 +257,15 @@ a {
 }
 
 .kc-primary-btn {
-    color: #001023;
+    color: #201003;
     border: 0;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
     box-shadow: 0 13px 32px rgba(255, 201, 3, .17)
 }
 
 .kc-outline-btn {
-    color: #ffc300;
-    border: 1px solid #ffc300;
+    color: #d99812;
+    border: 1px solid #d99812;
     background: transparent
 }
 
@@ -275,13 +275,13 @@ a {
 }
 
 .kc-primary-btn:hover {
-    color: #001023;
+    color: #201003;
     box-shadow: 0 17px 40px rgba(255, 201, 3, .27)
 }
 
 .kc-outline-btn:hover {
-    color: #ffd60a;
-    border-color: #ffc300;
+    color: #f5c84b;
+    border-color: #d99812;
     background: rgba(255, 203, 4, .08)
 }
 
@@ -292,15 +292,15 @@ a {
 }
 
 .stat-number {
-    color: #dbe6f9;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: 26.4px;
     line-height: 1
 }
 
 .stat-label {
     margin-top: 8px;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px
@@ -316,7 +316,7 @@ a {
 
 .chakra-hint {
     margin: 0 0 18px;
-    color: #ffc300;
+    color: #d99812;
     font-size: 10.56px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -340,7 +340,7 @@ a {
     height: 58%;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 0 45px rgba(255, 240, 200, .14)
+    box-shadow: 0 0 45px rgba(244, 232, 207, .14)
 }
 
 .chakra-core-img {
@@ -375,27 +375,27 @@ a {
     justify-content: center;
     text-align: center;
     gap: 2px;
-    background: radial-gradient(circle at 40% 30%, #2d3d53, #001731 78%);
-    box-shadow: inset 0 0 0 1px rgba(255, 212, 42, .35), 0 0 30px rgba(0, 8, 20, .35);
+    background: radial-gradient(circle at 40% 30%, #3a2308, #241103 78%);
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 42, .35), 0 0 30px rgba(16, 7, 2, .35);
     pointer-events: none
 }
 
 .chakra-center-symbol {
-    color: rgba(227, 236, 251, .55);
+    color: rgba(250, 250, 250, .55);
     font-size: clamp(12.32px, 1.41vw, 17.6px);
     margin-bottom: 4px
 }
 
 .chakra-center-number {
-    font-family: "Fraunces", serif;
-    color: #dce7f9;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: clamp(17.6px, 2.29vw, 29.92px);
     line-height: 1
 }
 
 .chakra-center-label {
     margin-top: 6px;
-    color: #ffd60a;
+    color: #f5c84b;
     font-size: clamp(8px, .7.92vw, 9.68px);
     font-weight: 600;
     letter-spacing: 2px
@@ -403,7 +403,7 @@ a {
 
 .chakra-center-level {
     margin-top: 4px;
-    color: #ffc300;
+    color: #d99812;
     font-size: clamp(9px, 0.88vw, 10.56px);
     font-weight: 600
 }
@@ -492,7 +492,7 @@ a {
     justify-content: center;
     font-size: 19.36px;
     background: rgba(var(--tone-rgb, var(--tone-gold)), .28);
-    box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .5), 0 10px 24px rgba(0, 8, 20, .35);
+    box-shadow: 0 0 0 1px rgba(var(--tone-rgb, var(--tone-gold)), .5), 0 10px 24px rgba(16, 7, 2, .35);
     transition: box-shadow .3s ease
 }
 
@@ -502,11 +502,11 @@ a {
 }
 
 .orbit-badge-label {
-    color: #e2ebfb;
+    color: #f4e8cf;
     font-size: 10.12px;
     font-weight: 600;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0, 8, 20, .7)
+    text-shadow: 0 2px 8px rgba(16, 7, 2, .7)
 }
 
 .tone-green {
@@ -544,7 +544,7 @@ a {
 }
 
 .section-kicker {
-    color: #ffc300;
+    color: #d99812;
     font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px
@@ -553,13 +553,13 @@ a {
 .section-heading h2 {
     margin: 14px 0 12px;
     font-size: clamp(29.92px, 3.52vw, 44px);
-    color: #d9e5f8;
+    color: #fafafa;
     font-weight: 600
 }
 
 .section-heading p {
     margin: 0;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 14.08px
 }
 
@@ -599,7 +599,7 @@ a {
 .karma-card:focus-visible {
     transform: translateY(-6px);
     border-color: var(--border-strong);
-    background: rgba(218, 229, 248, 0.06)
+    background: rgba(250, 250, 250, 0.06)
 }
 
 .karma-card-icon {
@@ -617,14 +617,14 @@ a {
 
 .karma-card-title {
     margin: 0 0 6px;
-    color: #e5edfc;
+    color: #f4e8cf;
     font-size: 19.36px;
     font-weight: 600
 }
 
 .karma-card-subtitle {
     margin: 0 0 16px;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 12.32px
 }
 
@@ -632,7 +632,7 @@ a {
     margin: 0;
     padding-top: 14px;
     border-top: 1px solid var(--border);
-    color: #ffc300;
+    color: #d99812;
     font-size: 11.44px;
     font-weight: 600
 }
@@ -655,7 +655,7 @@ a {
 .impact-panel h2 {
     margin: 0 0 40px;
     font-size: clamp(26.4px, 3.17vw, 36.96px);
-    color: #d9e5f8;
+    color: #fafafa;
     font-weight: 600
 }
 
@@ -672,15 +672,15 @@ a {
 }
 
 .impact-stat-value {
-    font-family: "Fraunces", serif;
-    color: #dce7f9;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: clamp(19.36px, 1.94vw, 26.4px);
     line-height: 1
 }
 
 .impact-stat-label {
     margin-top: 8px;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -703,11 +703,11 @@ a {
 .dummy-section h2 {
     margin: 14px 0;
     font-size: clamp(39.6px, 4.4vw, 66px);
-    color: #d9e5f8
+    color: #fafafa
 }
 
 .dummy-section p {
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 14.96px
 }
 
@@ -725,21 +725,21 @@ a {
 .footer-symbol {
     display: inline-block;
     margin-bottom: 18px;
-    color: #ffc300;
+    color: #d99812;
     font-size: 22.88px
 }
 
 .footer-tagline {
     margin: 0 0 8px;
-    font-family: "Fraunces", serif;
-    color: #e5edfc;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: clamp(17.6px, 2.11vw, 24.64px);
     font-weight: 600
 }
 
 .footer-caption {
     margin: 0;
-    color: #616c7c;
+    color: #776b5b;
     font-size: 11.44px;
     letter-spacing: .3px
 }
@@ -788,14 +788,14 @@ a {
 .karma-detail-card h1 {
     margin: 14px 0 18px;
     font-size: clamp(29.92px, 3.7vw, 42.24px);
-    color: #dde7f9;
+    color: #f4e8cf;
     font-weight: 600
 }
 
 .karma-detail-description {
     max-width: 560px;
     margin: 0 auto 32px;
-    color: #a0aab9;
+    color: #bdb09c;
     font-size: 14.08px;
     line-height: 1.72
 }
@@ -809,11 +809,11 @@ a {
     max-width: 360px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background: rgba(0, 8, 20, .15)
+    background: rgba(16, 7, 2, .15)
 }
 
 .karma-detail-action-label {
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -821,13 +821,13 @@ a {
 }
 
 .karma-detail-action-value {
-    color: #e5edfc;
+    color: #f4e8cf;
     font-size: 14.96px;
     font-weight: 600
 }
 
 .karma-detail-action-points {
-    color: #ffc300;
+    color: #d99812;
     font-size: 12.32px;
     font-weight: 600
 }
@@ -877,7 +877,7 @@ a {
         padding: 16px;
         border: 1px solid rgba(255, 207, 6, .12);
         border-radius: 18px;
-        background: rgba(0, 11, 27, .98)
+        background: rgba(15, 9, 5, .98)
     }
     .nav-link {
         padding: 10px 14px !important
@@ -1022,7 +1022,7 @@ a {
     font-size: 14.08px;
     font-weight: 600;
     margin-bottom: 6px;
-    color: #e5edfc
+    color: #f4e8cf
 }
 
 .form-label span {
@@ -1046,7 +1046,7 @@ a {
     padding: 32px 16px;
     cursor: pointer;
     text-align: center;
-    background: rgba(0, 8, 20, 0.15);
+    background: rgba(16, 7, 2, 0.15);
     transition: border-color 0.2s ease, background 0.2s ease
 }
 
@@ -1097,8 +1097,8 @@ a {
     height: 28px;
     border-radius: 50%;
     border: none;
-    background: rgba(0, 8, 20, 0.7);
-    color: #fff;
+    background: rgba(16, 7, 2, 0.7);
+    color: #ffffff;
     font-size: 15.84px;
     line-height: 1;
     cursor: pointer
@@ -1112,7 +1112,7 @@ a {
     font-size: 12.32px;
     font-family: inherit;
     outline: none;
-    background: rgba(0, 8, 20, 0.2);
+    background: rgba(16, 7, 2, 0.2);
     color: var(--cream);
     transition: border-color 0.2s ease
 }
@@ -1151,8 +1151,8 @@ a {
     padding: 12px 16px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #000f21;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #1b0b03;
     font-size: 11.44px;
     font-weight: 700;
     cursor: pointer;
@@ -1191,7 +1191,7 @@ a {
 .verification-info h3 {
     font-size: 12.32px;
     margin: 0 0 4px;
-    color: #e5edfc
+    color: #f4e8cf
 }
 
 .verification-info p {
@@ -1205,8 +1205,8 @@ a {
     padding: 15px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #001023;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #201003;
     font-size: 14.08px;
     font-weight: 700;
     cursor: pointer;
@@ -1299,7 +1299,7 @@ a {
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: clamp(36.96px, 5.28vw, 59.84px);
     font-weight: 700
 }
@@ -1322,14 +1322,14 @@ a {
     align-items: center;
     gap: 30px;
     padding: 35px;
-    border: 1px solid rgba(0, 8, 20, 0.08);
+    border: 1px solid rgba(16, 7, 2, 0.08);
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.75)
 }
 
 .seva-goal-main h2 {
     margin: 8px 0;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 33.44px
 }
 
@@ -1370,7 +1370,7 @@ a {
     align-items: center;
     gap: 18px;
     padding: 20px;
-    border: 1px solid rgba(0, 8, 20, 0.07);
+    border: 1px solid rgba(16, 7, 2, 0.07);
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.7)
 }
@@ -1407,7 +1407,7 @@ a {
 .seva-empty-history {
     padding: 30px;
     text-align: center;
-    border: 1px dashed rgba(0, 8, 20, 0.15);
+    border: 1px dashed rgba(16, 7, 2, 0.15);
     border-radius: 18px;
     opacity: 0.6
 }
@@ -1430,7 +1430,7 @@ a {
 
 .seva-activity-info h2 {
     margin: 10px 0 15px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 36.96px
 }
 
@@ -1504,7 +1504,7 @@ a {
     height: 28px;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 8, 20, 0.7);
+    background: rgba(16, 7, 2, 0.7);
     color: white;
     font-size: 17.6px;
     line-height: 1
@@ -1546,15 +1546,15 @@ a {
 }
 
  :root {
-    --bg: #000814;
-    --bg-soft: #001d3d;
-    --bg-alt: #00152e;
-    --brown: #003566;
-    --gold: #ffc300;
-    --gold-light: #ffd60a;
-    --orange: #ffd60a;
-    --cream: #eaf1ff;
-    --muted: #8fa3c2;
+    --bg: #100702;
+    --bg-soft: #1b0b03;
+    --bg-alt: #180a03;
+    --brown: #3a1806;
+    --gold: #d99812;
+    --gold-light: #f5c84b;
+    --orange: #ff9410;
+    --cream: #f4e8cf;
+    --muted: #a99a86;
     --border: rgba(255, 195, 0, 0.22);
     --border-strong: rgba(255, 214, 10, 0.5);
     --card-bg: rgba(255, 214, 10, 0.04);
@@ -1564,8 +1564,8 @@ a {
 
 html,
 body {
-    background: #000814 !important;
-    color: #eaf1ff !important
+    background: #100702 !important;
+    color: #f4e8cf !important
 }
 
 body {
@@ -1577,26 +1577,26 @@ section,
 header,
 footer,
 .container-fluid {
-    color: #eaf1ff
+    color: #f4e8cf
 }
 
 .seva-activity-hero {
     min-height: auto !important;
     padding: 130px 20px 70px !important;
-    background: radial-gradient( circle at 50% 15%, rgba(255, 207, 6, 0.10), transparent 35%), #000814 !important
+    background: radial-gradient( circle at 50% 15%, rgba(255, 207, 6, 0.10), transparent 35%), #100702 !important
 }
 
 .seva-back-link {
     display: inline-block;
     margin-bottom: 38px;
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-size: 12.32px;
     font-weight: 600;
     transition: 0.25s ease
 }
 
 .seva-back-link:hover {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     transform: translateX(-4px)
 }
 
@@ -1624,8 +1624,8 @@ footer,
 
 .seva-activity-header h1 {
     margin: 8px 0 12px !important;
-    color: #dde7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: clamp(38.72px, 5.28vw, 66.88px);
     line-height: 1;
     font-weight: 600
@@ -1634,14 +1634,14 @@ footer,
 .seva-activity-header p {
     max-width: 700px;
     margin: 0 !important;
-    color: #a0aab9 !important;
+    color: #bdb09c !important;
     font-size: 14.08px;
     line-height: 1.7
 }
 
 .seva-goal-section {
     padding: 20px 20px 80px !important;
-    background: #000814 !important
+    background: #100702 !important
 }
 
 .seva-goal-panel {
@@ -1654,21 +1654,21 @@ footer,
     gap: 30px;
     border: 1px solid rgba(255, 207, 6, 0.25);
     border-radius: 22px;
-    background: linear-gradient( 135deg, rgba(255, 207, 6, 0.09), rgba(218, 229, 248, 0.025)) !important;
-    box-shadow: 0 15px 45px rgba(0, 8, 20, 0.18)
+    background: linear-gradient( 135deg, rgba(255, 207, 6, 0.09), rgba(250, 250, 250, 0.025)) !important;
+    box-shadow: 0 15px 45px rgba(16, 7, 2, 0.18)
 }
 
 .seva-goal-main h2 {
     margin: 10px 0 !important;
-    color: #e5edfc !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: clamp(26.4px, 3.52vw, 38.72px);
     font-weight: 600
 }
 
 .seva-goal-main p {
     margin: 0 !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px
 }
 
@@ -1683,8 +1683,8 @@ footer,
 
 .seva-goal-points strong {
     display: block;
-    color: #dce7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 40.48px;
     line-height: 1
 }
@@ -1692,7 +1692,7 @@ footer,
 .seva-goal-points span {
     display: block;
     margin-top: 8px;
-    color: #7e93b0 !important;
+    color: #8eaa90 !important;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -1701,7 +1701,7 @@ footer,
 
 .seva-history-section {
     padding: 40px 20px 100px !important;
-    background: #000814 !important;
+    background: #100702 !important;
     border-top: 1px solid rgba(255, 207, 6, 0.12)
 }
 
@@ -1745,7 +1745,7 @@ footer,
 
 .seva-history-content h3 {
     margin: 0 0 5px !important;
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 12.32px;
     font-weight: 600
@@ -1753,12 +1753,12 @@ footer,
 
 .seva-history-content p {
     margin: 0 0 4px !important;
-    color: #7e93b0 !important;
+    color: #8eaa90 !important;
     font-size: 9.68px
 }
 
 .seva-history-content span {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-size: 9.68px;
     font-weight: 600
 }
@@ -1767,15 +1767,15 @@ footer,
     grid-column: 1 / -1;
     padding: 50px 20px;
     text-align: center;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     border: 1px dashed rgba(255, 207, 6, 0.25);
     border-radius: 18px;
-    background: rgba(218, 229, 248, 0.025)
+    background: rgba(250, 250, 250, 0.025)
 }
 
 .seva-activity-form-section {
     padding: 40px 20px 120px !important;
-    background: #000814 !important;
+    background: #100702 !important;
     border-top: 1px solid rgba(255, 207, 6, 0.12)
 }
 
@@ -1794,8 +1794,8 @@ footer,
 
 .seva-activity-info h2 {
     margin: 12px 0 14px !important;
-    color: #dde7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 36.96px;
     font-weight: 600
 }
@@ -1803,7 +1803,7 @@ footer,
 .seva-activity-info>p {
     max-width: 430px;
     margin: 0 0 25px !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     line-height: 1.7
 }
@@ -1823,13 +1823,13 @@ footer,
 }
 
 .seva-verification-box strong {
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-size: 12.32px
 }
 
 .seva-verification-box p {
     margin: 5px 0 0 !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 10.56px;
     line-height: 1.6
 }
@@ -1849,42 +1849,42 @@ footer,
 }
 
 .seva-activity-form-section .form-label {
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-size: 12.32px;
     font-weight: 600
 }
 
 .seva-activity-form-section .form-help {
-    color: #8fa3c2 !important
+    color: #a99a86 !important
 }
 
 .seva-activity-form-section .tree-input {
     width: 100%;
     padding: 13px 15px;
-    color: #eaf1ff !important;
-    background: rgba(0, 8, 20, 0.24) !important;
+    color: #f4e8cf !important;
+    background: rgba(16, 7, 2, 0.24) !important;
     border: 1px solid rgba(255, 195, 0, 0.22) !important;
     border-radius: 11px;
     outline: none
 }
 
 .seva-activity-form-section .tree-input::placeholder {
-    color: #616c7c !important
+    color: #776b5b !important
 }
 
 .seva-activity-form-section .tree-input:focus {
-    border-color: #ffc300 !important;
+    border-color: #d99812 !important;
     box-shadow: 0 0 0 3px rgba(255, 207, 6, 0.08)
 }
 
 .seva-activity-form-section select.tree-input {
-    color: #eaf1ff !important;
-    background-color: #00152e !important
+    color: #f4e8cf !important;
+    background-color: #180a03 !important
 }
 
 .seva-activity-form-section select.tree-input option {
-    color: #eaf1ff;
-    background: #00152e
+    color: #f4e8cf;
+    background: #180a03
 }
 
 .seva-photo-grid {
@@ -1900,7 +1900,7 @@ footer,
     overflow: hidden;
     border-radius: 13px;
     border: 1px solid rgba(255, 207, 6, 0.25);
-    background: #00152e
+    background: #180a03
 }
 
 .seva-photo-preview img {
@@ -1921,8 +1921,8 @@ footer,
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    color: #fff;
-    background: rgba(0, 8, 20, 0.75);
+    color: #ffffff;
+    background: rgba(16, 7, 2, 0.75);
     font-size: 15.84px;
     cursor: pointer
 }
@@ -1937,8 +1937,8 @@ footer,
     padding: 12px 18px;
     border: none;
     border-radius: 11px;
-    color: #001023 !important;
-    background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
+    color: #201003 !important;
+    background: linear-gradient( 135deg, #d99812, #d99812) !important;
     font-weight: 700;
     cursor: pointer
 }
@@ -1951,7 +1951,7 @@ footer,
 .character-count {
     margin-top: 5px;
     text-align: right;
-    color: #616c7c !important;
+    color: #776b5b !important;
     font-size: 9.68px
 }
 
@@ -1960,8 +1960,8 @@ footer,
     padding: 15px;
     border: none;
     border-radius: 30px;
-    color: #001023 !important;
-    background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
+    color: #201003 !important;
+    background: linear-gradient( 135deg, #d99812, #d99812) !important;
     font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
@@ -1981,13 +1981,13 @@ footer,
 .secure-note {
     margin-top: 13px;
     text-align: center;
-    color: #616c7c !important;
+    color: #776b5b !important;
     font-size: 9.68px
 }
 
 .seva-back-section {
     padding: 0 20px 100px !important;
-    background: #000814 !important
+    background: #100702 !important
 }
 
 .seva-activity-hero *,
@@ -1995,7 +1995,7 @@ footer,
 .seva-history-section *,
 .seva-activity-form-section *,
 .seva-back-section * {
-    --bs-body-bg: #000814
+    --bs-body-bg: #100702
 }
 
 @media (max-width:991px) {
@@ -2063,7 +2063,7 @@ footer,
     min-height: 300px;
     max-height: 430px;
     padding: 55px 50px 40px;
-    background: #000b19;
+    background: #160903;
     border: 1px solid rgba(255, 207, 6, 0.35);
     border-radius: 30px;
     display: flex;
@@ -2080,11 +2080,11 @@ footer,
 
 .seva-journey-heading h2 {
     margin: 0;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: clamp(36.96px, 3.52vw, 51.04px);
     font-weight: 600;
     line-height: 1.1;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-journey-stats {
@@ -2113,20 +2113,20 @@ footer,
     margin-bottom: 10px;
     font-size: 28.16px;
     line-height: 1;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-icon-star {
     font-size: 34.32px;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-stat-value {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 29.92px;
     font-weight: 500;
     line-height: 1.2;
-    color: #d9e4f8;
+    color: #f4e8cf;
     margin-bottom: 8px
 }
 
@@ -2141,7 +2141,7 @@ footer,
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #8e98a7;
+    color: #8eaa90;
     line-height: 1.5;
     text-align: center
 }
@@ -2248,8 +2248,8 @@ footer,
     justify-content: center;
     border: 1px solid rgba(255, 214, 10, 0.5) !important;
     border-radius: 12px;
-    background: #001d3d !important;
-    color: #ffc300 !important;
+    background: #1b0b03 !important;
+    color: #d99812 !important;
     font-size: 17.6px;
     cursor: pointer;
 }
@@ -2263,7 +2263,7 @@ footer,
     padding: 30px 20px !important;
     display: flex !important;
     flex-direction: column !important;
-    background: #001d3d !important;
+    background: #1b0b03 !important;
     border-right: 1px solid rgba(255, 195, 0, 0.22) !important;
     overflow-y: auto !important;
     z-index: 900 !important;
@@ -2277,16 +2277,16 @@ footer,
 }
 
 .seva-sidebar-title {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22.88px;
     font-weight: 600;
-    color: #dde7f9 !important;
+    color: #f4e8cf !important;
 }
 
 .seva-sidebar-subtitle {
     margin-top: 4px;
     font-size: 10.56px;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
 }
 
 .seva-sidebar-nav {
@@ -2305,7 +2305,7 @@ footer,
     border: none;
     border-radius: 12px;
     background: transparent;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
@@ -2316,12 +2316,12 @@ footer,
 
 .seva-sidebar-item:hover {
     background: rgba(255, 207, 6, .08);
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
 }
 
 .seva-sidebar-item.active {
     background: rgba(255, 200, 3, .26);
-    color: #ffc300 !important;
+    color: #d99812 !important;
 }
 
 .seva-sidebar-icon {
@@ -2346,19 +2346,19 @@ footer,
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     margin-bottom: 6px;
 }
 
 .seva-karma-score-number {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 24.64px;
-    color: #dce7f9 !important;
+    color: #f4e8cf !important;
 }
 
 .seva-karma-score-number span {
     font-size: 10.56px;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
@@ -2374,12 +2374,12 @@ footer,
 .seva-karma-progress-fill {
     width: 62%;
     height: 100%;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .seva-karma-level {
     font-size: 9.68px;
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-weight: 600;
 }
 
@@ -2407,7 +2407,7 @@ footer,
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0, 8, 20, .55);
+        background: rgba(16, 7, 2, .55);
         z-index: 899;
     }
     .seva-sidebar-overlay.active {
@@ -2465,10 +2465,10 @@ a.seva-sidebar-item {
 }
 
 .sidebar-title {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22.88px;
     font-weight: 600;
-    color: #dde7f9;
+    color: #f4e8cf;
 }
 
 .sidebar-subtitle {
@@ -2504,12 +2504,12 @@ a.seva-sidebar-item {
 
 .sidebar-item:hover {
     background: rgba(255, 207, 6, .08);
-    color: #e5edfc;
+    color: #f4e8cf;
 }
 
 .sidebar-item.active {
     background: rgba(255, 200, 3, .26);
-    color: #ffc300;
+    color: #d99812;
 }
 
 .sidebar-icon {
@@ -2539,9 +2539,9 @@ a.seva-sidebar-item {
 }
 
 .karma-score-number {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 24.64px;
-    color: #dce7f9;
+    color: #f4e8cf;
 }
 
 .karma-score-number span {
@@ -2562,7 +2562,7 @@ a.seva-sidebar-item {
 .karma-progress-fill {
     width: 62%;
     height: 100%;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .karma-level {
@@ -2575,7 +2575,7 @@ a.seva-sidebar-item {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 8, 20, .55);
+    background: rgba(16, 7, 2, .55);
     z-index: 899;
 }
 
@@ -2613,7 +2613,7 @@ a.seva-sidebar-item {
 }
 
 .heading-kicker {
-    color: #ffc300;
+    color: #d99812;
     font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -2622,7 +2622,7 @@ a.seva-sidebar-item {
 .heading-content h1 {
     margin: 12px 0 10px;
     font-size: clamp(29.92px, 3.52vw, 42.24px);
-    color: #dde7f9;
+    color: #f4e8cf;
     font-weight: 600;
 }
 
@@ -2652,7 +2652,7 @@ a.seva-sidebar-item {
     z-index: 2000;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 8, 20, .7);
+    background: rgba(16, 7, 2, .7);
 }
 
 .success-card {
@@ -2674,13 +2674,13 @@ a.seva-sidebar-item {
     justify-content: center;
     border-radius: 50%;
     font-size: 24.64px;
-    color: #000f21;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    color: #1b0b03;
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .success-card h2 {
     margin: 14px 0 10px;
-    color: #dde7f9;
+    color: #f4e8cf;
     font-size: 22.88px;
 }
 
@@ -2707,8 +2707,8 @@ a.seva-sidebar-item {
 }
 
 .verification-points strong {
-    font-family: "Fraunces", serif;
-    color: #dce7f9;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: 21.12px;
 }
 
@@ -2722,8 +2722,8 @@ a.seva-sidebar-item {
     padding: 13px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #001023;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #201003;
     font-weight: 700;
     cursor: pointer;
 }
@@ -2753,13 +2753,13 @@ select.tree-input {
     -webkit-appearance: menulist;
     height: 48px;
     color: var(--cream);
-    background-color: #00152e;
+    background-color: #180a03;
     cursor: pointer;
 }
 
 select.tree-input option {
     color: var(--cream);
-    background-color: #00152e;
+    background-color: #180a03;
 }
 
 
@@ -2774,13 +2774,13 @@ select.tree-input option {
     ============================================================ */
 
  :root {
-    --kc-dark: #000814;
-    --kc-dark-soft: #00152e;
-    --kc-gold: #ffc300;
-    --kc-gold-light: #ffc300;
-    --kc-orange: #ffc300;
-    --kc-cream: #e8effd;
-    --kc-muted: #8e99a8;
+    --kc-dark: #100702;
+    --kc-dark-soft: #180a03;
+    --kc-gold: #d99812;
+    --kc-gold-light: #d99812;
+    --kc-orange: #d99812;
+    --kc-cream: #fafafa;
+    --kc-muted: #8eaa90;
     --kc-border: rgba(255, 206, 6, 0.25);
 }
 
@@ -2791,7 +2791,7 @@ select.tree-input option {
 
 .kc-navbar {
     min-height: 80px;
-    background: rgba(0, 10, 24, 0.90);
+    background: rgba(15, 9, 5, 0.90);
     border-bottom: 1px solid rgba(255, 206, 6, 0.14);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -2812,8 +2812,8 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #d9e4f8 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px;
@@ -2822,7 +2822,7 @@ select.tree-input option {
 .brand-symbol {
     width: 31px;
     height: 31px;
-    color: #ffc300;
+    color: #d99812;
     flex-shrink: 0;
 }
 
@@ -2837,7 +2837,7 @@ select.tree-input option {
 
 .kc-navbar .nav-link {
     position: relative;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     font-weight: 500;
     padding: 10px 15px !important;
@@ -2846,12 +2846,12 @@ select.tree-input option {
 }
 
 .kc-navbar .nav-link:hover {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     background: rgba(255, 200, 3, 0.10);
 }
 
 .kc-navbar .nav-link.active {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     background: rgba(255, 200, 3, 0.27);
 }
 
@@ -2865,16 +2865,16 @@ select.tree-input option {
     border: none;
     border-radius: 28px;
     padding: 11px 23px;
-    color: #000f21;
+    color: #1b0b03;
     font-size: 12.32px;
     font-weight: 700;
-    background: linear-gradient( 135deg, #ffc300, #ffc300);
+    background: linear-gradient( 135deg, #d99812, #d99812);
     box-shadow: 0 8px 25px rgba(255, 201, 3, .18);
     transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .kc-join-btn:hover {
-    color: #000f21;
+    color: #1b0b03;
     transform: translateY(-2px);
     box-shadow: 0 12px 30px rgba(255, 201, 3, .30);
 }
@@ -2889,7 +2889,7 @@ select.tree-input option {
     min-height: 100vh;
     padding-top: 80px;
     overflow: hidden;
-    background: radial-gradient( circle at 73% 46%, rgba(0, 53, 102, .55), transparent 31%), radial-gradient( circle at 35% 40%, rgba(37, 51, 70, .13), transparent 34%), linear-gradient( 110deg, #000814 0%, #000e1f 48%, #00152e 100%);
+    background: radial-gradient( circle at 73% 46%, rgba(58, 24, 6, .55), transparent 31%), radial-gradient( circle at 35% 40%, rgba(59, 40, 27, .13), transparent 34%), linear-gradient( 110deg, #100702 0%, #1b0b03 48%, #180a03 100%);
 }
 
 
@@ -2902,7 +2902,7 @@ select.tree-input option {
     position: absolute;
     inset: 80px 0 0;
     pointer-events: none;
-    background: linear-gradient( 90deg, rgba(0, 8, 20, .18), transparent 45%), radial-gradient( circle at 75% 48%, rgba(255, 205, 5, .06), transparent 27%);
+    background: linear-gradient( 90deg, rgba(16, 7, 2, .18), transparent 45%), radial-gradient( circle at 75% 48%, rgba(255, 205, 5, .06), transparent 27%);
 }
 
 .hero-glow {
@@ -2957,8 +2957,8 @@ select.tree-input option {
     margin-bottom: 27px;
     border: 1px solid rgba(255, 206, 6, .68);
     border-radius: 25px;
-    color: #ffc300;
-    background: rgba(0, 19, 41, .35);
+    color: #d99812;
+    background: rgba(15, 9, 5, .35);
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 3px;
@@ -2977,8 +2977,8 @@ select.tree-input option {
 
 .hero-copy h1 {
     margin: 0;
-    color: #dde7f9;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: clamp(63.36px, 5.46vw, 93.28px);
     line-height: .88;
     font-weight: 500;
@@ -2986,7 +2986,7 @@ select.tree-input option {
 }
 
 .hero-copy h1 span {
-    background: linear-gradient( 135deg, #ffc300, #ffc300);
+    background: linear-gradient( 135deg, #d99812, #d99812);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -3000,15 +3000,15 @@ select.tree-input option {
 .hero-copy h2 {
     max-width: 650px;
     margin: 30px 0 22px;
-    color: #eaf1ff;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: clamp(25.52px, 1.98vw, 35.2px);
     line-height: 1.12;
     font-weight: 600;
 }
 
 .hero-copy h2 span {
-    color: #dde7f9;
+    color: #f4e8cf;
 }
 
 
@@ -3019,7 +3019,7 @@ select.tree-input option {
 .hero-description {
     max-width: 650px;
     margin: 0;
-    color: #a0aab9;
+    color: #bdb09c;
     font-size: 13.64px;
     line-height: 1.72;
 }
@@ -3047,15 +3047,15 @@ select.tree-input option {
 }
 
 .kc-primary-btn {
-    color: #001023;
+    color: #201003;
     border: none;
-    background: linear-gradient( 135deg, #ffc300, #ffc300);
+    background: linear-gradient( 135deg, #d99812, #d99812);
     box-shadow: 0 13px 32px rgba(255, 201, 3, .17);
 }
 
 .kc-outline-btn {
-    color: #ffc300;
-    border: 1px solid #ffc300;
+    color: #d99812;
+    border: 1px solid #d99812;
     background: transparent;
 }
 
@@ -3065,13 +3065,13 @@ select.tree-input option {
 }
 
 .kc-primary-btn:hover {
-    color: #001023;
+    color: #201003;
     box-shadow: 0 17px 40px rgba(255, 201, 3, .27);
 }
 
 .kc-outline-btn:hover {
-    color: #ffd60a;
-    border-color: #ffc300;
+    color: #f5c84b;
+    border-color: #d99812;
     background: rgba(255, 203, 4, .08);
 }
 
@@ -3102,15 +3102,15 @@ select.tree-input option {
 }
 
 .stat-number {
-    color: #dbe6f9;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: 26.4px;
     line-height: 1;
 }
 
 .stat-label {
     margin-top: 8px;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -3189,7 +3189,7 @@ select.tree-input option {
     height: 63%;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 0 45px rgba(255, 240, 200, .14), 0 0 100px rgba(255, 240, 200, .06);
+    box-shadow: 0 0 45px rgba(244, 232, 207, .14), 0 0 100px rgba(244, 232, 207, .06);
 }
 
 .chakra-core-img {
@@ -3232,27 +3232,27 @@ select.tree-input option {
     justify-content: center;
     text-align: center;
     gap: 2px;
-    background: radial-gradient( circle at 40% 30%, #2d3d53, #001731 78%);
-    box-shadow: inset 0 0 0 1px rgba(255, 212, 42, .35), 0 0 30px rgba(0, 8, 20, .35);
+    background: radial-gradient( circle at 40% 30%, #3a2308, #241103 78%);
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 42, .35), 0 0 30px rgba(16, 7, 2, .35);
     pointer-events: none;
 }
 
 .chakra-center-symbol {
-    color: rgba(227, 236, 251, .55);
+    color: rgba(250, 250, 250, .55);
     font-size: clamp(13.2px, 1.41vw, 18.48px);
     margin-bottom: 4px;
 }
 
 .chakra-center-number {
-    font-family: "Fraunces", serif;
-    color: #dce7f9;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: clamp(21.12px, 2.38vw, 32.56px);
     line-height: 1;
 }
 
 .chakra-center-label {
     margin-top: 6px;
-    color: #ffd60a;
+    color: #f5c84b;
     font-size: clamp(8px, .7.92vw, 9.68px);
     font-weight: 600;
     letter-spacing: 2px;
@@ -3260,7 +3260,7 @@ select.tree-input option {
 
 .chakra-center-level {
     margin-top: 4px;
-    color: #ffc300;
+    color: #d99812;
     font-size: clamp(9px, 0.88vw, 10.56px);
     font-weight: 600;
 }
@@ -3346,7 +3346,7 @@ select.tree-input option {
     justify-content: center;
     font-size: 19.36px;
     background: rgba( var(--tone-rgb, 255, 195, 0), .28);
-    box-shadow: 0 0 0 1px rgba( var(--tone-rgb, 255, 195, 0), .50), 0 10px 24px rgba(0, 8, 20, .35);
+    box-shadow: 0 0 0 1px rgba( var(--tone-rgb, 255, 195, 0), .50), 0 10px 24px rgba(16, 7, 2, .35);
     transition: box-shadow .3s ease;
 }
 
@@ -3355,11 +3355,11 @@ select.tree-input option {
 }
 
 .orbit-badge-label {
-    color: #e2ebfb;
+    color: #f4e8cf;
     font-size: 10.12px;
     font-weight: 600;
     text-align: center;
-    text-shadow: 0 2px 8px rgba(0, 8, 20, .7);
+    text-shadow: 0 2px 8px rgba(16, 7, 2, .7);
 }
 
 
@@ -3417,7 +3417,7 @@ select.tree-input option {
     ============================================================ */
 
 .kc-navbar--scrolled {
-    background: rgba(0, 10, 23, .96);
+    background: rgba(15, 9, 5, .96);
     border-bottom: 1px solid rgba(255, 206, 6, .16);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -3463,7 +3463,7 @@ select.tree-input option {
         padding: 16px;
         border: 1px solid rgba(255, 207, 6, .14);
         border-radius: 18px;
-        background: rgba(0, 11, 27, .98);
+        background: rgba(15, 9, 5, .98);
     }
     .kc-navbar .nav-link {
         padding: 10px 14px !important;
@@ -3647,7 +3647,7 @@ select.tree-input option {
     isolation: isolate;
     overflow: hidden;
     padding: 135px 20px 120px;
-    background: radial-gradient(circle at 16% 42%, rgba(255, 207, 6, .045), transparent 28%), radial-gradient(circle at 87% 58%, rgba(255, 202, 4, .035), transparent 30%), linear-gradient(180deg, #000b19 0%, #000c1c 48%, #000814 100%);
+    background: radial-gradient(circle at 16% 42%, rgba(255, 207, 6, .045), transparent 28%), radial-gradient(circle at 87% 58%, rgba(255, 202, 4, .035), transparent 30%), linear-gradient(180deg, #160903 0%, #180a03 48%, #100702 100%);
     border-top: 1px solid rgba(255, 207, 6, .16);
     border-bottom: 1px solid rgba(255, 207, 6, .12);
 }
@@ -3737,7 +3737,7 @@ select.tree-input option {
 
 .about-intro h2 {
     margin: 13px 0 15px;
-    color: #dee8fa;
+    color: #f4e8cf;
     font-size: clamp(36.96px, 4.4vw, 59.84px);
     line-height: 1;
     font-weight: 600;
@@ -3745,7 +3745,7 @@ select.tree-input option {
 }
 
 .about-intro h2 span {
-    background: linear-gradient(135deg, #d6e2f7, #ffc300 60%, #ffc300);
+    background: linear-gradient(135deg, #fafafa, #d99812 60%, #d99812);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -3754,7 +3754,7 @@ select.tree-input option {
 .about-intro p {
     max-width: 620px;
     margin: 0 auto;
-    color: #808c9c;
+    color: #8eaa90;
     font-size: 13.2px;
     line-height: 1.75;
 }
@@ -3780,7 +3780,7 @@ select.tree-input option {
     align-items: center;
     gap: 12px;
     margin-bottom: 24px;
-    color: #ffc300;
+    color: #d99812;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 2.8px;
@@ -3789,13 +3789,13 @@ select.tree-input option {
 .about-label-line {
     width: 34px;
     height: 1px;
-    background: linear-gradient(90deg, #ffc300, transparent);
+    background: linear-gradient(90deg, #d99812, transparent);
 }
 
 .about-copy h3 {
     max-width: 650px;
     margin: 0 0 27px;
-    color: #e5edfc;
+    color: #f4e8cf;
     font-size: clamp(33.44px, 3.61vw, 50.16px);
     line-height: 1.03;
     font-weight: 600;
@@ -3804,19 +3804,19 @@ select.tree-input option {
 
 .about-copy h3 span {
     display: block;
-    color: #ffc300;
+    color: #d99812;
 }
 
 .about-copy>p {
     max-width: 650px;
     margin: 0 0 19px;
-    color: #929cab;
+    color: #8eaa90;
     font-size: 13.64px;
     line-height: 1.85;
 }
 
 .about-copy>p strong {
-    color: #ffd60a;
+    color: #f5c84b;
     font-weight: 600;
 }
 
@@ -3837,7 +3837,7 @@ select.tree-input option {
     padding: 13px 12px;
     border: 1px solid rgba(255, 207, 6, .13);
     border-radius: 13px;
-    background: rgba(218, 229, 248, .018);
+    background: rgba(250, 250, 250, .018);
     transition: transform .3s var(--ease), border-color .3s ease, background .3s ease, box-shadow .3s ease;
 }
 
@@ -3855,8 +3855,8 @@ select.tree-input option {
 .about-feature:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 207, 6, .34);
-    background: rgba(218, 229, 248, .04);
-    box-shadow: 0 12px 28px rgba(0, 8, 20, .18);
+    background: rgba(250, 250, 250, .04);
+    box-shadow: 0 12px 28px rgba(16, 7, 2, .18);
 }
 
 .about-feature:hover::before {
@@ -3874,7 +3874,7 @@ select.tree-input option {
     flex: 0 0 34px;
     border: 1px solid rgba(255, 207, 6, .35);
     border-radius: 50%;
-    color: #ffc300;
+    color: #d99812;
     background: rgba(255, 207, 6, .08);
     font-size: 12.32px;
 }
@@ -3887,7 +3887,7 @@ select.tree-input option {
 
 .about-feature strong {
     display: block;
-    color: #dfe9fa;
+    color: #fafafa;
     font-size: 10.56px;
     font-weight: 700;
     letter-spacing: .5px;
@@ -3896,7 +3896,7 @@ select.tree-input option {
 .about-feature small {
     display: block;
     margin-top: 4px;
-    color: #657181;
+    color: #7d7160;
     font-size: 9.5px;
     line-height: 1.35;
 }
@@ -3944,8 +3944,8 @@ select.tree-input option {
     overflow: hidden;
     border: 1px solid rgba(255, 207, 6, .27);
     border-radius: 28px;
-    background: linear-gradient(145deg, rgba(0, 24, 52, .62), rgba(0, 13, 29, .92)), rgba(0, 13, 29, .9);
-    box-shadow: 0 30px 80px rgba(0, 8, 20, .34), inset 0 1px 0 rgba(217, 228, 248, .09);
+    background: linear-gradient(145deg, rgba(15, 9, 5, .62), rgba(15, 9, 5, .92)), rgba(15, 9, 5, .9);
+    box-shadow: 0 30px 80px rgba(16, 7, 2, .34), inset 0 1px 0 rgba(250, 250, 250, .09);
     backdrop-filter: blur(16px);
     transform: rotateY(-2deg);
     transition: transform .5s var(--ease), border-color .4s ease, box-shadow .4s ease;
@@ -3971,14 +3971,14 @@ select.tree-input option {
     top: 0;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #ffc300, #ffd60a, #ffc300, transparent);
+    background: linear-gradient(90deg, transparent, #d99812, #f5c84b, #d99812, transparent);
     opacity: .8;
 }
 
 .about-visual:hover .quote-card {
     transform: rotateY(0deg) translateY(-7px);
     border-color: rgba(255, 207, 6, .48);
-    box-shadow: 0 38px 95px rgba(0, 8, 20, .42), 0 0 50px rgba(255, 207, 6, .07), inset 0 1px 0 rgba(217, 228, 248, .12);
+    box-shadow: 0 38px 95px rgba(16, 7, 2, .42), 0 0 50px rgba(255, 207, 6, .07), inset 0 1px 0 rgba(250, 250, 250, .12);
 }
 
 .quote-top {
@@ -3999,13 +3999,13 @@ select.tree-input option {
     height: 33px;
     border: 1px solid rgba(255, 207, 6, .35);
     border-radius: 50%;
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.08px;
     background: rgba(255, 207, 6, .07);
 }
 
 .quote-label {
-    color: #5e799e;
+    color: #8e8172;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 2.2px;
@@ -4022,7 +4022,7 @@ select.tree-input option {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: #ffc300;
+    background: #d99812;
 }
 
 .quote-content {
@@ -4044,8 +4044,8 @@ select.tree-input option {
 .quote-text {
     max-width: 395px;
     margin: 0;
-    color: #e5edfc;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: clamp(24.64px, 2.64vw, 33.44px);
     line-height: 1.17;
     font-weight: 500;
@@ -4056,14 +4056,14 @@ select.tree-input option {
     width: 48px;
     height: 1px;
     margin: 29px 0 16px;
-    background: linear-gradient(90deg, #ffc300, transparent);
+    background: linear-gradient(90deg, #d99812, transparent);
 }
 
 .quote-attribution {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #ffc300;
+    color: #d99812;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 9.68px;
     font-weight: 600;
@@ -4073,7 +4073,7 @@ select.tree-input option {
     padding: 4px 8px;
     border: 1px solid rgba(255, 207, 6, .2);
     border-radius: 20px;
-    color: #546b8c;
+    color: #7d7160;
     font-size: 9px;
 }
 
@@ -4138,7 +4138,7 @@ select.tree-input option {
 }
 
 .quote-bottom small {
-    color: #48576c;
+    color: #7d7160;
     font-size: 7px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -4160,8 +4160,8 @@ select.tree-input option {
     padding: 12px 14px;
     border: 1px solid rgba(255, 207, 6, .25);
     border-radius: 14px;
-    background: rgba(0, 14, 31, .9);
-    box-shadow: 0 18px 38px rgba(0, 8, 20, .35);
+    background: rgba(15, 9, 5, .9);
+    box-shadow: 0 18px 38px rgba(16, 7, 2, .35);
     backdrop-filter: blur(14px);
     animation: impactFloat 4.5s ease-in-out infinite;
 }
@@ -4184,14 +4184,14 @@ select.tree-input option {
     height: 31px;
     flex: 0 0 31px;
     border-radius: 50%;
-    color: #ffc300;
+    color: #d99812;
     background: rgba(255, 207, 6, .12);
     box-shadow: 0 0 18px rgba(255, 207, 6, .12);
 }
 
 .about-impact-chip strong {
     display: block;
-    color: #dee8fa;
+    color: #f4e8cf;
     font-size: 9px;
     letter-spacing: 1.4px;
 }
@@ -4199,7 +4199,7 @@ select.tree-input option {
 .about-impact-chip small {
     display: block;
     margin-top: 3px;
-    color: #636e7d;
+    color: #7d7160;
     font-size: 9px;
 }
 
@@ -4223,7 +4223,7 @@ select.tree-input option {
     padding: 22px 25px;
     border: 1px solid rgba(255, 207, 6, .12);
     border-radius: 18px;
-    background: rgba(218, 229, 248, .016);
+    background: rgba(250, 250, 250, .016);
 }
 
 .journey-line {
@@ -4254,15 +4254,15 @@ select.tree-input option {
     flex: 0 0 37px;
     border: 1px solid rgba(255, 207, 6, .28);
     border-radius: 50%;
-    color: #ffc300;
-    background: #000c1c;
-    font-family: "Fraunces", serif;
+    color: #d99812;
+    background: #180a03;
+    font-family: "Open Sans", serif;
     font-size: 11.44px;
 }
 
 .journey-item strong {
     display: block;
-    color: #d7e2f7;
+    color: #fafafa;
     font-size: 9px;
     letter-spacing: 1.7px;
 }
@@ -4270,7 +4270,7 @@ select.tree-input option {
 .journey-item small {
     display: block;
     margin-top: 3px;
-    color: #5c6776;
+    color: #76685a;
     font-size: 9px;
     white-space: nowrap;
 }
@@ -4278,12 +4278,12 @@ select.tree-input option {
 .journey-arrow {
     position: relative;
     z-index: 3;
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.08px;
 }
 
 .journey-item-final .journey-number {
-    color: #ffc300;
+    color: #d99812;
     border-color: rgba(255, 207, 6, .48);
     background: rgba(255, 207, 6, .08);
     box-shadow: 0 0 20px rgba(255, 207, 6, .09);
@@ -4493,7 +4493,7 @@ select.tree-input option {
     isolation: isolate;
     overflow: hidden;
     padding: 120px 20px 125px;
-    background: radial-gradient(circle at 18% 45%, rgba(255, 207, 6, .045), transparent 30%), radial-gradient(circle at 82% 50%, rgba(255, 202, 4, .035), transparent 30%), linear-gradient(180deg, #000b19 0%, #000c1c 50%, #000814 100%);
+    background: radial-gradient(circle at 18% 45%, rgba(255, 207, 6, .045), transparent 30%), radial-gradient(circle at 82% 50%, rgba(255, 202, 4, .035), transparent 30%), linear-gradient(180deg, #160903 0%, #180a03 50%, #100702 100%);
     border-top: 1px solid rgba(255, 207, 6, .14);
     border-bottom: 1px solid rgba(255, 207, 6, .12);
 }
@@ -4524,15 +4524,15 @@ select.tree-input option {
 
 .about-copy-simple h2 {
     margin: 14px 0 24px;
-    color: #dee8fa;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf;
+    font-family: "Open Sans", serif;
     font-size: clamp(36.96px, 4.4vw, 59.84px);
     line-height: 1;
     font-weight: 600;
 }
 
 .about-copy-simple h2 span {
-    background: linear-gradient(135deg, #d6e2f7, #ffc300 65%, #ffc300);
+    background: linear-gradient(135deg, #fafafa, #d99812 65%, #d99812);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -4541,13 +4541,13 @@ select.tree-input option {
 .about-copy-simple p {
     max-width: 760px;
     margin: 0 0 20px;
-    color: #99a4b3;
+    color: #8eaa90;
     font-size: 14.08px;
     line-height: 1.82;
 }
 
 .about-copy-simple strong {
-    color: #ffd60a;
+    color: #f5c84b;
     font-weight: 600;
 }
 
@@ -4562,8 +4562,8 @@ select.tree-input option {
     overflow: hidden;
     border: 1px solid rgba(255, 207, 6, .27);
     border-radius: 24px;
-    background: radial-gradient(circle at 85% 15%, rgba(255, 207, 6, .06), transparent 30%), linear-gradient(145deg, rgba(218, 229, 248, .045), rgba(218, 229, 248, .012));
-    box-shadow: 0 25px 70px rgba(0, 8, 20, .22), inset 0 1px 0 rgba(218, 229, 248, .06);
+    background: radial-gradient(circle at 85% 15%, rgba(255, 207, 6, .06), transparent 30%), linear-gradient(145deg, rgba(250, 250, 250, .045), rgba(250, 250, 250, .012));
+    box-shadow: 0 25px 70px rgba(16, 7, 2, .22), inset 0 1px 0 rgba(250, 250, 250, .06);
     transition: transform .35s var(--ease), border-color .35s ease, box-shadow .35s ease;
 }
 
@@ -4593,7 +4593,7 @@ select.tree-input option {
 .quote-card-simple:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 207, 6, .48);
-    box-shadow: 0 30px 80px rgba(0, 8, 20, .30), 0 0 35px rgba(255, 207, 6, .055);
+    box-shadow: 0 30px 80px rgba(16, 7, 2, .30), 0 0 35px rgba(255, 207, 6, .055);
 }
 
 .quote-mark-simple {
@@ -4610,8 +4610,8 @@ select.tree-input option {
     position: relative;
     z-index: 1;
     margin: 28px 0 24px;
-    color: #e3ecfb;
-    font-family: "Fraunces", serif;
+    color: #fafafa;
+    font-family: "Open Sans", serif;
     font-size: clamp(22px, 1.94vw, 29.92px);
     line-height: 1.25;
     font-weight: 600;
@@ -4621,11 +4621,11 @@ select.tree-input option {
     width: 70px;
     height: 1px;
     margin-bottom: 18px;
-    background: linear-gradient(90deg, #ffc300, transparent);
+    background: linear-gradient(90deg, #d99812, transparent);
 }
 
 .quote-attribution-simple {
-    color: #ffc300;
+    color: #d99812;
     font-size: 10.56px;
     font-weight: 600;
     letter-spacing: 1.4px;
@@ -4701,7 +4701,7 @@ select.tree-input option {
 }
 
 .kc-navbar--scrolled {
-    background: rgba(0, 10, 23, 0.92);
+    background: rgba(15, 9, 5, 0.92);
     border-bottom: 1px solid rgba(255, 206, 6, 0.14);
     backdrop-filter: blur(14px);
 }
@@ -4717,8 +4717,8 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #d9e4f8 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 23.76px;
     font-weight: 600;
     letter-spacing: .2px;
@@ -4727,7 +4727,7 @@ select.tree-input option {
 .brand-symbol {
     width: 32px;
     height: 32px;
-    color: #ffc300;
+    color: #d99812;
     flex-shrink: 0;
 }
 
@@ -4748,7 +4748,7 @@ select.tree-input option {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     font-weight: 500;
     padding: 12px 18px !important;
@@ -4763,7 +4763,7 @@ select.tree-input option {
 
 .kc-navbar .nav-link:hover,
 .kc-navbar .nav-link.active {
-    color: #ffc300 !important;
+    color: #d99812 !important;
 }
 
 .kc-navbar .nav-link:hover {
@@ -4793,7 +4793,7 @@ select.tree-input option {
 
 @media (max-width: 991.98px) {
     .kc-navbar {
-        background: rgba(0, 10, 23, .97);
+        background: rgba(15, 9, 5, .97);
         border-bottom: 1px solid rgba(255, 206, 6, .14);
         backdrop-filter: blur(14px);
     }
@@ -4856,14 +4856,14 @@ select.tree-input option {
 .karma-detail-card h1 {
     margin: 14px 0 18px;
     font-size: clamp(29.92px, 3.7vw, 42.24px);
-    color: #dde7f9;
+    color: #f4e8cf;
     font-weight: 600
 }
 
 .karma-detail-description {
     max-width: 560px;
     margin: 0 auto 32px;
-    color: #a0aab9;
+    color: #bdb09c;
     font-size: 14.08px;
     line-height: 1.72
 }
@@ -4877,11 +4877,11 @@ select.tree-input option {
     max-width: 360px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background: rgba(0, 8, 20, .15)
+    background: rgba(16, 7, 2, .15)
 }
 
 .karma-detail-action-label {
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -4889,13 +4889,13 @@ select.tree-input option {
 }
 
 .karma-detail-action-value {
-    color: #e5edfc;
+    color: #f4e8cf;
     font-size: 14.96px;
     font-weight: 600
 }
 
 .karma-detail-action-points {
-    color: #ffc300;
+    color: #d99812;
     font-size: 12.32px;
     font-weight: 600
 }
@@ -4945,7 +4945,7 @@ select.tree-input option {
         padding: 16px;
         border: 1px solid rgba(255, 207, 6, .12);
         border-radius: 18px;
-        background: rgba(0, 11, 27, .98)
+        background: rgba(15, 9, 5, .98)
     }
     .nav-link {
         padding: 10px 14px !important
@@ -5090,7 +5090,7 @@ select.tree-input option {
     font-size: 14.08px;
     font-weight: 600;
     margin-bottom: 6px;
-    color: #e5edfc
+    color: #f4e8cf
 }
 
 .form-label span {
@@ -5114,7 +5114,7 @@ select.tree-input option {
     padding: 32px 16px;
     cursor: pointer;
     text-align: center;
-    background: rgba(0, 8, 20, 0.15);
+    background: rgba(16, 7, 2, 0.15);
     transition: border-color 0.2s ease, background 0.2s ease
 }
 
@@ -5165,8 +5165,8 @@ select.tree-input option {
     height: 28px;
     border-radius: 50%;
     border: none;
-    background: rgba(0, 8, 20, 0.7);
-    color: #fff;
+    background: rgba(16, 7, 2, 0.7);
+    color: #ffffff;
     font-size: 15.84px;
     line-height: 1;
     cursor: pointer
@@ -5180,7 +5180,7 @@ select.tree-input option {
     font-size: 12.32px;
     font-family: inherit;
     outline: none;
-    background: rgba(0, 8, 20, 0.2);
+    background: rgba(16, 7, 2, 0.2);
     color: var(--cream);
     transition: border-color 0.2s ease
 }
@@ -5219,8 +5219,8 @@ select.tree-input option {
     padding: 12px 16px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #000f21;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #1b0b03;
     font-size: 11.44px;
     font-weight: 700;
     cursor: pointer;
@@ -5259,7 +5259,7 @@ select.tree-input option {
 .verification-info h3 {
     font-size: 12.32px;
     margin: 0 0 4px;
-    color: #e5edfc
+    color: #f4e8cf
 }
 
 .verification-info p {
@@ -5273,8 +5273,8 @@ select.tree-input option {
     padding: 15px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #001023;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #201003;
     font-size: 14.08px;
     font-weight: 700;
     cursor: pointer;
@@ -5367,7 +5367,7 @@ select.tree-input option {
 
 .seva-activity-header h1 {
     margin: 5px 0 10px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: clamp(36.96px, 5.28vw, 59.84px);
     font-weight: 700
 }
@@ -5390,14 +5390,14 @@ select.tree-input option {
     align-items: center;
     gap: 30px;
     padding: 35px;
-    border: 1px solid rgba(0, 8, 20, 0.08);
+    border: 1px solid rgba(16, 7, 2, 0.08);
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.75)
 }
 
 .seva-goal-main h2 {
     margin: 8px 0;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 33.44px
 }
 
@@ -5438,7 +5438,7 @@ select.tree-input option {
     align-items: center;
     gap: 18px;
     padding: 20px;
-    border: 1px solid rgba(0, 8, 20, 0.07);
+    border: 1px solid rgba(16, 7, 2, 0.07);
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.7)
 }
@@ -5475,7 +5475,7 @@ select.tree-input option {
 .seva-empty-history {
     padding: 30px;
     text-align: center;
-    border: 1px dashed rgba(0, 8, 20, 0.15);
+    border: 1px dashed rgba(16, 7, 2, 0.15);
     border-radius: 18px;
     opacity: 0.6
 }
@@ -5498,7 +5498,7 @@ select.tree-input option {
 
 .seva-activity-info h2 {
     margin: 10px 0 15px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 36.96px
 }
 
@@ -5572,7 +5572,7 @@ select.tree-input option {
     height: 28px;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 8, 20, 0.7);
+    background: rgba(16, 7, 2, 0.7);
     color: white;
     font-size: 17.6px;
     line-height: 1
@@ -5614,15 +5614,15 @@ select.tree-input option {
 }
 
  :root {
-    --bg: #000814;
-    --bg-soft: #001d3d;
-    --bg-alt: #00152e;
-    --brown: #003566;
-    --gold: #ffc300;
-    --gold-light: #ffd60a;
-    --orange: #ffd60a;
-    --cream: #eaf1ff;
-    --muted: #8fa3c2;
+    --bg: #100702;
+    --bg-soft: #1b0b03;
+    --bg-alt: #180a03;
+    --brown: #3a1806;
+    --gold: #d99812;
+    --gold-light: #f5c84b;
+    --orange: #ff9410;
+    --cream: #f4e8cf;
+    --muted: #a99a86;
     --border: rgba(255, 195, 0, 0.22);
     --border-strong: rgba(255, 214, 10, 0.5);
     --card-bg: rgba(255, 214, 10, 0.04);
@@ -5632,8 +5632,8 @@ select.tree-input option {
 
 html,
 body {
-    background: #000814 !important;
-    color: #eaf1ff !important
+    background: #100702 !important;
+    color: #f4e8cf !important
 }
 
 body {
@@ -5645,26 +5645,26 @@ section,
 header,
 footer,
 .container-fluid {
-    color: #eaf1ff
+    color: #f4e8cf
 }
 
 .seva-activity-hero {
     min-height: auto !important;
     padding: 130px 20px 70px !important;
-    background: radial-gradient( circle at 50% 15%, rgba(255, 207, 6, 0.10), transparent 35%), #000814 !important
+    background: radial-gradient( circle at 50% 15%, rgba(255, 207, 6, 0.10), transparent 35%), #100702 !important
 }
 
 .seva-back-link {
     display: inline-block;
     margin-bottom: 38px;
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-size: 12.32px;
     font-weight: 600;
     transition: 0.25s ease
 }
 
 .seva-back-link:hover {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     transform: translateX(-4px)
 }
 
@@ -5692,8 +5692,8 @@ footer,
 
 .seva-activity-header h1 {
     margin: 8px 0 12px !important;
-    color: #dde7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: clamp(38.72px, 5.28vw, 66.88px);
     line-height: 1;
     font-weight: 600
@@ -5702,14 +5702,14 @@ footer,
 .seva-activity-header p {
     max-width: 700px;
     margin: 0 !important;
-    color: #a0aab9 !important;
+    color: #bdb09c !important;
     font-size: 14.08px;
     line-height: 1.7
 }
 
 .seva-goal-section {
     padding: 20px 20px 80px !important;
-    background: #000814 !important
+    background: #100702 !important
 }
 
 .seva-goal-panel {
@@ -5722,21 +5722,21 @@ footer,
     gap: 30px;
     border: 1px solid rgba(255, 207, 6, 0.25);
     border-radius: 22px;
-    background: linear-gradient( 135deg, rgba(255, 207, 6, 0.09), rgba(218, 229, 248, 0.025)) !important;
-    box-shadow: 0 15px 45px rgba(0, 8, 20, 0.18)
+    background: linear-gradient( 135deg, rgba(255, 207, 6, 0.09), rgba(250, 250, 250, 0.025)) !important;
+    box-shadow: 0 15px 45px rgba(16, 7, 2, 0.18)
 }
 
 .seva-goal-main h2 {
     margin: 10px 0 !important;
-    color: #e5edfc !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: clamp(26.4px, 3.52vw, 38.72px);
     font-weight: 600
 }
 
 .seva-goal-main p {
     margin: 0 !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px
 }
 
@@ -5751,8 +5751,8 @@ footer,
 
 .seva-goal-points strong {
     display: block;
-    color: #dce7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 40.48px;
     line-height: 1
 }
@@ -5760,7 +5760,7 @@ footer,
 .seva-goal-points span {
     display: block;
     margin-top: 8px;
-    color: #7e93b0 !important;
+    color: #8eaa90 !important;
     font-size: 9.68px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -5769,7 +5769,7 @@ footer,
 
 .seva-history-section {
     padding: 40px 20px 100px !important;
-    background: #000814 !important;
+    background: #100702 !important;
     border-top: 1px solid rgba(255, 207, 6, 0.12)
 }
 
@@ -5813,7 +5813,7 @@ footer,
 
 .seva-history-content h3 {
     margin: 0 0 5px !important;
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 12.32px;
     font-weight: 600
@@ -5821,12 +5821,12 @@ footer,
 
 .seva-history-content p {
     margin: 0 0 4px !important;
-    color: #7e93b0 !important;
+    color: #8eaa90 !important;
     font-size: 9.68px
 }
 
 .seva-history-content span {
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-size: 9.68px;
     font-weight: 600
 }
@@ -5835,15 +5835,15 @@ footer,
     grid-column: 1 / -1;
     padding: 50px 20px;
     text-align: center;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     border: 1px dashed rgba(255, 207, 6, 0.25);
     border-radius: 18px;
-    background: rgba(218, 229, 248, 0.025)
+    background: rgba(250, 250, 250, 0.025)
 }
 
 .seva-activity-form-section {
     padding: 40px 20px 120px !important;
-    background: #000814 !important;
+    background: #100702 !important;
     border-top: 1px solid rgba(255, 207, 6, 0.12)
 }
 
@@ -5862,8 +5862,8 @@ footer,
 
 .seva-activity-info h2 {
     margin: 12px 0 14px !important;
-    color: #dde7f9 !important;
-    font-family: "Fraunces", serif;
+    color: #f4e8cf !important;
+    font-family: "Open Sans", serif;
     font-size: 36.96px;
     font-weight: 600
 }
@@ -5871,7 +5871,7 @@ footer,
 .seva-activity-info>p {
     max-width: 430px;
     margin: 0 0 25px !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     line-height: 1.7
 }
@@ -5891,13 +5891,13 @@ footer,
 }
 
 .seva-verification-box strong {
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-size: 12.32px
 }
 
 .seva-verification-box p {
     margin: 5px 0 0 !important;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 10.56px;
     line-height: 1.6
 }
@@ -5917,42 +5917,42 @@ footer,
 }
 
 .seva-activity-form-section .form-label {
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
     font-size: 12.32px;
     font-weight: 600
 }
 
 .seva-activity-form-section .form-help {
-    color: #8fa3c2 !important
+    color: #a99a86 !important
 }
 
 .seva-activity-form-section .tree-input {
     width: 100%;
     padding: 13px 15px;
-    color: #eaf1ff !important;
-    background: rgba(0, 8, 20, 0.24) !important;
+    color: #f4e8cf !important;
+    background: rgba(16, 7, 2, 0.24) !important;
     border: 1px solid rgba(255, 195, 0, 0.22) !important;
     border-radius: 11px;
     outline: none
 }
 
 .seva-activity-form-section .tree-input::placeholder {
-    color: #616c7c !important
+    color: #776b5b !important
 }
 
 .seva-activity-form-section .tree-input:focus {
-    border-color: #ffc300 !important;
+    border-color: #d99812 !important;
     box-shadow: 0 0 0 3px rgba(255, 207, 6, 0.08)
 }
 
 .seva-activity-form-section select.tree-input {
-    color: #eaf1ff !important;
-    background-color: #00152e !important
+    color: #f4e8cf !important;
+    background-color: #180a03 !important
 }
 
 .seva-activity-form-section select.tree-input option {
-    color: #eaf1ff;
-    background: #00152e
+    color: #f4e8cf;
+    background: #180a03
 }
 
 .seva-photo-grid {
@@ -5968,7 +5968,7 @@ footer,
     overflow: hidden;
     border-radius: 13px;
     border: 1px solid rgba(255, 207, 6, 0.25);
-    background: #00152e
+    background: #180a03
 }
 
 .seva-photo-preview img {
@@ -5989,8 +5989,8 @@ footer,
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    color: #fff;
-    background: rgba(0, 8, 20, 0.75);
+    color: #ffffff;
+    background: rgba(16, 7, 2, 0.75);
     font-size: 15.84px;
     cursor: pointer
 }
@@ -6005,8 +6005,8 @@ footer,
     padding: 12px 18px;
     border: none;
     border-radius: 11px;
-    color: #001023 !important;
-    background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
+    color: #201003 !important;
+    background: linear-gradient( 135deg, #d99812, #d99812) !important;
     font-weight: 700;
     cursor: pointer
 }
@@ -6019,7 +6019,7 @@ footer,
 .character-count {
     margin-top: 5px;
     text-align: right;
-    color: #616c7c !important;
+    color: #776b5b !important;
     font-size: 9.68px
 }
 
@@ -6028,8 +6028,8 @@ footer,
     padding: 15px;
     border: none;
     border-radius: 30px;
-    color: #001023 !important;
-    background: linear-gradient( 135deg, #ffc300, #ffc300) !important;
+    color: #201003 !important;
+    background: linear-gradient( 135deg, #d99812, #d99812) !important;
     font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
@@ -6049,13 +6049,13 @@ footer,
 .secure-note {
     margin-top: 13px;
     text-align: center;
-    color: #616c7c !important;
+    color: #776b5b !important;
     font-size: 9.68px
 }
 
 .seva-back-section {
     padding: 0 20px 100px !important;
-    background: #000814 !important
+    background: #100702 !important
 }
 
 .seva-activity-hero *,
@@ -6063,7 +6063,7 @@ footer,
 .seva-history-section *,
 .seva-activity-form-section *,
 .seva-back-section * {
-    --bs-body-bg: #000814
+    --bs-body-bg: #100702
 }
 
 @media (max-width:991px) {
@@ -6131,7 +6131,7 @@ footer,
     min-height: 300px;
     max-height: 430px;
     padding: 55px 50px 40px;
-    background: #000b19;
+    background: #160903;
     border: 1px solid rgba(255, 207, 6, 0.35);
     border-radius: 30px;
     display: flex;
@@ -6148,11 +6148,11 @@ footer,
 
 .seva-journey-heading h2 {
     margin: 0;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: clamp(36.96px, 3.52vw, 51.04px);
     font-weight: 600;
     line-height: 1.1;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-journey-stats {
@@ -6181,20 +6181,20 @@ footer,
     margin-bottom: 10px;
     font-size: 28.16px;
     line-height: 1;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-icon-star {
     font-size: 34.32px;
-    color: #d9e4f8
+    color: #f4e8cf
 }
 
 .seva-stat-value {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 29.92px;
     font-weight: 500;
     line-height: 1.2;
-    color: #d9e4f8;
+    color: #f4e8cf;
     margin-bottom: 8px
 }
 
@@ -6209,7 +6209,7 @@ footer,
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #8e98a7;
+    color: #8eaa90;
     line-height: 1.5;
     text-align: center
 }
@@ -6316,8 +6316,8 @@ footer,
     justify-content: center;
     border: 1px solid rgba(255, 214, 10, 0.5) !important;
     border-radius: 12px;
-    background: #001d3d !important;
-    color: #ffc300 !important;
+    background: #1b0b03 !important;
+    color: #d99812 !important;
     font-size: 17.6px;
     cursor: pointer;
 }
@@ -6331,7 +6331,7 @@ footer,
     padding: 30px 20px !important;
     display: flex !important;
     flex-direction: column !important;
-    background: #001d3d !important;
+    background: #1b0b03 !important;
     border-right: 1px solid rgba(255, 195, 0, 0.22) !important;
     overflow-y: auto !important;
     z-index: 900 !important;
@@ -6345,16 +6345,16 @@ footer,
 }
 
 .seva-sidebar-title {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22.88px;
     font-weight: 600;
-    color: #dde7f9 !important;
+    color: #f4e8cf !important;
 }
 
 .seva-sidebar-subtitle {
     margin-top: 4px;
     font-size: 10.56px;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
 }
 
 .seva-sidebar-nav {
@@ -6373,7 +6373,7 @@ footer,
     border: none;
     border-radius: 12px;
     background: transparent;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-size: 12.32px;
     font-weight: 500;
     font-family: "Inter", "Hind Vadodara", sans-serif;
@@ -6384,12 +6384,12 @@ footer,
 
 .seva-sidebar-item:hover {
     background: rgba(255, 207, 6, .08);
-    color: #e5edfc !important;
+    color: #f4e8cf !important;
 }
 
 .seva-sidebar-item.active {
     background: rgba(255, 200, 3, .26);
-    color: #ffc300 !important;
+    color: #d99812 !important;
 }
 
 .seva-sidebar-icon {
@@ -6414,19 +6414,19 @@ footer,
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     margin-bottom: 6px;
 }
 
 .seva-karma-score-number {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 24.64px;
-    color: #dce7f9 !important;
+    color: #f4e8cf !important;
 }
 
 .seva-karma-score-number span {
     font-size: 10.56px;
-    color: #8fa3c2 !important;
+    color: #a99a86 !important;
     font-family: "Inter", "Hind Vadodara", sans-serif;
     margin-left: 4px;
 }
@@ -6442,12 +6442,12 @@ footer,
 .seva-karma-progress-fill {
     width: 62%;
     height: 100%;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .seva-karma-level {
     font-size: 9.68px;
-    color: #ffc300 !important;
+    color: #d99812 !important;
     font-weight: 600;
 }
 
@@ -6475,7 +6475,7 @@ footer,
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0, 8, 20, .55);
+        background: rgba(16, 7, 2, .55);
         z-index: 899;
     }
     .seva-sidebar-overlay.active {
@@ -6533,10 +6533,10 @@ a.seva-sidebar-item {
 }
 
 .sidebar-title {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22.88px;
     font-weight: 600;
-    color: #dde7f9;
+    color: #f4e8cf;
 }
 
 .sidebar-subtitle {
@@ -6572,12 +6572,12 @@ a.seva-sidebar-item {
 
 .sidebar-item:hover {
     background: rgba(255, 207, 6, .08);
-    color: #e5edfc;
+    color: #f4e8cf;
 }
 
 .sidebar-item.active {
     background: rgba(255, 200, 3, .26);
-    color: #ffc300;
+    color: #d99812;
 }
 
 .sidebar-icon {
@@ -6607,9 +6607,9 @@ a.seva-sidebar-item {
 }
 
 .karma-score-number {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 24.64px;
-    color: #dce7f9;
+    color: #f4e8cf;
 }
 
 .karma-score-number span {
@@ -6630,7 +6630,7 @@ a.seva-sidebar-item {
 .karma-progress-fill {
     width: 62%;
     height: 100%;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .karma-level {
@@ -6643,7 +6643,7 @@ a.seva-sidebar-item {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 8, 20, .55);
+    background: rgba(16, 7, 2, .55);
     z-index: 899;
 }
 
@@ -6681,7 +6681,7 @@ a.seva-sidebar-item {
 }
 
 .heading-kicker {
-    color: #ffc300;
+    color: #d99812;
     font-size: 10.56px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -6690,7 +6690,7 @@ a.seva-sidebar-item {
 .heading-content h1 {
     margin: 12px 0 10px;
     font-size: clamp(29.92px, 3.52vw, 42.24px);
-    color: #dde7f9;
+    color: #f4e8cf;
     font-weight: 600;
 }
 
@@ -6720,7 +6720,7 @@ a.seva-sidebar-item {
     z-index: 2000;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 8, 20, .7);
+    background: rgba(16, 7, 2, .7);
 }
 
 .success-card {
@@ -6742,13 +6742,13 @@ a.seva-sidebar-item {
     justify-content: center;
     border-radius: 50%;
     font-size: 24.64px;
-    color: #000f21;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
+    color: #1b0b03;
+    background: linear-gradient(135deg, #d99812, #d99812);
 }
 
 .success-card h2 {
     margin: 14px 0 10px;
-    color: #dde7f9;
+    color: #f4e8cf;
     font-size: 22.88px;
 }
 
@@ -6775,8 +6775,8 @@ a.seva-sidebar-item {
 }
 
 .verification-points strong {
-    font-family: "Fraunces", serif;
-    color: #dce7f9;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: 21.12px;
 }
 
@@ -6790,8 +6790,8 @@ a.seva-sidebar-item {
     padding: 13px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #001023;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #201003;
     font-weight: 700;
     cursor: pointer;
 }
@@ -6821,13 +6821,13 @@ select.tree-input {
     -webkit-appearance: menulist;
     height: 48px;
     color: var(--cream);
-    background-color: #00152e;
+    background-color: #180a03;
     cursor: pointer;
 }
 
 select.tree-input option {
     color: var(--cream);
-    background-color: #00152e;
+    background-color: #180a03;
 }
 
 
@@ -6837,13 +6837,13 @@ select.tree-input option {
     display: flex;
     min-height: 100vh;
     padding-top: 88px;
-    background: #000814;
+    background: #100702;
 }
 
 .karma-sidebar {
     width: 340px;
     flex-shrink: 0;
-    background: #000c1c;
+    background: #180a03;
     border-right: 1px solid rgba(255, 208, 7, 0.2);
     min-height: calc(100vh - 88px);
     position: sticky;
@@ -6857,15 +6857,15 @@ select.tree-input option {
 }
 
 .sidebar-heading h1 {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 29.92px;
     font-weight: 600;
-    color: #d9e4f8;
+    color: #f4e8cf;
     margin: 0;
 }
 
 .sidebar-heading p {
-    color: #8391a4;
+    color: #8eaa90;
     font-size: 13.2px;
     margin-top: 8px;
 }
@@ -6886,7 +6886,7 @@ select.tree-input option {
     width: 100%;
     border: 0;
     background: transparent;
-    color: #8e98a7;
+    color: #8eaa90;
     padding: 17px 18px;
     border-radius: 15px;
     display: flex;
@@ -6899,13 +6899,13 @@ select.tree-input option {
 }
 
 .sidebar-item:hover {
-    background: rgba(50, 67, 92, 0.25);
-    color: #ffc300;
+    background: rgba(102, 88, 75, 0.25);
+    color: #d99812;
 }
 
 .sidebar-item.active {
-    background: linear-gradient(135deg, #1e2837, #001731);
-    color: #ffc300;
+    background: linear-gradient(135deg, #241103, #241103);
+    color: #d99812;
     box-shadow: inset 0 0 0 1px rgba(255, 208, 7, 0.05);
 }
 
@@ -6919,32 +6919,32 @@ select.tree-input option {
     padding: 23px;
     border: 1px solid rgba(255, 208, 7, 0.35);
     border-radius: 20px;
-    background: linear-gradient(145deg, #001024, #001d3d);
+    background: linear-gradient(145deg, #201003, #1b0b03);
 }
 
 .sidebar-karma-label {
     font-size: 11.44px;
     letter-spacing: 2px;
-    color: #8294ae;
+    color: #8eaa90;
     margin-bottom: 23px;
 }
 
 .sidebar-karma-value {
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 27.28px;
-    color: #d9e5f8;
+    color: #fafafa;
 }
 
 .sidebar-karma-value small {
     font-family: "Inter", "Hind Vadodara", sans-serif;
     font-size: 12.32px;
-    color: #94a2b5;
+    color: #8eaa90;
 }
 
 .karma-progress {
     width: 100%;
     height: 7px;
-    background: #1f2937;
+    background: #241103;
     border-radius: 10px;
     overflow: hidden;
     margin-top: 17px;
@@ -6953,12 +6953,12 @@ select.tree-input option {
 .karma-progress-fill {
     height: 100%;
     width: 62%;
-    background: linear-gradient(90deg, #ffc300, #ffc300);
+    background: linear-gradient(90deg, #d99812, #d99812);
     border-radius: 10px;
 }
 
 .karma-level {
-    color: #909eb2;
+    color: #8eaa90;
     font-size: 10.56px;
     margin-top: 12px;
 }
@@ -6975,7 +6975,7 @@ select.tree-input option {
 }
 
 .seva-back-link {
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.08px;
     font-weight: 600;
     text-decoration: none;
@@ -6984,11 +6984,11 @@ select.tree-input option {
 }
 
 .seva-back-link:hover {
-    color: #ffd60a;
+    color: #f5c84b;
 }
 
 .seva-eyebrow {
-    color: #ffc300;
+    color: #d99812;
     font-size: 11.44px;
     letter-spacing: 4px;
     font-weight: 700;
@@ -6996,8 +6996,8 @@ select.tree-input option {
 }
 
 .seva-main-title {
-    font-family: "Fraunces", serif;
-    color: #d9e5f8;
+    font-family: "Open Sans", serif;
+    color: #fafafa;
     font-size: clamp(42.24px, 4.4vw, 59.84px);
     font-weight: 600;
     line-height: 1;
@@ -7005,7 +7005,7 @@ select.tree-input option {
 }
 
 .seva-main-description {
-    color: #99a4b4;
+    color: #8eaa90;
     font-size: 15.84px;
     line-height: 1.7;
     max-width: 700px;
@@ -7014,10 +7014,10 @@ select.tree-input option {
 
 .seva-action-card {
     border: 1px solid rgba(255, 208, 7, 0.35);
-    background: linear-gradient(145deg, #000c1c, #000b1a);
+    background: linear-gradient(145deg, #180a03, #160903);
     border-radius: 25px;
     padding: 42px;
-    box-shadow: 0 25px 70px rgba(0, 8, 20, 0.2);
+    box-shadow: 0 25px 70px rgba(16, 7, 2, 0.2);
 }
 
 .seva-step {
@@ -7028,19 +7028,19 @@ select.tree-input option {
 }
 
 .seva-step-number {
-    color: #ffc300;
+    color: #d99812;
     font-size: 18.48px;
     font-weight: 700;
 }
 
 .seva-step h3 {
-    color: #dce7f9;
+    color: #f4e8cf;
     font-size: 17.6px;
     margin: 0 0 8px;
 }
 
 .seva-step p {
-    color: #8c96a5;
+    color: #8eaa90;
     margin: 0;
     font-size: 12.32px;
 }
@@ -7061,7 +7061,7 @@ select.tree-input option {
 
 .seva-upload-box:hover {
     background: rgba(255, 203, 4, 0.08);
-    border-color: #ffc300;
+    border-color: #d99812;
 }
 
 .seva-upload-icon {
@@ -7070,14 +7070,14 @@ select.tree-input option {
 }
 
 .seva-upload-title {
-    color: #ffc300;
+    color: #d99812;
     font-size: 15.84px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 .seva-upload-text {
-    color: #808b9b;
+    color: #8eaa90;
     font-size: 11.44px;
 }
 
@@ -7089,7 +7089,7 @@ select.tree-input option {
 }
 
 .seva-preview-item {
-    background: #001023;
+    background: #201003;
     border: 1px solid rgba(255, 208, 7, 0.2);
     border-radius: 13px;
     overflow: hidden;
@@ -7105,7 +7105,7 @@ select.tree-input option {
 .seva-preview-item span {
     display: block;
     padding: 8px;
-    color: #8692a4;
+    color: #8eaa90;
     font-size: 9.68px;
     white-space: nowrap;
     overflow: hidden;
@@ -7118,7 +7118,7 @@ select.tree-input option {
 
 .seva-form-group label {
     display: block;
-    color: #dae5f8;
+    color: #fafafa;
     font-size: 12.32px;
     font-weight: 600;
     margin-bottom: 10px;
@@ -7132,10 +7132,10 @@ select.tree-input option {
 .seva-input,
 .seva-textarea {
     width: 100%;
-    background: #000a19;
+    background: #120702;
     border: 1px solid rgba(255, 208, 7, 0.25);
     border-radius: 13px;
-    color: #e0e9fa;
+    color: #f4e8cf;
     padding: 14px 16px;
     outline: none;
     font-family: "Inter", "Hind Vadodara", sans-serif;
@@ -7145,20 +7145,20 @@ select.tree-input option {
 
 .seva-input:focus,
 .seva-textarea:focus {
-    border-color: #ffc300;
+    border-color: #d99812;
     box-shadow: 0 0 0 3px rgba(255, 209, 7, 0.08);
 }
 
 .seva-input::placeholder,
 .seva-textarea::placeholder {
-    color: #4e5763;
+    color: #7d7160;
 }
 
 .seva-location-btn {
     flex-shrink: 0;
     border: 1px solid rgba(255, 209, 7, 0.4);
-    background: #001125;
-    color: #ffc300;
+    background: #201003;
+    color: #d99812;
     padding: 0 18px;
     border-radius: 13px;
     font-weight: 600;
@@ -7167,8 +7167,8 @@ select.tree-input option {
 }
 
 .seva-location-btn:hover {
-    background: #003566;
-    color: #ffd60a;
+    background: #3a1806;
+    color: #f5c84b;
 }
 
 .seva-textarea {
@@ -7178,13 +7178,13 @@ select.tree-input option {
 .seva-karma-reward {
     margin-top: 28px;
     border: 1px solid rgba(255, 208, 7, 0.18);
-    background: rgba(47, 64, 87, 0.12);
+    background: rgba(102, 88, 75, 0.12);
     border-radius: 15px;
     padding: 17px 19px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #919fb3;
+    color: #8eaa90;
     font-size: 12.32px;
 }
 
@@ -7195,12 +7195,12 @@ select.tree-input option {
 }
 
 .reward-icon {
-    color: #ffc300;
+    color: #d99812;
     font-size: 17.6px;
 }
 
 .seva-karma-reward strong {
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.96px;
 }
 
@@ -7210,8 +7210,8 @@ select.tree-input option {
     padding: 16px 20px;
     border: 0;
     border-radius: 13px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #001d3d;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #1b0b03;
     font-size: 13.2px;
     font-weight: 700;
     transition: 0.25s ease;
@@ -7273,7 +7273,7 @@ select.tree-input option {
 .seva-journey-card,
 .seva-history-card {
     border: 1px solid rgba(255, 208, 7, 0.28);
-    background: linear-gradient(145deg, #00152e, #000b1a);
+    background: linear-gradient(145deg, #180a03, #160903);
     border-radius: 24px;
     padding: 36px;
 }
@@ -7284,8 +7284,8 @@ select.tree-input option {
 
 .seva-journey-heading h2,
 .seva-history-heading h2 {
-    font-family: "Fraunces", serif;
-    color: #d9e4f8;
+    font-family: "Open Sans", serif;
+    color: #f4e8cf;
     font-size: 29.92px;
     margin: 0;
 }
@@ -7311,19 +7311,19 @@ select.tree-input option {
 }
 
 .seva-icon-star {
-    color: #ffc300;
+    color: #d99812;
 }
 
 .seva-stat-value {
-    color: #ffd60a;
-    font-family: "Fraunces", serif;
+    color: #f5c84b;
+    font-family: "Open Sans", serif;
     font-size: 26.4px;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .seva-stat-label {
-    color: #687485;
+    color: #827564;
     font-size: 9px;
     letter-spacing: 1.5px;
     font-weight: 700;
@@ -7350,7 +7350,7 @@ select.tree-input option {
 }
 
 .history-count {
-    color: #78869a;
+    color: #8eaa90;
     font-size: 11.44px;
 }
 
@@ -7386,12 +7386,12 @@ select.tree-input option {
 }
 
 .history-details strong {
-    color: #d7e3f7;
+    color: #fafafa;
     font-size: 12.32px;
 }
 
 .history-details span {
-    color: #5c6674;
+    color: #76685a;
     font-size: 10.56px;
 }
 
@@ -7408,12 +7408,12 @@ select.tree-input option {
 }
 
 .history-status strong {
-    color: #ffc300;
+    color: #d99812;
     font-size: 12.32px;
 }
 
 .history-status .pending-status {
-    color: #ffc300;
+    color: #d99812;
 }
 
 @media (max-width: 991px) {
@@ -7516,7 +7516,7 @@ select.tree-input option {
 }
 
 .seva-upload-box:hover {
-    border-color: #ffc300;
+    border-color: #d99812;
     background: rgba(255, 207, 6, 0.06);
     transform: translateY(-2px);
 }
@@ -7529,13 +7529,13 @@ select.tree-input option {
 .seva-upload-title {
     font-size: 15.84px;
     font-weight: 700;
-    color: #eaf1ff;
+    color: #f4e8cf;
 }
 
 .seva-upload-text {
     margin-top: 7px;
     font-size: 11.44px;
-    color: #8fa3c2;
+    color: #a99a86;
 }
 
 
@@ -7553,7 +7553,7 @@ select.tree-input option {
     height: 130px;
     border-radius: 14px;
     overflow: hidden;
-    background: #001d3d;
+    background: #1b0b03;
     border: 1px solid rgba(255, 207, 6, 0.25);
 }
 
@@ -7572,8 +7572,8 @@ select.tree-input option {
     height: 28px;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 10, 24, 0.85);
-    color: #fff;
+    background: rgba(15, 9, 5, 0.85);
+    color: #ffffff;
     cursor: pointer;
     font-size: 12.32px;
 }
@@ -7590,7 +7590,7 @@ select.tree-input option {
     margin-bottom: 9px;
     font-size: 12.32px;
     font-weight: 600;
-    color: #eaf1ff;
+    color: #f4e8cf;
 }
 
 .seva-input,
@@ -7599,7 +7599,7 @@ select.tree-input option {
     border: 1px solid rgba(255, 207, 6, 0.25);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.035);
-    color: #eaf1ff;
+    color: #f4e8cf;
     padding: 13px 15px;
     outline: none;
     font-family: "Inter", "Hind Vadodara", sans-serif;
@@ -7612,13 +7612,13 @@ select.tree-input option {
 
 .seva-input:focus,
 .seva-textarea:focus {
-    border-color: #ffc300;
+    border-color: #d99812;
     box-shadow: 0 0 0 3px rgba(255, 207, 6, 0.08);
 }
 
 .seva-input option {
-    background: #00152e;
-    color: #eaf1ff;
+    background: #180a03;
+    color: #f4e8cf;
 }
 
 .seva-textarea {
@@ -7628,7 +7628,7 @@ select.tree-input option {
 
 .seva-input::placeholder,
 .seva-textarea::placeholder {
-    color: #717d8f;
+    color: #8e8172;
 }
 
 
@@ -7646,7 +7646,7 @@ select.tree-input option {
 .seva-location-btn {
     border: 1px solid rgba(255, 207, 6, 0.4);
     background: rgba(255, 207, 6, 0.08);
-    color: #ffc300;
+    color: #d99812;
     padding: 0 18px;
     border-radius: 12px;
     font-family: "Inter", "Hind Vadodara", sans-serif;
@@ -7657,8 +7657,8 @@ select.tree-input option {
 }
 
 .seva-location-btn:hover {
-    background: #ffc300;
-    color: #000814;
+    background: #d99812;
+    color: #100702;
 }
 
 
@@ -7692,13 +7692,13 @@ select.tree-input option {
 
 .ai-verification-content strong {
     display: block;
-    color: #eaf1ff;
+    color: #f4e8cf;
     font-size: 13.2px;
 }
 
 .ai-verification-content p {
     margin: 4px 0 0;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 11.44px;
 }
 
@@ -7710,12 +7710,12 @@ select.tree-input option {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     background: rgba(255, 255, 255, 0.08);
-    color: #8fa3c2;
+    color: #a99a86;
 }
 
 .ai-status.checking {
     background: rgba(255, 207, 6, 0.12);
-    color: #ffc300;
+    color: #d99812;
 }
 
 .ai-status.verified {
@@ -7742,17 +7742,17 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #dbe6f9;
+    color: #f4e8cf;
     font-size: 12.32px;
 }
 
 .reward-icon {
-    color: #ffc300;
+    color: #d99812;
     font-size: 18.48px;
 }
 
 .seva-karma-reward strong {
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.08px;
 }
 
@@ -7765,8 +7765,8 @@ select.tree-input option {
     border-radius: 13px;
     padding: 15px 20px;
     margin-top: 18px;
-    background: linear-gradient(135deg, #ffc300, #ffc300);
-    color: #000814;
+    background: linear-gradient(135deg, #d99812, #d99812);
+    color: #100702;
     font-size: 13.2px;
     font-weight: 700;
     cursor: pointer;
@@ -7821,7 +7821,7 @@ select.tree-input option {
 
 .seva-success-message p {
     margin: 4px 0 0;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 11.44px;
 }
 
@@ -7943,16 +7943,16 @@ select.tree-input option {
 .priority-option span {
     font-size: 13.2px;
     font-weight: 700;
-    color: #eaf1ff;
+    color: #f4e8cf;
 }
 
 .priority-option small {
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 10.56px;
 }
 
 .priority-option:has(input:checked) {
-    border-color: #ffc300;
+    border-color: #d99812;
     background: rgba(255, 207, 6, 0.08);
 }
 
@@ -7993,13 +7993,13 @@ select.tree-input option {
 
 .report-status-content strong {
     display: block;
-    color: #eaf1ff;
+    color: #f4e8cf;
     font-size: 13.2px;
 }
 
 .report-status-content p {
     margin: 4px 0 0;
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 11.44px;
 }
 
@@ -8007,7 +8007,7 @@ select.tree-input option {
     padding: 6px 12px;
     border-radius: 30px;
     background: rgba(255, 255, 255, 0.08);
-    color: #8fa3c2;
+    color: #a99a86;
     font-size: 9.68px;
     font-weight: 700;
     text-transform: uppercase;
@@ -8015,7 +8015,7 @@ select.tree-input option {
 
 .report-status.submitted {
     background: rgba(255, 207, 6, 0.12);
-    color: #ffc300;
+    color: #d99812;
 }
 
 .report-status.verified {
@@ -8041,12 +8041,12 @@ select.tree-input option {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #dbe6f9;
+    color: #f4e8cf;
     font-size: 12.32px;
 }
 
 .rescue-karma-reward strong {
-    color: #ffc300;
+    color: #d99812;
     font-size: 14.08px;
 }
 
@@ -8100,7 +8100,7 @@ select.tree-input option {
     padding: 12px 22px;
     border: 1px solid rgba(255, 207, 6, .3);
     border-radius: 10px;
-    background: rgba(0, 23, 48, .5);
+    background: rgba(15, 9, 5, .5);
     color: var(--cream);
     font-family: Inter, sans-serif;
     font-weight: 600;
@@ -8109,7 +8109,7 @@ select.tree-input option {
 
 .adopt-tab.active {
     background: var(--gold);
-    color: #000814
+    color: #100702
 }
 
 .adopt-form-grid {
@@ -8130,7 +8130,7 @@ select.tree-input option {
     border: 1px solid rgba(255, 207, 6, .25);
     border-radius: 12px;
     cursor: pointer;
-    background: rgba(0, 23, 48, .25)
+    background: rgba(15, 9, 5, .25)
 }
 
 .priority-option input {
@@ -8147,7 +8147,7 @@ select.tree-input option {
     margin: 20px 0;
     border: 1px solid rgba(255, 207, 6, .25);
     border-radius: 14px;
-    background: rgba(0, 23, 48, .3)
+    background: rgba(15, 9, 5, .3)
 }
 
 .report-status-box p,
@@ -8160,7 +8160,7 @@ select.tree-input option {
 .ai-status {
     padding: 7px 12px;
     border-radius: 20px;
-    background: rgba(138, 149, 165, .15);
+    background: rgba(142, 170, 144, .15);
     color: var(--muted);
     font-size: 10.56px;
     font-weight: 700;
@@ -8189,7 +8189,7 @@ select.tree-input option {
     overflow: hidden;
     border: 1px solid rgba(255, 207, 6, .2);
     border-radius: 16px;
-    background: rgba(0, 23, 48, .3)
+    background: rgba(15, 9, 5, .3)
 }
 
 .adoption-card-image {
@@ -8207,7 +8207,7 @@ select.tree-input option {
 
 .adoption-card-content h3 {
     margin: 0 0 8px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22px;
     color: var(--cream)
 }
@@ -8238,7 +8238,7 @@ select.tree-input option {
 
 .contact-adopter-btn:hover {
     background: var(--gold);
-    color: #000814
+    color: #100702
 }
 
 .adoption-contact-message {
@@ -8269,7 +8269,7 @@ select.tree-input option {
     padding: 28px;
     border: 1px solid rgba(255, 207, 6, .2);
     border-radius: 18px;
-    background: rgba(0, 23, 48, .18)
+    background: rgba(15, 9, 5, .18)
 }
 
 .adopt-tabs {
@@ -8282,7 +8282,7 @@ select.tree-input option {
     padding: 12px 22px;
     border: 1px solid rgba(255, 207, 6, .3);
     border-radius: 10px;
-    background: rgba(0, 23, 48, .5);
+    background: rgba(15, 9, 5, .5);
     color: var(--cream);
     font-family: Inter, sans-serif;
     font-weight: 600;
@@ -8291,7 +8291,7 @@ select.tree-input option {
 
 .adopt-tab.active {
     background: var(--gold);
-    color: #000814
+    color: #100702
 }
 
 .adopt-form-grid {
@@ -8311,7 +8311,7 @@ select.tree-input option {
     overflow: hidden;
     border: 1px solid rgba(255, 207, 6, .2);
     border-radius: 16px;
-    background: rgba(0, 23, 48, .3)
+    background: rgba(15, 9, 5, .3)
 }
 
 .adoption-card-image {
@@ -8329,7 +8329,7 @@ select.tree-input option {
 
 .adoption-card-content h3 {
     margin: 0 0 8px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 22.88px;
     color: var(--cream)
 }
@@ -8360,7 +8360,7 @@ select.tree-input option {
 
 .contact-adopter-btn:hover {
     background: var(--gold);
-    color: #000814
+    color: #100702
 }
 
 .adoption-contact-message {
@@ -8380,7 +8380,7 @@ select.tree-input option {
     padding: 18px;
     border: 1px solid rgba(255, 207, 6, .25);
     border-radius: 14px;
-    background: rgba(0, 23, 48, .3)
+    background: rgba(15, 9, 5, .3)
 }
 
 .adoption-status-box>div:nth-child(2) {
@@ -8456,7 +8456,7 @@ select.tree-input option {
 
 .history-header h3 {
     margin: 0 0 3px;
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 29.92px;
     color: var(--cream)
 }
@@ -8473,7 +8473,7 @@ select.tree-input option {
     text-align: center;
     border: 1px solid rgba(255, 207, 6, .3);
     border-radius: 14px;
-    background: rgba(0, 23, 48, .4)
+    background: rgba(15, 9, 5, .4)
 }
 
 .history-total-card span {
@@ -8510,7 +8510,7 @@ select.tree-input option {
     padding: 16px;
     border: 1px solid rgba(255, 207, 6, .2);
     border-radius: 14px;
-    background: rgba(0, 23, 48, .3)
+    background: rgba(15, 9, 5, .3)
 }
 
 .summary-icon {
@@ -8535,7 +8535,7 @@ select.tree-input option {
     overflow: hidden;
     border: 1px solid rgba(255, 207, 6, .3);
     border-radius: 18px;
-    background: rgba(0, 10, 24, .55)
+    background: rgba(15, 9, 5, .55)
 }
 
 .animal-history-table {
@@ -8544,7 +8544,7 @@ select.tree-input option {
 }
 
 .animal-history-table thead {
-    background: rgba(0, 23, 48, .65)
+    background: rgba(15, 9, 5, .65)
 }
 
 .animal-history-table th {
@@ -8626,7 +8626,7 @@ select.tree-input option {
 .history-empty h3 {
     margin: 0 0 6px;
     color: var(--cream);
-    font-family: "Fraunces", serif;
+    font-family: "Open Sans", serif;
     font-size: 24.64px
 }
 
@@ -8641,7 +8641,7 @@ select.tree-input option {
     align-items: center;
     padding: 18px 25px;
     border-top: 1px solid rgba(255, 207, 6, .2);
-    background: rgba(0, 23, 48, .5);
+    background: rgba(15, 9, 5, .5);
     font-size: 15.84px;
     color: var(--cream)
 }
@@ -8733,23 +8733,23 @@ html {
    ========================================================================== */
 
 :root {
-    --dash-surface: #001d3d;
-    --dash-surface-2: #002a52;
-    --dash-surface-3: #003566;
+    --dash-surface: #1b0b03;
+    --dash-surface-2: #3a1806;
+    --dash-surface-3: #3a1806;
     --dash-border: rgba(255, 195, 0, .2);
     --dash-border-strong: rgba(255, 214, 10, .48);
-    --dash-text: #eaf1ff;
-    --dash-muted: #9fb2cc;
-    --dash-faint: #7d91ad;
-    --dash-glow: rgba(0, 53, 102, .55);
-    --dash-glow-strong: rgba(0, 53, 102, .8);
-    --dash-pill: rgba(0, 53, 102, .45);
-    --dash-pill-text: #ffc300;
-    --dash-accent-gradient: linear-gradient(135deg, #ffc300, #ffc300);
-    --dash-input-bg: #00152e;
+    --dash-text: #f4e8cf;
+    --dash-muted: #a99a86;
+    --dash-faint: #7d7160;
+    --dash-glow: rgba(58, 24, 6, .55);
+    --dash-glow-strong: rgba(58, 24, 6, .8);
+    --dash-pill: rgba(58, 24, 6, .45);
+    --dash-pill-text: #d99812;
+    --dash-accent-gradient: linear-gradient(135deg, #d99812, #d99812);
+    --dash-input-bg: #180a03;
     --status-verified: #9fc9a3;
     --status-verified-bg: rgba(159, 201, 163, .12);
-    --status-pending: #ffc300;
+    --status-pending: #d99812;
     --status-pending-bg: rgba(255, 205, 5, .12);
     --status-rejected: #d98f83;
     --status-rejected-bg: rgba(217, 143, 131, .12);

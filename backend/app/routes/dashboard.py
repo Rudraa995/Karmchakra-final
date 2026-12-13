@@ -25,7 +25,7 @@ ACTIONS_SQL = text(
            'prakriti' AS domain,
            'Planted ' || t.tree_name AS title,
            t.created_at AS created_at,
-           CASE WHEN lower(t.status) LIKE '%verif%' THEN :tree_points ELSE 0 END AS mudra,
+           CASE WHEN lower(t.status) IN ('approved','completed') THEN :tree_points ELSE 0 END AS mudra,
            t.status AS status,
            t.location AS detail
     FROM tree_submissions t
@@ -49,7 +49,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Fed a ' || f.animal_type,
            f.created_at,
-           CASE WHEN lower(f.status) LIKE '%verif%' THEN f.karma_points ELSE 0 END,
+           CASE WHEN lower(f.status) IN ('approved','completed') THEN f.karma_points ELSE 0 END,
            f.status,
            f.location
     FROM feed_animal_submissions f
@@ -61,7 +61,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Rescue & Report',
            r.created_at,
-           CASE WHEN lower(r.status) LIKE '%verif%' THEN r.karma_points ELSE 0 END,
+           CASE WHEN lower(r.status) IN ('approved','completed') THEN r.karma_points ELSE 0 END,
            r.status,
            r.location
     FROM rescue_reports r
@@ -73,7 +73,7 @@ ACTIONS_SQL = text(
            'jeeva',
            'Adoption help: ' || a.animal_name,
            a.created_at,
-           CASE WHEN lower(a.status) LIKE '%verif%' THEN a.karma_points ELSE 0 END,
+           CASE WHEN lower(a.status) IN ('approved','completed') THEN a.karma_points ELSE 0 END,
            a.status,
            a.location
     FROM adoption_help_submissions a
@@ -85,7 +85,7 @@ ACTIONS_SQL = text(
            k.domain,
            k.title,
            k.created_at,
-           CASE WHEN lower(k.status) LIKE '%verif%' THEN k.karma_points ELSE 0 END,
+           CASE WHEN lower(k.status) IN ('approved','completed') THEN k.karma_points ELSE 0 END,
            k.status,
            k.location
     FROM karma_submissions k
@@ -176,11 +176,11 @@ def _build_monthly(actions: list[dict]) -> list[dict]:
 SCORE_SQL = text(
     """
     SELECT
-        COALESCE((SELECT COUNT(*) * :tree_points FROM tree_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM rescue_reports WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
-      + COALESCE((SELECT SUM(karma_points) FROM karma_submissions WHERE user_id = :uid AND lower(status) LIKE '%verif%'), 0)
+        COALESCE((SELECT COUNT(*) * :tree_points FROM tree_submissions WHERE user_id = :uid AND lower(status) IN ('approved','completed')), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM feed_animal_submissions WHERE user_id = :uid AND lower(status) IN ('approved','completed')), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM rescue_reports WHERE user_id = :uid AND lower(status) IN ('approved','completed')), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM adoption_help_submissions WHERE user_id = :uid AND lower(status) IN ('approved','completed')), 0)
+      + COALESCE((SELECT SUM(karma_points) FROM karma_submissions WHERE user_id = :uid AND lower(status) IN ('approved','completed')), 0)
     """
 )
 
@@ -212,12 +212,17 @@ def get_dashboard_summary(
         {"uid": current_user.id, "tree_points": TREE_POINTS},
     ).mappings().all()
 
+    def _to_iso(value):
+        if hasattr(value, "isoformat"):
+            return value.isoformat()
+        return str(value)
+
     actions = [
         {
             "id": row["id"],
             "domain": row["domain"],
             "title": row["title"],
-            "date": row["created_at"].isoformat(),
+            "date": _to_iso(row["created_at"]),
             "mudra": int(row["mudra"] or 0),
             "status": _normalize_status(row["status"]),
             "detail": row["detail"] or "",

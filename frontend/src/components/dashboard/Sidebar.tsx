@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
-  LogOut,
   MessageSquare,
   Settings,
-  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import { useKarmaDomains } from "@/lib/catalog-data";
 import KarmaIcon from "@/components/karma-icon";
-import { clearSession } from "@/lib/api";
 
 type SidebarProps = {
   open: boolean;
@@ -39,16 +36,6 @@ const MAIN_LINK = {
 
 const STATIC_GROUPS_REST: NavGroup[] = [
   {
-    label: "Karma Verification",
-    items: [
-      {
-        href: "/dashboard/verification",
-        label: "Verification Analytics",
-        icon: ShieldCheck,
-      },
-    ],
-  },
-  {
     label: "Karma Guru",
     items: [
       {
@@ -72,7 +59,6 @@ const STATIC_GROUPS_REST: NavGroup[] = [
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const domains = useKarmaDomains();
 
   const groups: NavGroup[] = [
@@ -91,11 +77,6 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
     href === "/dashboard"
       ? pathname === "/dashboard"
       : pathname === href || pathname.startsWith(`${href}/`);
-
-  const logout = () => {
-    clearSession({ reason: "logged-out" });
-    router.replace("/login?reason=logged-out");
-  };
 
   return (
     <aside className={`dash-sidebar${open ? " open" : ""}`} aria-label="Dashboard navigation">
@@ -160,10 +141,6 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           <span>Your daily reminder</span>
         </div>
 
-        <button type="button" className="dash-logout" onClick={logout}>
-          <LogOut size={15} />
-          Logout
-        </button>
       </div>
     </aside>
   );

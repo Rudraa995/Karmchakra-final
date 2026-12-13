@@ -40,6 +40,26 @@ def temp_upload_folders(monkeypatch, tmp_path):
     async def _fake_enforce(file_paths, hint):
         return "pending"
 
+    async def _fake_verify(**kwargs):
+        return {
+            "reject": False,
+            "reject_reason": "",
+            "verification_recommendation": "pending",
+            "image_description": "test image",
+            "detected_activity": "test",
+            "activity_match": None,
+            "relevance_score": None,
+            "image_quality": {"quality": "good", "width": 400, "height": 300, "blur_variance": 0, "brightness": 100, "issues": []},
+            "duplicate_detected": False,
+            "duplicate_matches": [],
+            "metadata_analysis": {"suspicious": False, "indicators": [], "score": 0, "sha256": "x", "dhash": None},
+            "suspicious_indicators": [],
+            "manipulation_assessment": "inconclusive",
+            "ai_generated_assessment": "inconclusive",
+            "authenticity_assessment": "inconclusive",
+            "explanation": "stubbed for tests",
+        }
+
     for module_name in (
         "app.routes.tree",
         "app.routes.emergency",
@@ -48,6 +68,14 @@ def temp_upload_folders(monkeypatch, tmp_path):
     ):
         module = __import__(module_name, fromlist=["enforce_real_photo"])
         monkeypatch.setattr(module, "enforce_real_photo", _fake_enforce, raising=False)
+        module2 = __import__(module_name, fromlist=["verify_image"])
+        # patch the imported name in the route module if present
+        if hasattr(module2, "verify_image"):
+            monkeypatch.setattr(module2, "verify_image", _fake_verify, raising=False)
+
+    # also patch the service module itself
+    import app.services.ai_verification as _av
+    monkeypatch.setattr(_av, "verify_image", _fake_verify, raising=False)
 
     yield tmp_path
 

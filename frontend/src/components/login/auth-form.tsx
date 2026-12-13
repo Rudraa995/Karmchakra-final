@@ -1,10 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
-import SpotlightCard from "@/components/reactbits/spotlight-card";
+import { motion, AnimatePresence } from "motion/react";
+import { Mail, Lock, User, ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
+const LoginBackground = dynamic(() => import("./LoginBackground"), { ssr: false });
+import AuthCard from "./AuthCard";
+import AuthToggle from "./AuthToggle";
+import AuthInput from "./AuthInput";
+import PasswordStrength from "./PasswordStrength";
 import {
   API_BASE_URL,
   apiRequest,
@@ -34,7 +39,7 @@ const STRENGTH = [
   ["Password strength", "0%", "transparent"],
   ["Very weak", "20%", "#ff5a4d"],
   ["Weak", "40%", "#ff9f1c"],
-  ["Fair", "60%", "#ffd60a"],
+  ["Fair", "60%", "#f5c84b"],
   ["Good", "80%", "#9ad46b"],
   ["Strong", "100%", "#6fcf8f"],
 ] as const;
@@ -63,8 +68,6 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
 
   const isValidPassword = score === PASSWORD_CHECKS.length;
 
-  // Already signed in (with a still-valid token)? Skip the auth screen.
-  // Otherwise explain why the user landed here (expired / logged out).
   useEffect(() => {
     if (getToken()) {
       router.replace(resolvePostAuthPath());
@@ -84,9 +87,6 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
     return !message;
   };
 
-  // Move keyboard focus to the first invalid field after a failed submit.
-  // Validation state lands asynchronously, so retry for a few frames until
-  // the invalid class is actually in the DOM.
   const focusFirstError = () => {
     let attempts = 0;
     const tryFocus = () => {
@@ -102,10 +102,6 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
     requestAnimationFrame(tryFocus);
   };
 
-  // NOTE: no onBlur validation on purpose. Validating on blur fires a state
-  // update between mousedown and mouseup on the submit button, which can
-  // swallow the click entirely (first click does nothing). Validate on
-  // submit instead and clear each field's error as the user types.
   const validateLogin = () => {
     const emailOk = setError(
       "loginEmail",
@@ -139,14 +135,6 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
           ? "Enter a valid email address"
           : "",
     );
-    const phoneOk = setError(
-      "phone",
-      !phone.trim()
-        ? "Enter your mobile number"
-        : !PHONE_RE.test(phone.trim())
-          ? "Enter a valid 10-digit mobile number"
-          : "",
-    );
     const passwordOk = setError(
       "password",
       !password
@@ -161,7 +149,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
     );
     const termsOk = setError("terms", terms ? "" : "Accept the terms to continue");
 
-    return nameOk && emailOk && phoneOk && passwordOk && confirmOk && termsOk;
+    return nameOk && emailOk && passwordOk && confirmOk && termsOk;
   };
 
   const switchMode = (next: Mode) => {
@@ -247,37 +235,9 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
         }),
       });
 
-      // Sign-up succeeded: create the session right away and enter the dashboard.
-      try {
-        const loginData = await apiRequest<{
-          access_token?: string;
-          token?: string;
-          user?: SavedUser;
-        }>(`${API_BASE_URL}/api/auth/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ email: signupEmail, password }),
-        });
-
-        const token = loginData.access_token || loginData.token;
-        if (token) {
-          const account = loginData.user || {};
-          saveSession(
-            token,
-            {
-              ...account,
-              name: account.full_name || account.name || name.trim(),
-              email: account.email || signupEmail,
-            },
-            false,
-          );
-          router.replace(resolvePostAuthPath());
-          return;
-        }
-      } catch (autoLoginError) {
-        console.error("Automatic login after signup failed:", autoLoginError);
-      }
-
+      // Do NOT auto-login. Navigate to the login form with the same email
+      // pre-filled so the user authenticates explicitly (Better Auth flow).
+      setLoginEmail(signupEmail);
       setName("");
       setEmail("");
       setPhone("");
@@ -286,7 +246,7 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
       setTerms(false);
       setErrors({});
       setMode("login");
-      setAlert({ message: "Account created successfully. Please log in.", type: "ok" });
+      setAlert({ message: "Account created successfully. Please log in with your credentials.", type: "ok" });
     } catch (error) {
       setAlert({
         message: (error as Error).message || "Unable to create your account. Please try again.",
@@ -297,288 +257,222 @@ export default function AuthForm({ initialMode = "login" }: { initialMode?: Mode
     }
   };
 
-  const inputState = (field: string, value: string) => {
-    if (errors[field]) return "field invalid";
-    if (value) return "field valid";
-    return "field";
-  };
-
   const updatePhone = (event: ChangeEvent<HTMLInputElement>) => {
     setPhone(event.target.value.replace(/\D/g, "").slice(0, 10));
     setErrors((current) => ({ ...current, phone: "" }));
   };
 
+  const eyeBtn = (field: "loginPassword" | "signupPassword" | "confirm") => (
+    <button
+      type="button"
+      onClick={() => setVisible((v) => ({ ...v, [field]: !v[field] }))}
+      className="text-muted-beige transition hover:text-gold"
+      aria-label="Toggle password visibility"
+    >
+      {visible[field] ? (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+          <line x1="1" y1="1" x2="23" y2="23" />
+        </svg>
+      ) : (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      )}
+    </button>
+  );
+
   return (
-    <div className="login-page">
-      <main className="auth" id="main-content">
-        <section className="brand">
-          <Link href="/" className="logo">
-            KarmaChakra
-          </Link>
-          <Image src="/assets/login_karm.webp" className="mandala" alt="KarmaChakra mandala" width={420} height={420} priority />
-          <div className="brand-text">
-            <h1>Every good action creates positive change.</h1>
-            <p>Log in to keep building your Karma Mudrā. Every verified deed adds to it.</p>
-          </div>
-        </section>
+    <div className="relative min-h-screen overflow-hidden bg-brown-black font-sans">
+      <LoginBackground />
 
-        <section className="panel">
-          <SpotlightCard className="card" spotlightColor="rgba(255, 195, 0, 0.16)" spotlightSize={360}>
-            <div className="tabs" role="tablist">
-              <button
-                type="button"
-                className={`tab${mode === "login" ? " active" : ""}`}
-                role="tab"
-                aria-selected={mode === "login"}
-                onClick={() => switchMode("login")}
+      <main className="relative z-10 flex min-h-screen items-center justify-center px-4 py-12">
+        <AuthCard
+          mode={mode}
+          loading={loading}
+          onSubmit={() => {}}
+          submitLabel=""
+          footerText={mode === "login" ? "New to KarmChakra?" : "Already have an account?"}
+          footerLinkText={mode === "login" ? "Create an account" : "Login"}
+          onFooterClick={() => switchMode(mode === "login" ? "signup" : "login")}
+        >
+          <AuthToggle mode={mode} onChange={switchMode} />
+
+          <AnimatePresence>
+            {alert && (
+              <motion.div
+                key={alert.message}
+                initial={{ opacity: 0, y: -12, height: 0 }}
+                animate={{ opacity: 1, y: 0, height: "auto" }}
+                exit={{ opacity: 0, y: -12, height: 0 }}
+                className={`mb-4 overflow-hidden rounded-xl border px-4 py-3 text-sm ${
+                  alert.type === "ok"
+                    ? "border-gold/40 bg-gold/10 text-gold"
+                    : "border-red-500/40 bg-red-500/10 text-red-300"
+                }`}
               >
-                Login
-              </button>
-              <button
-                type="button"
-                className={`tab${mode === "signup" ? " active" : ""}`}
-                role="tab"
-                aria-selected={mode === "signup"}
-                onClick={() => switchMode("signup")}
-              >
-                Sign up
-              </button>
-            </div>
-
-            <p className={`alert ${alert?.type ?? "err"}`} role="alert" hidden={!alert}>
-              {alert?.message}
-            </p>
-
-            {mode === "login" ? (
-              <form onSubmit={handleLogin} noValidate>
-                <h2>Welcome back</h2>
-                <p className="sub">Enter your details to continue.</p>
-
-                <div className={inputState("loginEmail", loginEmail)}>
-                  <label htmlFor="loginEmail">Email</label>
-                  <input
-                    type="email"
-                    id="loginEmail"
-                    name="email"
-                    spellCheck={false}
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={loginEmail}
-                    onChange={(event) => {
-                      setLoginEmail(event.target.value);
-                      setErrors((current) => ({ ...current, loginEmail: "" }));
-                    }}
-                  />
-                  <small className="error">{errors.loginEmail}</small>
-                </div>
-
-                <div className={inputState("loginPassword", loginPassword)}>
-                  <label htmlFor="loginPassword">Password</label>
-                  <div className="pass">
-                    <input
-                      type={visible.loginPassword ? "text" : "password"}
-                      id="loginPassword"
-                      name="password"
-                      autoComplete="current-password"
-                      placeholder="Enter your password"
-                      value={loginPassword}
-                      onChange={(event) => setLoginPassword(event.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="eye"
-                      aria-label="Show password"
-                      onClick={() => setVisible((value) => ({ ...value, loginPassword: !value.loginPassword }))}
-                    >
-                      {visible.loginPassword ? "Hide" : "Show"}
-                    </button>
-                  </div>
-                  <small className="error">{errors.loginPassword}</small>
-                </div>
-
-                <div className="row">
-                  <label className="check">
-                    <input
-                      type="checkbox"
-                      checked={remember}
-                      onChange={(event) => setRemember(event.target.checked)}
-                    />{" "}
-                    Remember me
-                  </label>
-                  <a
-                    href="#"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      setAlert({ message: "Password reset is coming soon.", type: "ok" });
-                    }}
-                  >
-                    Forgot password?
-                  </a>
-                </div>
-
-                <button type="submit" className="btn" disabled={loading}>
-                  {loading ? "Please wait…" : "Login"}
-                </button>
-                <p className="switch">
-                  New to KarmaChakra?{" "}
-                  <a
-                    href="#"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      switchMode("signup");
-                    }}
-                  >
-                    Create an account
-                  </a>
-                </p>
-              </form>
-            ) : (
-              <form onSubmit={handleSignup} noValidate>
-                <h2>Create your account</h2>
-                <p className="sub">Start recording the good you do.</p>
-
-                <div className={inputState("name", name)}>
-                  <label htmlFor="name">Full name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="full_name"
-                    autoComplete="name"
-                    placeholder="Your full name"
-                    value={name}
-                    onChange={(event) => {
-                      setName(event.target.value);
-                      setErrors((current) => ({ ...current, name: "" }));
-                    }}
-                  />
-                  <small className="error">{errors.name}</small>
-                </div>
-
-                <div className={inputState("email", email)}>
-                  <label htmlFor="signupEmail">Email</label>
-                  <input
-                    type="email"
-                    id="signupEmail"
-                    name="email"
-                    spellCheck={false}
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      setErrors((current) => ({ ...current, email: "" }));
-                    }}
-                  />
-                  <small className="error">{errors.email}</small>
-                </div>
-
-                <div className={inputState("phone", phone)}>
-                  <label htmlFor="phone">Mobile number</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    autoComplete="tel"
-                    inputMode="numeric"
-                    maxLength={10}
-                    placeholder="10-digit mobile number"
-                    value={phone}
-                    onChange={updatePhone}
-                  />
-                  <small className="error">{errors.phone}</small>
-                </div>
-
-                <div className={inputState("password", password)}>
-                  <label htmlFor="signupPassword">Password</label>
-                  <div className="pass">
-                    <input
-                      type={visible.signupPassword ? "text" : "password"}
-                      id="signupPassword"
-                      name="password"
-                      autoComplete="new-password"
-                      placeholder="Create a strong password"
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="eye"
-                      aria-label="Show password"
-                      onClick={() => setVisible((value) => ({ ...value, signupPassword: !value.signupPassword }))}
-                    >
-                      {visible.signupPassword ? "Hide" : "Show"}
-                    </button>
-                  </div>
-                  <div className="meter">
-                    <i style={{ width: strengthWidth, background: strengthColor }} />
-                  </div>
-                  <p className="strength">{strengthLabel}</p>
-                  <ul className="rules">
-                    {PASSWORD_CHECKS.map((check) => (
-                      <li key={check.key} className={check.test(password) ? "met" : ""}>
-                        {check.label}
-                      </li>
-                    ))}
-                  </ul>
-                  <small className="error">{errors.password}</small>
-                </div>
-
-                <div className={inputState("confirm", confirm)}>
-                  <label htmlFor="confirm">Confirm password</label>
-                  <div className="pass">
-                    <input
-                      type={visible.confirm ? "text" : "password"}
-                      id="confirm"
-                      name="confirm_password"
-                      autoComplete="new-password"
-                      placeholder="Re-enter your password"
-                      value={confirm}
-                      onChange={(event) => setConfirm(event.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="eye"
-                      aria-label="Show password"
-                      onClick={() => setVisible((value) => ({ ...value, confirm: !value.confirm }))}
-                    >
-                      {visible.confirm ? "Hide" : "Show"}
-                    </button>
-                  </div>
-                  <small className="error">{errors.confirm}</small>
-                </div>
-
-                <div className={errors.terms ? "field invalid" : "field"}>
-                  <label className="check">
-                    <input
-                      type="checkbox"
-                      checked={terms}
-                      onChange={(event) => setTerms(event.target.checked)}
-                    />{" "}
-                    I agree to the Terms and Privacy Policy
-                  </label>
-                  <small className="error">{errors.terms}</small>
-                </div>
-
-                <button type="submit" className="btn" disabled={loading}>
-                  {loading ? "Please wait…" : "Create account"}
-                </button>
-                <p className="switch">
-                  Already have an account?{" "}
-                  <a
-                    href="#"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      switchMode("login");
-                    }}
-                  >
-                    Login
-                  </a>
-                </p>
-              </form>
+                {alert.message}
+              </motion.div>
             )}
-          </SpotlightCard>
-        </section>
+          </AnimatePresence>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, x: mode === "login" ? -20 : 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: mode === "login" ? 20 : -20 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              {mode === "login" ? (
+                <form onSubmit={handleLogin} noValidate className="space-y-4">
+                  <AuthInput
+                    id="loginEmail"
+                    label="Email"
+                    type="email"
+                    value={loginEmail}
+                    onChange={(e) => {
+                      setLoginEmail(e.target.value);
+                      setErrors((c) => ({ ...c, loginEmail: "" }));
+                    }}
+                    error={errors.loginEmail}
+                    autoComplete="email"
+                    icon={<Mail size={18} />}
+                  />
+                  <AuthInput
+                    id="loginPassword"
+                    label="Password"
+                    type={visible.loginPassword ? "text" : "password"}
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    error={errors.loginPassword}
+                    autoComplete="current-password"
+                    icon={<Lock size={18} />}
+                    rightSlot={eyeBtn("loginPassword")}
+                  />
+
+
+                  <SubmitButton loading={loading} label="Login" icon={<ArrowRight size={18} />} />
+                </form>
+              ) : (
+                <form onSubmit={handleSignup} noValidate className="space-y-4">
+                  <AuthInput
+                    id="name"
+                    label="Full name"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setErrors((c) => ({ ...c, name: "" }));
+                    }}
+                    error={errors.name}
+                    autoComplete="name"
+                    icon={<User size={18} />}
+                  />
+                  <AuthInput
+                    id="signupEmail"
+                    label="Email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setErrors((c) => ({ ...c, email: "" }));
+                    }}
+                    error={errors.email}
+                    autoComplete="email"
+                    icon={<Mail size={18} />}
+                  />
+                  <AuthInput
+                    id="signupPassword"
+                    label="Password"
+                    type={visible.signupPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    error={errors.password}
+                    autoComplete="new-password"
+                    icon={<Lock size={18} />}
+                    rightSlot={eyeBtn("signupPassword")}
+                  />
+                  <div className="min-h-[60px]">
+                    {password && <PasswordStrength password={password} />}
+                  </div>
+                  <AuthInput
+                    id="confirm"
+                    label="Confirm password"
+                    type={visible.confirm ? "text" : "password"}
+                    value={confirm}
+                    onChange={(e) => setConfirm(e.target.value)}
+                    error={errors.confirm}
+                    autoComplete="new-password"
+                    icon={<Lock size={18} />}
+                    rightSlot={eyeBtn("confirm")}
+                  />
+                  <div className="flex items-start gap-2 text-sm">
+                    <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gold/40 bg-brown-black">
+                      <input
+                        type="checkbox"
+                        checked={terms}
+                        onChange={(e) => setTerms(e.target.checked)}
+                        className="peer absolute inset-0 opacity-0"
+                      />
+                      <motion.span
+                        animate={{ scale: terms ? 1 : 0, opacity: terms ? 1 : 0 }}
+                        className="h-3 w-3 rounded-sm bg-gradient-to-r from-gold to-gold-light"
+                      />
+                    </span>
+                    <span className="text-muted-beige">I agree to the Terms and Privacy Policy</span>
+                  </div>
+                  {errors.terms && (
+                    <motion.p
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-xs text-red-400"
+                    >
+                      {errors.terms}
+                    </motion.p>
+                  )}
+
+                  <SubmitButton loading={loading} label="Create account" icon={<ArrowRight size={18} />} />
+                </form>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </AuthCard>
       </main>
     </div>
+  );
+}
+
+function SubmitButton({
+  loading,
+  label,
+  icon,
+}: {
+  loading: boolean;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <motion.button
+      type="submit"
+      disabled={loading}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.98 }}
+      className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-gold to-gold-light py-3.5 text-sm font-bold text-brown-black shadow-md shadow-gold/25 transition disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      <span className="relative z-10 flex items-center justify-center gap-2">
+        {loading && (
+          <motion.span
+            className="h-4 w-4 rounded-full border-2 border-brown-black/30 border-t-brown-black"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+          />
+        )}
+        {loading ? "Please wait…" : label}
+        {!loading && icon}
+      </span>
+      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 group-hover:translate-x-full group-hover:opacity-100" />
+    </motion.button>
   );
 }

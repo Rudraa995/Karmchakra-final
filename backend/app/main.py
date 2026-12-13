@@ -16,6 +16,7 @@ from .routes.auth import router as auth_router
 from .routes.karma import router as karma_router
 from .routes.dashboard import router as dashboard_router
 from .routes.catalog import router as catalog_router
+from .routes.admin import router as admin_router
 
 Base.metadata.create_all(bind=engine)
 _seed_db = SessionLocal()
@@ -70,6 +71,7 @@ app.include_router(auth_router)
 app.include_router(karma_router)
 app.include_router(dashboard_router)
 app.include_router(catalog_router)
+app.include_router(admin_router)
 
 
 @app.get("/")

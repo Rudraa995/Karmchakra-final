@@ -167,7 +167,9 @@ export function getToken(): string | null {
   // An expired token is no session at all: purge it (and sync other tabs)
   // instead of letting every page bounce through the dashboard first.
   const expiresAt = getSessionExpiresAt(token);
-  if (expiresAt !== null && expiresAt <= Date.now()) {
+  // 5-minute grace window so minor clock skew between client and server
+  // never makes a freshly issued 1-hour token look "expired immediately".
+  if (expiresAt !== null && expiresAt <= Date.now() - 5 * 60 * 1000) {
     clearSession({ reason: "expired" });
     return null;
   }

@@ -24,7 +24,7 @@ body {
 @media (max-width: 991.98px) {
   .kc-navbar .navbar-collapse {
     padding: 18px 4px 8px;
-    background: rgba(0, 10, 24, 0.97);
+    background: rgba(15, 9, 5, 0.97);
     border-top: 1px solid var(--border);
   }
 
@@ -41,11 +41,11 @@ body {
 
 /* ---------- Shiny eyebrow ---------- */
 .eyebrow .shiny-text {
-  color: #ffc300;
+  color: #d99812;
   background: linear-gradient(
     120deg,
     rgba(255, 208, 7, 0.45) 35%,
-    #e1ebfb 50%,
+    #f4e8cf 50%,
     rgba(255, 208, 7, 0.45) 65%
   );
   background-size: 200% 100%;
@@ -63,10 +63,10 @@ body {
   gap: 10px;
   padding: 15px 25px;
   border-radius: 30px;
-  color: #001023;
+  color: #201003;
   font-size: 13.2px;
   font-weight: 700;
-  background: linear-gradient(135deg, #ffc300, #ffc300);
+  background: linear-gradient(135deg, #d99812, #d99812);
   box-shadow: 0 13px 32px rgba(255, 201, 3, 0.2);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -139,7 +139,7 @@ button:focus-visible {
 
 /* Dialog element used by the profile editor */
 .pf-dialog::backdrop {
-  background: rgba(0, 8, 20, 0.72);
+  background: rgba(16, 7, 2, 0.72);
   backdrop-filter: blur(3px);
 }
 
@@ -198,7 +198,7 @@ a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #ffd60a;
+  outline: 2px solid #f5c84b;
   outline-offset: 3px;
 }
 
@@ -210,8 +210,8 @@ button:focus-visible,
   z-index: 3000;
   padding: 10px 16px;
   border-radius: 10px;
-  background: #ffd60a;
-  color: #001023;
+  background: #f5c84b;
+  color: #201003;
   font-size: 11.44px;
   font-weight: 700;
   text-decoration: none;
@@ -267,7 +267,7 @@ button:focus-visible,
    glow orbs, no perpetual decoration motion, no hover spotlight wash. */
 
 .hero-section.hero-section {
-  background: linear-gradient(180deg, #000814 0%, #000d1d 55%, #000814 100%);
+  background: linear-gradient(180deg, #100702 0%, #180a03 55%, #100702 100%);
 }
 
 .hero-glow {
@@ -284,8 +284,8 @@ button:focus-visible,
   gap: 10px;
   padding: 15px 25px;
   border-radius: 999px;
-  background: #ffc300;
-  color: #001023;
+  background: #d99812;
+  color: #201003;
   font-size: 13.2px;
   font-weight: 700;
   text-decoration: none;
@@ -293,8 +293,8 @@ button:focus-visible,
 }
 
 .hero-cta:hover {
-  background: #ffd60a;
-  color: #001023;
+  background: #f5c84b;
+  color: #201003;
   transform: translateY(-2px);
 }
 
@@ -317,17 +317,17 @@ button:focus-visible,
 }
 
 .dash-shell .dash-btn--primary {
-  background: #ffc300;
+  background: #d99812;
   box-shadow: none;
 }
 
 .dash-shell .dash-btn--primary:hover {
-  background: #ffd60a;
+  background: #f5c84b;
   box-shadow: none;
 }
 
 .dash-shell .dash-sidebar {
-  background: #000d1d;
+  background: #180a03;
   box-shadow: none;
 }
 
@@ -357,7 +357,7 @@ button:focus-visible,
 }
 
 .impact-stat-icon {
-  color: #ffc300;
+  color: #d99812;
 }
 
 .dash-karma-mini-icon {
@@ -371,7 +371,7 @@ button:focus-visible,
 }
 
 .dom-name svg {
-  color: #ffc300;
+  color: #d99812;
   flex: 0 0 auto;
 }
 

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #d9a21b;
+  --color-gold-light: #f2c744;
+  --color-cream: #f5e6c8;
+  --color-muted-beige: #a99a86;
+  --color-brown-black: #0d0704;
+  --color-brown-card: #1c0f08;
+  --color-brown-card-2: #0f0805;
+  --color-gold-border: #5a3d17;
+  --font-serif: var(--font-open-sans), "Open Sans", sans-serif;
+  --font-display: var(--font-open-sans), "Open Sans", sans-serif;
+  --font-sans: var(--font-open-sans), "Open Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0d0704 inset !important;
+    -webkit-text-fill-color: #f5e6c8 !important;
+    caret-color: #f5e6c8;
+    border-color: #5a3d17 !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}

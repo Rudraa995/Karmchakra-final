@@ -1,13 +1,13 @@
 
 .profile-page {
-  --pf-bg: #000814;
-  --pf-amber: #ffc300;
-  --pf-amber-2: #ffd60a;
-  --pf-cream: #eaf1ff;
-  --pf-muted: #8fa3c2;
+  --pf-bg: #100702;
+  --pf-amber: #d99812;
+  --pf-amber-2: #f5c84b;
+  --pf-cream: #f4e8cf;
+  --pf-muted: #a99a86;
   --pf-line: rgba(255, 195, 0, .26);
   --pf-bad: #ff7b6b;
-  --pf-serif: 'Fraunces', Georgia, serif;
+  --pf-serif: 'Open Sans', Georgia, serif;
   --pf-sans: 'Inter', 'Hind Vadodara', system-ui, sans-serif;
 }
 
@@ -30,13 +30,13 @@
 .profile-page .ring-fill { stroke: var(--pf-amber-2); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset 1.4s ease .2s; filter: drop-shadow(0 0 6px rgba(255, 204, 5,.6)); }
 .profile-page .pf-avatar {
   position: absolute; inset: 12px; border-radius: 50%; display: grid; place-items: center;
-  background: #001329 center/cover no-repeat; border: 1px solid var(--pf-line);
+  background: #241103 center/cover no-repeat; border: 1px solid var(--pf-line);
   font-family: var(--pf-serif); font-size: 2.64rem; color: var(--pf-amber-2);
 }
 .profile-page .pf-avatar.has-photo span { display: none; }
 .profile-page .pf-cam {
   position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-  display: grid; place-items: center; background: var(--pf-amber); color: #001125; transition: transform .2s;
+  display: grid; place-items: center; background: var(--pf-amber); color: #201003; transition: transform .2s;
 }
 .profile-page .pf-cam:hover { transform: scale(1.1); }
 
@@ -47,7 +47,7 @@
 
 .profile-page .pf-btn {
   padding: 10px 22px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
-  background: linear-gradient(90deg, var(--pf-amber), var(--pf-amber-2)); color: #001125; font: 600 .79rem var(--pf-sans);
+  background: linear-gradient(90deg, var(--pf-amber), var(--pf-amber-2)); color: #201003; font: 600 .79rem var(--pf-sans);
   transition: transform .2s, box-shadow .2s;
 }
 .profile-page .pf-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255, 204, 5,.3); }
@@ -95,15 +95,15 @@
 .profile-page .badge-item.locked { opacity: .45; filter: grayscale(1); }
 
 /* ---------- Edit popup ---------- */
-.profile-page .pf-dialog { width: min(460px, 92vw); padding: 30px; border-radius: 24px; border: 1px solid var(--pf-line); background: #000f22; color: var(--pf-cream); }
-.profile-page .pf-dialog::backdrop { background: rgba(0, 8, 20,.65); backdrop-filter: blur(3px); }
+.profile-page .pf-dialog { width: min(460px, 92vw); padding: 30px; border-radius: 24px; border: 1px solid var(--pf-line); background: #1b0b03; color: var(--pf-cream); }
+.profile-page .pf-dialog::backdrop { background: rgba(16, 7, 2,.65); backdrop-filter: blur(3px); }
 .profile-page .pf-dialog h2 { font-family: var(--pf-serif); font-size: 1.58rem; margin: 0 0 18px; }
 .profile-page .field { margin-bottom: 16px; }
 .profile-page .field label { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: 6px; }
 .profile-page .field label span { color: var(--pf-muted); }
 .profile-page .field input,.profile-page  .field textarea {
   width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--pf-line);
-  background: rgba(0, 8, 20,.3); color: #fff; font: 400 .84rem var(--pf-sans); resize: none;
+  background: rgba(16, 7, 2,.3); color: #ffffff; font: 400 .84rem var(--pf-sans); resize: none;
 }
 .profile-page .field input:focus,.profile-page  .field textarea:focus { outline: none; border-color: var(--pf-amber); box-shadow: 0 0 0 3px rgba(255, 204, 5,.2); }
 .profile-page .field.invalid input { border-color: var(--pf-bad); }
@@ -112,7 +112,7 @@
 
 .profile-page .pf-note {
   position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0; z-index: 50;
-  padding: 12px 22px; border-radius: 999px; background: #001329; border: 1px solid var(--pf-amber); color: var(--pf-amber-2); font-size: .9rem;
+  padding: 12px 22px; border-radius: 999px; background: #241103; border: 1px solid var(--pf-amber); color: var(--pf-amber-2); font-size: .9rem;
 }
 
 .profile-page :focus-visible { outline: 2px solid var(--pf-amber-2); outline-offset: 2px; }

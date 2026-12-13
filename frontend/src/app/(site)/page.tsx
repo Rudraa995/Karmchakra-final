@@ -36,11 +36,10 @@ export default function HomePage() {
                   “
                 </span>
                 <p className="quote-text-simple">
-                  You have the right to perform your actions, but you are not entitled to the fruits of
-                  those actions.
+                  Do good, grow good, and let your actions create a better tomorrow.
                 </p>
                 <div className="quote-divider-simple" />
-                <footer className="quote-attribution-simple">— The Bhagavad Gita, 2.47</footer>
+                <footer className="quote-attribution-simple">— KarmaChakra</footer>
               </blockquote>
             </AnimatedContent>
           </div>

@@ -23,6 +23,16 @@ engine = create_engine(
     pool_timeout=30,
 )
 
+# SQLite (used for local dev / tests) has no char_length() function, which
+# the models' CheckConstraints rely on. Register it so the app can run on
+# a local SQLite database.
+if DATABASE_URL and DATABASE_URL.startswith("sqlite"):
+    from sqlalchemy import event
+
+    @event.listens_for(engine, "connect")
+    def _register_sqlite_char_length(dbapi_conn, _record):
+        dbapi_conn.create_function("char_length", 1, lambda s: None if s is None else len(s))
+
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,

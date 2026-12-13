@@ -25,12 +25,12 @@
   border-radius: inherit;
   background-image: var(--gt-gradient);
   -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(#100602 0 0) content-box,
+    linear-gradient(#100602 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+    linear-gradient(#100602 0 0) content-box exclude,
+    linear-gradient(#100602 0 0);
   pointer-events: none;
 }
 
@@ -98,7 +98,7 @@
   height: 50%;
   opacity: 0.7;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--star-color, #fff), transparent 12%);
+  background: radial-gradient(circle, var(--star-color, #ffffff), transparent 12%);
   pointer-events: none;
 }
 
@@ -148,7 +148,7 @@
 
 /* ---------- ShinyText ---------- */
 .shiny-text {
-  color: #b5b5b5a4;
+  color: #bdb09ca4;
   background: linear-gradient(
     120deg,
     rgba(255, 255, 255, 0) 40%,

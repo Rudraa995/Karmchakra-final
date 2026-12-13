@@ -67,19 +67,26 @@ class FakePhotoError(ValueError):
     """The proof photo looks AI-generated; submission must be rejected."""
 
 
-def _provider_config() -> tuple[str, str, bool] | None:
+def _provider_configs() -> list[tuple[str, str, bool]]:
+    """Return available provider configs in priority order (OpenAI first, then OpenRouter, then legacy)."""
+    configs: list[tuple[str, str, bool]] = []
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if openai_key:
+        base_url = (os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        configs.append((openai_key, base_url, "openrouter.ai" in base_url))
     openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if openrouter_key:
-        return openrouter_key, "https://openrouter.ai/api/v1", True
-
-    legacy_key = os.getenv("GURU_LLM_API_KEY", "").strip() or os.getenv(
-        "OPENAI_API_KEY", ""
-    ).strip()
+        configs.append((openrouter_key, "https://openrouter.ai/api/v1", True))
+    legacy_key = os.getenv("GURU_LLM_API_KEY", "").strip()
     if legacy_key:
         base_url = (os.getenv("GURU_LLM_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
-        return legacy_key, base_url, "openrouter.ai" in base_url
+        configs.append((legacy_key, base_url, "openrouter.ai" in base_url))
+    return configs
 
-    return None
+
+def _provider_config() -> tuple[str, str, bool] | None:
+    configs = _provider_configs()
+    return configs[0] if configs else None
 
 
 def _models_for(base_url: str) -> list[str]:
@@ -90,6 +97,8 @@ def _models_for(base_url: str) -> list[str]:
         return [forced]
     if "openrouter.ai" in base_url:
         return FREE_VISION_MODELS
+    if "openai.com" in base_url:
+        return [os.getenv("OPENAI_VISION_MODEL", "").strip() or "gpt-4o"]
     return [os.getenv("GURU_LLM_MODEL", "").strip() or "gpt-4o-mini"]
 
 
@@ -177,8 +186,8 @@ async def _ask_model(
 
 async def verify_photos(file_paths: list[str], hint: str) -> tuple[str, str]:
     """Return (verdict, reason). Verdict: real | ai_generated | unknown."""
-    config = _provider_config()
-    if config is None:
+    configs = _provider_configs()
+    if not configs:
         return "unknown", "verification AI key is not configured"
 
     image_paths = [
@@ -195,48 +204,42 @@ async def verify_photos(file_paths: list[str], hint: str) -> tuple[str, str]:
     if not image_urls:
         return "unknown", "photo could not be prepared for verification"
 
-    api_key, base_url, is_openrouter = config
-    fake_votes = 0
-    fake_reason = ""
-    async with httpx.AsyncClient() as client:
-        for model in _models_for(base_url):
-            try:
-                verdict, reason = await _ask_model(
-                    client, api_key, base_url, is_openrouter, model, image_urls, hint
-                )
-            except Exception as error:  # busy / rate-limited / retired model
-                print(f"photo verification model {model} failed: {error}")
-                continue
-            if verdict == "real" and fake_votes == 0:
-                return "real", reason
-            if verdict == "ai_generated":
-                # One model crying fake is not enough: a real photo with
-                # odd occlusion/lighting can be misread. Require a second
-                # independent model to agree before rejecting a user —
-                # unless the first model identified the image itself as
-                # digital artwork, which is a high-precision category.
-                fake_votes += 1
-                fake_reason = reason
-                artwork_words = (
-                    "illustration",
-                    "painting",
-                    "artwork",
-                    "digital art",
-                    "3d render",
-                    "cartoon",
-                    "not a real photograph",
-                    "not a photograph",
-                )
-                if any(word in reason.lower() for word in artwork_words):
-                    return "ai_generated", fake_reason
-                if fake_votes >= 2:
-                    return "ai_generated", fake_reason
-            # uncertain (or a lone fake vote contradicted later) -> keep
-            # asking the remaining models in the chain.
+    for api_key, base_url, is_openrouter in configs:
+        models = _models_for(base_url)
+        fake_votes = 0
+        fake_reason = ""
+        async with httpx.AsyncClient() as client:
+            for model in models:
+                try:
+                    verdict, reason = await _ask_model(
+                        client, api_key, base_url, is_openrouter, model, image_urls, hint
+                    )
+                except Exception as error:  # busy / rate-limited / retired model
+                    print(f"photo verification model {model} failed: {error}")
+                    continue
+                if verdict == "real" and fake_votes == 0:
+                    return "real", reason
+                if verdict == "ai_generated":
+                    fake_votes += 1
+                    fake_reason = reason
+                    artwork_words = (
+                        "illustration",
+                        "painting",
+                        "artwork",
+                        "digital art",
+                        "3d render",
+                        "cartoon",
+                        "not a real photograph",
+                        "not a photograph",
+                    )
+                    if any(word in reason.lower() for word in artwork_words):
+                        return "ai_generated", fake_reason
+                    if fake_votes >= 2:
+                        return "ai_generated", fake_reason
 
-    if fake_votes == 1 and len(_models_for(base_url)) == 1:
-        # Single-model configuration: there is no second opinion to get.
-        return "ai_generated", fake_reason
+        if fake_votes == 1 and len(models) == 1:
+            return "ai_generated", fake_reason
+
     return "unknown", "verification AI was unsure or unavailable"
 
 

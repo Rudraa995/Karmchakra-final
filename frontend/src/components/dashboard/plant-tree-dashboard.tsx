@@ -535,7 +535,11 @@ export default function PlantTreeDashboard() {
               <div className="submission-result" style={{ display: "block" }}>
                 <div className="result-header">
                   <div>
-                    <span className="heading-kicker">SUBMISSION SUCCESSFUL</span>
+                    <span className="heading-kicker">
+                      {treeResult.status?.toLowerCase().includes("verif") || treeResult.status?.toLowerCase() === "approved"
+                        ? "SUBMISSION SUCCESSFUL"
+                        : "SUBMITTED FOR REVIEW"}
+                    </span>
                     <h2>Your Tree Contribution</h2>
                   </div>
                   <span className="status-badge">{treeResult.status || "Pending"}</span>
