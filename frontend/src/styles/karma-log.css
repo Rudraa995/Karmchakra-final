@@ -286,7 +286,7 @@
   display: block;
   margin: 0 0 6px;
   color: var(--cream);
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.88px;
   font-weight: 600;
   line-height: 1.4;
@@ -314,7 +314,7 @@
 
 .kl-page .kl-content .seva-step h3 {
   margin: 0 0 3px;
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.88px;
   font-weight: 600;
   color: var(--cream);
@@ -336,7 +336,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--gold);
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.88px;
   font-weight: 600;
   line-height: 1.4;
@@ -371,7 +371,7 @@
   border-radius: 10px;
   background: #1b0b03;
   color: var(--cream);
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.44px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -387,7 +387,7 @@
   border-radius: 10px;
   background: #1b0b03;
   color: var(--cream);
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.44px;
   line-height: 1.5;
   outline: none;
@@ -494,7 +494,7 @@
   border-radius: 11px;
   background: linear-gradient(135deg, #d99812, #d99812);
   color: #201003;
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 11.44px;
   font-weight: 700;
   line-height: 1.2;
@@ -525,7 +525,7 @@
   border-radius: 10px;
   background: rgba(255, 207, 6, 0.08);
   color: var(--gold-light);
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 10.56px;
   font-weight: 600;
   white-space: nowrap;
@@ -572,7 +572,7 @@
 
 .kl-page .kl-content .verification-info h3 {
   margin: 0 0 3px;
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 10.56px;
   font-weight: 600;
   color: var(--cream);

@@ -7,8 +7,8 @@
   --pf-muted: #a99a86;
   --pf-line: rgba(255, 195, 0, .26);
   --pf-bad: #ff7b6b;
-  --pf-serif: 'Open Sans', Georgia, serif;
-  --pf-sans: 'Inter', 'Hind Vadodara', system-ui, sans-serif;
+  --pf-serif: 'Poppins', Georgia, serif;
+  --pf-sans: 'Poppins', system-ui, sans-serif;
 }
 
 .profile-page .pf-body {

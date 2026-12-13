@@ -9,9 +9,9 @@
   --color-brown-card: #1c0f08;
   --color-brown-card-2: #0f0805;
   --color-gold-border: #5a3d17;
-  --font-serif: var(--font-open-sans), "Open Sans", sans-serif;
-  --font-display: var(--font-open-sans), "Open Sans", sans-serif;
-  --font-sans: var(--font-open-sans), "Open Sans", sans-serif;
+  --font-serif: var(--font-poppins), "Poppins", sans-serif;
+  --font-display: var(--font-poppins), "Poppins", sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", sans-serif;
 }
 
 @layer base {

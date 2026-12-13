@@ -87,7 +87,7 @@
 
 .dash-brand-title {
   display: block;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 19.36px;
   line-height: 1.05;
   color: #f4e8cf;
@@ -205,7 +205,7 @@
 .dash-quote-card p {
   position: relative;
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 14.08px;
   line-height: 1.35;
   color: #f4e8cf;
@@ -297,7 +297,7 @@
 
 .dash-welcome h1 {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: clamp(17.6px, 1.94vw, 22.88px);
   font-weight: 600;
   line-height: 1.15;
@@ -511,7 +511,7 @@
 
 .dash-card-title {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 17.6px;
   font-weight: 600;
   line-height: 1.2;
@@ -586,7 +586,7 @@
 }
 
 .dash-stat-value {
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 29.92px;
   line-height: 1;
   font-weight: 600;
@@ -594,7 +594,7 @@
 }
 
 .dash-stat-value small {
-  font-family: "Inter", "Hind Vadodara", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 10.56px;
   color: var(--dash-muted);
   margin-left: 4px;
@@ -649,7 +649,7 @@
 
 .dash-ring-value {
   display: block;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 22px;
   font-weight: 600;
   line-height: 1;
@@ -916,7 +916,7 @@
 }
 
 .dash-donut-center strong {
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 24.64px;
   line-height: 1;
   font-weight: 600;
@@ -1223,7 +1223,7 @@
 
 .dash-empty h3 {
   margin: 6px 0 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 16.72px;
   color: var(--cream);
 }
@@ -1304,7 +1304,7 @@
 
 .dash-chat-head h2 {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 18.48px;
   font-weight: 600;
   color: var(--cream);
@@ -1340,8 +1340,8 @@
 
 .dash-msg {
   max-width: 76%;
-  padding: 11px 14px;
-  font-size: 11px;
+  padding: 13px 16px;
+  font-size: 14px;
   line-height: 1.6;
   animation: dash-msg-in 0.25s ease both;
 }
@@ -1729,7 +1729,7 @@
 
 .dash-settings-id h2 {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: 24.64px;
   font-weight: 600;
   color: var(--cream);
@@ -1803,7 +1803,7 @@
 
 .dash-page-head h1 {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: clamp(22.88px, 2.64vw, 29.92px);
   font-weight: 600;
   color: var(--cream);
@@ -1858,7 +1858,7 @@
 
 .dash-karma-head-copy h1 {
   margin: 0;
-  font-family: "Open Sans", serif;
+  font-family: "Poppins", serif;
   font-size: clamp(22.88px, 2.64vw, 29.92px);
   font-weight: 600;
   color: var(--cream);

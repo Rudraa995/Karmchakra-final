@@ -8,8 +8,8 @@
     --line: rgba(255, 195, 0, .28);
     --ok: #6fcf8f;
     --bad: #ff7b6b;
-    --serif: 'Open Sans', Georgia, serif;
-    --sans: 'Inter', 'Hind Vadodara', system-ui, sans-serif;
+    --serif: 'Poppins', Georgia, serif;
+    --sans: 'Poppins', system-ui, sans-serif;
 }
 
 

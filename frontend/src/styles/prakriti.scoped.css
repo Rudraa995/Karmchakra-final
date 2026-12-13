@@ -25,7 +25,7 @@
     align-items: center;
     gap: 10px;
     color: #f4e8cf;
-    font-family: "Open Sans", serif;
+    font-family: "Poppins", serif;
     font-size: 23.76px;
     font-weight: 600
 }
@@ -248,7 +248,7 @@
 .prakriti-page .emergency-card h3 {
     margin: 10px 0 0;
     font-size: 13.2px;
-    font-family: Inter, sans-serif;
+    font-family: Poppins, sans-serif;
     color: #f4e8cf
 }
 
@@ -610,7 +610,7 @@
 .competition-card h3 {
     margin: 12px 0 6px;
     font-size: 14.08px;
-    font-family: Inter, sans-serif;
+    font-family: Poppins, sans-serif;
     color: #f4e8cf
 }
 
