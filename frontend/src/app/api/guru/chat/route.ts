@@ -173,10 +173,11 @@ function parseTurn(item: unknown): ParsedTurn | string | null {
   if (typeof content === "string") {
     const text = content.trim();
     if (!text) return null;
-    if (text.length > MAX_CHARS) {
+    // Only enforce the length limit on user input; assistant replies may be longer.
+    if (role === "user" && text.length > MAX_CHARS) {
       return `Please keep each message under ${MAX_CHARS} characters.`;
     }
-    return { role, text, imageUrl: null };
+    return { role, text: text.slice(0, 4000), imageUrl: null };
   }
 
   if (Array.isArray(content)) {
@@ -207,7 +208,7 @@ function parseTurn(item: unknown): ParsedTurn | string | null {
     }
 
     text = text.trim();
-    if (text.length > MAX_CHARS) {
+    if (role === "user" && text.length > MAX_CHARS) {
       return `Please keep each message under ${MAX_CHARS} characters.`;
     }
     if (!text && !imageUrl) return null;
@@ -299,16 +300,28 @@ export async function POST(request: NextRequest) {
 
   const authStatus = context ? "LOGGED_IN" : "GUEST";
   const currentDate = new Date().toISOString().slice(0, 10);
+
+  const lastUserMessage =
+    [...turns].reverse().find((turn) => turn.role === "user")?.text ?? "";
+
+  // Detect the language of the user's latest message so the model is told
+  // explicitly which language to reply in (free models often ignore the
+  // softer instruction inside the system prompt).
+  const hasDevanagari = /[\\u0900-\\u097F]/.test(lastUserMessage);
+  const hinglishWords = /\\b(mera|meri|mere|kaise|kya|hai|hain|hoon|nahi|nhi|karo|karna|batao|bata|aap|tum|tu|aur|yaar|bhai|dost|chahiye|kitna|kitni|level|karma|mudra)\\b/i;
+  const detectedLanguage = hasDevanagari
+    ? "Hindi (Devanagari script)"
+    : hinglishWords.test(lastUserMessage)
+      ? "Hindi (Devanagari script)"
+      : "English";
+
   const systemPrompt = buildSystemPrompt({
     platformKnowledge: PLATFORM_KNOWLEDGE,
     userContext: context?.text ?? "none",
     authStatus,
     currentDate,
     hasImage,
-  });
-
-  const lastUserMessage =
-    [...turns].reverse().find((turn) => turn.role === "user")?.text ?? "";
+  }) + `\n\n=== MANDATORY LANGUAGE FOR THIS REPLY ===\nThe user's latest message is in ${detectedLanguage}. You MUST reply entirely in ${detectedLanguage}. Do NOT switch languages. If the user wrote in English, reply in English only. If the user wrote in Hindi or Hinglish, reply in Hindi (Devanagari) only.`;
 
   const config = getLlmConfig();
   if (!config) {

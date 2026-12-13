@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
+  LogOut,
   MessageSquare,
   Settings,
   type LucideIcon,
 } from "lucide-react";
 import { useKarmaDomains } from "@/lib/catalog-data";
 import KarmaIcon from "@/components/karma-icon";
+import { clearSession } from "@/lib/api";
 
 type SidebarProps = {
   open: boolean;
@@ -78,6 +80,12 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       ? pathname === "/dashboard"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  const router = useRouter();
+  const logout = () => {
+    clearSession({ reason: "logged-out" });
+    router.replace("/login?reason=logged-out");
+  };
+
   return (
     <aside className={`dash-sidebar${open ? " open" : ""}`} aria-label="Dashboard navigation">
       <Link href="/" className="dash-brand" onClick={onClose} aria-label="KarmChakra home">
@@ -141,6 +149,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           <span>Your daily reminder</span>
         </div>
 
+        <button type="button" className="dash-logout" onClick={logout}>
+          <LogOut size={15} />
+          Logout
+        </button>
       </div>
     </aside>
   );

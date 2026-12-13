@@ -10,7 +10,6 @@ import {
   Info,
   KeyRound,
   Loader2,
-  LogOut,
   Mail,
   Shield,
   User,
@@ -61,7 +60,6 @@ export default function DashboardSettingsPage() {
     weeklySummary: false,
   });
   const [sessionNote, setSessionNote] = useState("");
-  const [confirmLogout, setConfirmLogout] = useState(false);
   const [avatarHover, setAvatarHover] = useState(false);
 
   const prefsKey = `kc:notifications:${user.id ?? user.email ?? "guest"}`;
@@ -197,44 +195,6 @@ export default function DashboardSettingsPage() {
       </AnimatePresence>
 
       {/* Confirm logout modal */}
-      <AnimatePresence>
-        {confirmLogout && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
-            onClick={() => setConfirmLogout(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-2xl border border-gold/25 bg-[#1c0f08] p-6 shadow-[0_0_40px_rgba(217,162,27,0.2)]"
-            >
-              <h3 className="font-serif text-xl text-cream">Are you sure?</h3>
-              <p className="mt-2 text-sm text-muted-beige">You will be logged out of this device.</p>
-              <div className="mt-5 flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setConfirmLogout(false)}
-                  className="flex-1 rounded-xl border border-gold/30 py-2.5 text-sm font-medium text-muted-beige transition hover:border-gold hover:text-gold"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="flex-1 rounded-xl bg-gradient-to-r from-red-500/80 to-red-600/80 py-2.5 text-sm font-bold text-white transition hover:from-red-500 hover:to-red-600"
-                >
-                  Logout
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Page title */}
       <div className="dash-page-head">
@@ -244,38 +204,6 @@ export default function DashboardSettingsPage() {
         </div>
       </div>
 
-      {/* Confirm logout modal */}
-      <AnimatePresence>
-        {confirmLogout && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
-            onClick={() => setConfirmLogout(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-2xl border border-gold/25 bg-[#1c0f08] p-6 shadow-[0_0_40px_rgba(217,162,27,0.2)]"
-            >
-              <h3 className="dash-card-title">Are you sure?</h3>
-              <p className="dash-note" style={{ marginTop: 8 }}>You will be logged out of this device.</p>
-              <div className="dash-form-actions" style={{ marginTop: 16 }}>
-                <button type="button" className="dash-btn dash-btn--ghost" onClick={() => setConfirmLogout(false)}>
-                  Cancel
-                </button>
-                <button type="button" className="dash-btn dash-btn--danger" onClick={logout}>
-                  <LogOut size={15} />
-                  Logout
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Profile hero */}
       <motion.section
@@ -517,12 +445,6 @@ export default function DashboardSettingsPage() {
                     out clears the saved session on this device only.
                     {sessionNote ? <> {sessionNote}</> : null}
                   </p>
-                  <div className="dash-form-actions">
-                    <button type="button" className="dash-btn dash-btn--danger" onClick={() => setConfirmLogout(true)}>
-                      <LogOut size={15} />
-                      Logout
-                    </button>
-                  </div>
                 </div>
               )}
             </motion.div>

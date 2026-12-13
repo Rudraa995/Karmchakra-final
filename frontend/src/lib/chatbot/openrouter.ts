@@ -98,7 +98,7 @@ export async function fetchChatCompletion(
             ? {
                 "HTTP-Referer":
                   process.env.OPENROUTER_HTTP_REFERER || "http://localhost:3100",
-                "X-Title": "KarmaChakra — Karma Guru",
+                "X-Title": "KarmChakra - Karma Guru",
               }
             : {}),
         },
