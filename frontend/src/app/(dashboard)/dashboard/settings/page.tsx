@@ -32,7 +32,7 @@ import { getInitials } from "@/lib/dashboard";
 type TabKey = "profile" | "security" | "notifications" | "session";
 type NotificationKey = "emailUpdates" | "verificationAlerts" | "weeklySummary";
 
-const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ size?: number; className?: string }> }[] = [
   { key: "profile", label: "Profile Details", icon: User },
   { key: "security", label: "Security", icon: KeyRound },
   { key: "notifications", label: "Notifications", icon: Bell },
@@ -145,7 +145,6 @@ export default function DashboardSettingsPage() {
   };
 
   const logout = () => {
-    setConfirmLogout(false);
     clearSession({ reason: "logged-out" });
     router.replace("/login?reason=logged-out");
   };
@@ -253,9 +252,9 @@ export default function DashboardSettingsPage() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: "Karma", value: summary?.total_mudra ?? 0 },
+                { label: "Karma", value: summary?.totalMudra ?? 0 },
                 { label: "Streak", value: "—" },
-                { label: "Mudras", value: summary?.total_actions ?? 0 },
+                { label: "Mudras", value: summary?.totalActions ?? 0 },
               ].map((s) => (
                 <div key={s.label} className="dash-card" style={{ padding: 8, textAlign: "center" }}>
                   <div className="text-sm font-semibold text-cream">{s.value}</div>

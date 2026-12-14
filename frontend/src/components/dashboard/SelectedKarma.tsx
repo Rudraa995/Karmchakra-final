@@ -10,7 +10,7 @@ import ProgressRing from "./ProgressRing";
 
 export default function SelectedKarma() {
   const { data } = useDashboardSummary();
-  const metrics = data?.domains ?? [];
+  const metrics = data?.metrics ?? [];
   const [selectedSlug, setSelectedSlug] = useState(metrics[0]?.slug ?? "prakriti");
   const selected = metrics.find((m) => m.slug === selectedSlug) ?? metrics[0];
 

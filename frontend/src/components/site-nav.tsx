@@ -87,16 +87,21 @@ export default function SiteNav() {
           <span>KarmChakra</span>
         </Link>
 
-        <button
-          className="navbar-toggler border-0 shadow-none"
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-controls="mainNav"
-          aria-expanded={open}
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon" />
-        </button>
+        <div className="d-flex align-items-center ms-auto gap-2">
+          <Link className="btn kc-join-btn" href={signedIn ? "/dashboard" : "/login"} style={{ position: "fixed", top: 18, right: 18, zIndex: 9999 }}>
+            {signedIn ? "Dashboard" : "Login"}
+          </Link>
+          <button
+            className="navbar-toggler border-0 shadow-none d-lg-none"
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-controls="mainNav"
+            aria-expanded={open}
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon" />
+          </button>
+        </div>
 
         <div className={`collapse navbar-collapse${open ? " show" : ""}`} id="mainNav">
           <ul className="navbar-nav ms-auto align-items-lg-center kc-nav-links">
@@ -107,11 +112,7 @@ export default function SiteNav() {
                 </Link>
               </li>
             ))}
-            <li className="nav-item ms-lg-3 mt-3 mt-lg-0">
-              <Link className="btn kc-join-btn" href={signedIn ? "/dashboard" : "/login"}>
-                {signedIn ? "Dashboard" : "Login"}
-              </Link>
-            </li>
+            {/* Login button is rendered as a fixed element above for guaranteed visibility */}
           </ul>
         </div>
       </div>
